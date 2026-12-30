@@ -450,7 +450,7 @@
   }
 }
 
-/* Warden-inspired world workspace: one route with focused tabs instead of
+/* world workspace: one route with focused tabs instead of
    five disconnected admin pages.  Rows stay readable on narrow screens and
    every count is backed by an existing read-only API snapshot. */
 .world-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
@@ -16493,7 +16493,7 @@ pre.result {
   word-break: normal !important;
 }
 
-/* Warden-inspired bridge/readiness line on the dashboard. */
+/* bridge/readiness line on the dashboard. */
 .dashboard-status-strip .dashboard-bridge-meta {
   grid-column: 1 / -1 !important;
   display: block !important;
@@ -16505,7 +16505,7 @@ pre.result {
   overflow-wrap: anywhere !important;
 }
 
-/* 20260904 Warden-inspired live map workspace.  Keep the image and every
+/* 20260904 live map workspace.  Keep the image and every
    marker in the same coordinate box so live x/y positions remain truthful. */
 #page-map .map-layout {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 340px) !important;
@@ -16657,7 +16657,7 @@ pre.result {
 }
 
 /* 20260905 map workspace polish: make zoom, layer density and fullscreen
-   state visible at the point of use, like the Warden map workspace. */
+   state visible at the point of use, as on the map. */
 #page-map .map-zoom-readout {
   display: inline-flex;
   align-items: center;
@@ -16713,7 +16713,7 @@ pre.result {
   #page-map .map-trails,
   #page-map .markers { transition: none !important; }
 }
-/* Warden-inspired audit workspace: one searchable, read-only view over the
+/* audit workspace: one searchable, read-only view over the
    existing Midway action, command and event journals. */
 .audit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
 .audit-tabs .tab { min-width: 118px; }
@@ -16766,7 +16766,7 @@ pre.result {
   .audit-tabs .tab { min-width: 132px; }
 }
 
-/* Warden-inspired scheduler overview. Editing remains in Plugins; this page
+/* scheduler overview. Editing remains in Plugins; this page
    is deliberately read-only and exposes only the existing config/state/logs. */
 .task-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
 .task-tabs .tab { min-width: 148px; }
@@ -16803,7 +16803,7 @@ pre.result {
   .task-run p { grid-column: 1 / -1; }
 }
 
-/* Warden-inspired command palette: fast navigation without adding another
+/* command palette: fast navigation without adding another
    permanent sidebar section or touching any server route. */
 .sidebar-search {
   width: 100%;

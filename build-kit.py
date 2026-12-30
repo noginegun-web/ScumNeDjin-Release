@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
@@ -38,12 +39,11 @@ def copy_sources(dest):
 
 
 def managed(kit, tmp, offline):
-    project = kit / "Sources/src/ScumWarden.Server/ScumWarden.Server.csproj"
+    project = kit / "Sources/host/ScumNeDjin.Host.csproj"
     out = tmp / "published"
     args = [project, "--artifacts-path", tmp / "dotnet", "--disable-build-servers",
             "-p:UseSharedCompilation=false", "-p:DebugType=None", "-v:q",
-            "-r", "win-x64", "-p:SelfContained=true", "-p:PublishSingleFile=true",
-            "-p:IncludeNativeLibrariesForSelfExtract=false"]
+            "-r", "win-x64", "-p:SelfContained=true", "-p:PublishSingleFile=false", "-p:UseAppHost=false"]
     extra = []
     if offline:
         (tmp / "offline").mkdir()
@@ -52,13 +52,14 @@ def managed(kit, tmp, offline):
     subprocess.run(["dotnet", "publish", *args, "--no-restore", "-c", "Release", "-o", out], check=True)
     if digest(out / "e_sqlite3.dll") != SQLITE:
         raise ValueError("Review SQLite version and notices before changing dependencies")
-    for name in ("ScumWarden.Server.exe", "e_sqlite3.dll"):
+    from host_files import MANAGED
+    for name in sorted(MANAGED):
         shutil.copyfile(out / name, kit / "SCUM/ScumNeDjin" / name)
     # Keep notices for the runtimes actually selected by the local .NET SDK.
-    deps = json.loads((out / "ScumWarden.Server.deps.json").read_bytes()) if (
-        out / "ScumWarden.Server.deps.json").is_file() else None
+    deps = json.loads((out / "ScumNeDjin.Host.deps.json").read_bytes()) if (
+        out / "ScumNeDjin.Host.deps.json").is_file() else None
     if not deps:
-        matches = list((tmp / "dotnet").rglob("ScumWarden.Server.deps.json"))
+        matches = list((tmp / "dotnet").rglob("ScumNeDjin.Host.deps.json"))
         if not matches:
             raise ValueError("Missing .NET dependency manifest")
         deps = json.loads(matches[0].read_bytes())
@@ -108,6 +109,7 @@ def build(kit, tmp, args):
     run("container_guard", "--vendor", args.minhook, "--exe", args.server,
         "--loader", loader, "--out", tmp / "guard")
     run("garage", "--stock", args.minhook, loader, args.server, "--export", tmp)
+    run("host", "--out", tmp / "host-stock.dll")
     run("balance", "--out", tmp / "balance-stock.dll")
     run("loot", "--loader", loader, "--server", args.server, "--out", tmp / "loot-stock.dll")
     for module in ("vehicle_recovery", "animal_hunt"):
@@ -119,6 +121,7 @@ def build(kit, tmp, args):
     pins = kit / "Client/install.py"
     source = pins.read_bytes()
     for name, result in (
+        (install.APP + "host-stock.dll", tmp / "host-stock.dll"),
         (install.GUARD + "vehicle_container_r1.dll", tmp / "guard/vehicle_container_r1.dll"),
         (install.MOD + "native/loot-stock.dll", tmp / "loot-stock.dll"),
         (install.MOD + "native/garage-stock.dll", tmp / "garage.dll"),
@@ -137,21 +140,27 @@ def build(kit, tmp, args):
         new = digest(result)
         source = source.replace(old, new.encode())
         print(name, new, flush=True)
-    # Record only the six local compiler outputs. Never trust a downloaded manifest.
+    # Record only the seven local compiler outputs. Never trust a downloaded manifest.
     pins.write_bytes(source)
     managed(kit, tmp, args.offline)
     hashes = {p.relative_to(kit).as_posix(): digest(p) for p in (kit / "SCUM").rglob("*") if p.is_file()}
-    (kit / "files.json").write_text(json.dumps(hashes, ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+    (kit / "files.json").write_text(json.dumps(dict(sorted(hashes.items())), ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+    prepare = kit / "Prepare-Upload.ps1"
+    pinned, changed = re.subn(rb"(?m)^\$manifestPin = '[a-f0-9]{64}'",
+                              b"$manifestPin = '" + digest(kit / "files.json").encode() + b"'",
+                              prepare.read_bytes())
+    if changed != 1:
+        raise ValueError("Check the upload script")
+    prepare.write_bytes(pinned)
     verify = """import sys
 from pathlib import Path
 root = Path(sys.argv[1])
 sys.path.insert(0, str(root / 'Client'))
 import install
-for direct in (True, False):
-    plan = install.inspect_bundle(root, game_only=direct, open_runtime=True)
-    if not install.has_native(plan):
-        raise ValueError('Missing native modules')
-    print('Direct' if direct else 'Full', len(plan))
+plan = install.inspect_bundle(root, open_runtime=True)
+if not install.has_native(plan):
+    raise ValueError('Missing native modules')
+print('Embedded host', len(plan))
 """
     subprocess.run([sys.executable, "-B", "-I", "-c", verify, kit], check=True)
 

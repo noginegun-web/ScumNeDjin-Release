@@ -1,6 +1,6 @@
 """ScumNeDjin setup and operator client. Network and hashing stay off Tk's thread."""
 from contextlib import nullcontext
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 from queue import Empty, Queue
 import sys
@@ -11,7 +11,6 @@ import webbrowser
 
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
-import direct
 import hosting
 import install
 from localfiles import LocalFiles
@@ -36,21 +35,16 @@ class Options:
     user: str = ""
     known_hosts: Path | None = None
     ca: Path | None = None
-    game_only: bool = True
     open_runtime: bool = False
     local_ip: str = ""
-    process_shop: bool = False
-    process_gamestores: bool = False
 
 
-def options(protocol, root, host="", port="", user="", trust="", game_only=None, open_runtime=False, local_ip=""):
+def options(protocol, root, host="", port="", user="", trust="", open_runtime=False, local_ip=""):
     root, host, user, trust = (s.strip() for s in (root, host, user, trust))
-    if game_only is None:
-        game_only = protocol != "local"
     if protocol == "local":
         if not Path(root).is_absolute():
             raise panel.Problem("Выберите локальную папку SCUM с Binaries и Saved.")
-        return Options(protocol, root, game_only=game_only, open_runtime=open_runtime)
+        return Options(protocol, root, open_runtime=open_runtime)
     if protocol not in ("ftps", "sftp") or not host or not user:
         raise panel.Problem("Укажите протокол, адрес хостинга и логин.")
     if not port.isascii() or not port.isdigit() or len(port) > 5 or not 1 <= int(port) <= 65535:
@@ -69,30 +63,21 @@ def options(protocol, root, host="", port="", user="", trust="", game_only=None,
         raise panel.Problem("Укажите IPv4 сетевого адаптера этого компьютера или оставьте поле пустым.") from None
     return Options(protocol, root, host, int(port), user,
                    path if protocol == "sftp" else None, path if protocol == "ftps" else None,
-                   game_only, open_runtime, local_ip)
+                   open_runtime, local_ip)
 
 
-def session(opts, password, stop, report, shop_key="", gamestores_key=""):
-    if opts.protocol == "local" and not opts.game_only:
-        launcher = Path(opts.root) / "ScumNeDjin" / "Start-Local.cmd"
-        if not launcher.is_file():
-            raise panel.Problem("Не найден Start-Local.cmd. Проверьте папку установленной панели.")
-        return f"Для локальной панели запустите файл\n{launcher}"
+def session(opts, password, stop, report):
     if opts.protocol == "local":
         try:
             manager = nullcontext(LocalFiles(opts.root))
         except (OSError, ValueError):
-            raise panel.Problem("Проверьте папку SCUM, установку мода и доступ к Binaries/Win64/nedjin_bridge.") from None
+            raise panel.Problem("Проверьте папку SCUM и доступ к Saved/ScumNeDjin/panel-link. Запустите сервер с модом.") from None
     else:
         manager = hosting.connect(opts.protocol, opts.host, opts.port, opts.user, password, opts.root,
-                                  opts.known_hosts, opts.ca, game_only=opts.game_only, local_ip=opts.local_ip)
+                                  opts.known_hosts, opts.ca, local_ip=opts.local_ip)
     with manager as remote:
         del password
-        link = direct.Direct(remote, BASE / "modules.json") if opts.game_only else hosting.Link(remote)
-        if opts.game_only and shop_key:
-            link.wargm_key = shop_key
-        if opts.game_only and gamestores_key:
-            link.gamestores_key = gamestores_key
+        link = hosting.Link(remote)
         folder = BASE / "wwwroot"
         with hosting.start(link, folder if folder.is_dir() else BASE.parent / "wwwroot") as server:
             if stop.is_set():
@@ -103,44 +88,21 @@ def session(opts, password, stop, report, shop_key="", gamestores_key=""):
             server.timeout = .2
             if not webbrowser.open(server.origin + "/#" + server.session):
                 raise panel.Problem("Не удалось открыть браузер по умолчанию.")
-            report("Панель открыта в браузере. Оставьте это окно открытым до конца работы.")
-            workers = []
-            try:
-                if opts.process_shop and opts.game_only and shop_key:
-                    import settlement
-                    workers.append(threading.Thread(target=settlement.poll, args=(link,stop,report),
-                                                    kwargs={"player_requests":True}))
-                if opts.process_gamestores and opts.game_only and gamestores_key:
-                    import gamestores
-                    workers.append(threading.Thread(target=gamestores.poll, args=(link,stop,report)))
-                for worker in workers:
-                    worker.start()
-                while not stop.is_set():
-                    server.handle_request()
-            finally:
-                if workers:
-                    stop.set()
-                    for worker in workers:
-                        if worker.ident is not None:
-                            worker.join()
-    return "Панель отключена."
+            report("Панель открыта в браузере. Оставьте мастер открытым, пока работаете в панели.")
+            while not stop.is_set():
+                server.handle_request()
+    return "Панель отключена. Настройки и обработка заказов остаются на игровом сервере."
 
 
-def perform(action, opts, password, stop, report, confirm, shop_key="", gamestores_key=""):
+def perform(action, opts, password, stop, report, confirm):
     if opts.protocol != "local" and not password:
         raise panel.Problem("Введите пароль файлового доступа.")
     if action == "connect":
-        if opts.process_shop and not shop_key:
-            raise panel.Problem("Для автоматической выдачи введите ключ проекта WarGM.")
-        if opts.process_gamestores and not gamestores_key:
-            raise panel.Problem("Для обработки заказов GameStores введите ключ магазина.")
-        if (shop_key or gamestores_key) and not opts.game_only:
-            raise panel.Problem("Ключ мастера предназначен для подключения в режиме «Только мод».")
-        return session(opts, password, stop, report, shop_key, gamestores_key)
+        return session(opts, password, stop, report)
     if action not in ("check", "install"):
         raise ValueError("Unknown operation")
     report("Сверяю состав комплекта и контрольные суммы…")
-    plan = install.inspect_bundle(BASE.parent, game_only=opts.game_only, open_runtime=opts.open_runtime)
+    plan = install.inspect_bundle(BASE.parent, game_only=False, open_runtime=opts.open_runtime)
     if stop.is_set():
         return CANCELLED
     manager = (nullcontext(install.Local(opts.root)) if opts.protocol == "local"
@@ -154,9 +116,7 @@ def perform(action, opts, password, stop, report, confirm, shop_key="", gamestor
             return CANCELLED
         summary = f"Проверено файлов — {len(plan)}. Объём — {sum(row[3] for row in plan):,} байт."
         if native:
-            summary += ("\nВерсия SCUMServer.exe подходит. Будут установлены шесть DLL. После запуска работают "
-                        "защита контейнеров и повторная загрузка транспорта. Гараж и чтение сохранения "
-                        "используются при обращении. Охоту можно включить отдельно в настройках.")
+            summary += "\nВерсия SCUMServer.exe подходит. Мод и панель запустятся вместе с сервером."
             if opts.open_runtime:
                 summary += "\nТакже будет установлен открытый UE4SS 4.0.0."
         elif opts.open_runtime:
@@ -166,14 +126,10 @@ def perform(action, opts, password, stop, report, confirm, shop_key="", gamestor
         if action == "check":
             return summary + "\nПапка подходит для первой установки. Записи не было. Запуск модов не проверен."
         location = opts.root if opts.protocol == "local" else f"{opts.host}:{opts.port}  {opts.root}"
-        mode = "Только мод и настройки" if opts.game_only else "Мод, настройки и приложение панели"
-        if not confirm(f"{location}\n{mode}\n{summary}") or stop.is_set():
+        if not confirm(f"{location}\nМод с панелью управления\n{summary}") or stop.is_set():
             return CANCELLED
         install.install(target, plan, write=True, report=report, open_runtime=opts.open_runtime)
-    if opts.protocol == "local" and not opts.game_only:
-        return "Запустите сервер и откройте SCUM → ScumNeDjin → Start-Local.cmd."
-    extra = "" if opts.game_only else " Запустите на хостинге и приложение панели."
-    return "Файлы проверены. Запустите сервер с модом." + extra + " Затем нажмите «Подключиться»."
+    return "Файлы проверены. Запустите игровой сервер и нажмите «Подключиться»."
 
 
 class Wizard:
@@ -215,34 +171,16 @@ class Wizard:
         self.directory.grid(row=7, column=2, padx=(8, 0))
         self.key = ttk.Button(body, text="Файл…", command=lambda: self.browse("trust"))
         self.key.grid(row=8, column=2, padx=(8, 0))
-        self.only = tk.BooleanVar(value=True)
-        self.toggle = ttk.Checkbutton(body, text="Только мод, без отдельного приложения .NET на сервере",
-                                      variable=self.only, command=self.configure)
-        self.toggle.grid(row=10, columnspan=3, sticky="w", pady=(9, 3))
         self.runtime = tk.BooleanVar(value=False)
         self.runtime_toggle = ttk.Checkbutton(body, text="Установить открытый UE4SS 4.0.0 на чистый сервер Windows",
                                               variable=self.runtime)
-        self.runtime_toggle.grid(row=11, columnspan=3, sticky="w")
+        self.runtime_toggle.grid(row=10, columnspan=3, sticky="w", pady=(9, 3))
         self.hint = ttk.Label(body, wraplength=535)
-        ttk.Label(body, text="Ключ WarGM для ПК").grid(row=12, column=0, sticky="w")
-        self.fields["shop_key"] = ttk.Entry(body, width=40, show="*", exportselection=False)
-        self.fields["shop_key"].grid(row=12, column=1, sticky="ew", pady=3)
-        ttk.Label(body, text="необязательно").grid(row=12, column=2, padx=(8, 0))
-        self.auto_shop = tk.BooleanVar(value=False)
-        self.shop_toggle = ttk.Checkbutton(body, text="Обрабатывать /wargm и автовыдачу по настройкам WarGM",
-                                          variable=self.auto_shop)
-        self.shop_toggle.grid(row=13, columnspan=3, sticky="w")
-        ttk.Label(body, text="Ключ GameStores для ПК").grid(row=14,column=0,sticky="w")
-        self.fields["gamestores_key"]=ttk.Entry(body,width=40,show="*",exportselection=False)
-        self.fields["gamestores_key"].grid(row=14,column=1,sticky="ew",pady=3)
-        ttk.Label(body,text="необязательно").grid(row=14,column=2,padx=(8,0))
-        self.auto_gamestores=tk.BooleanVar(value=False)
-        self.gs_toggle=ttk.Checkbutton(body,text="Обрабатывать /pay и автовыдачу по настройкам GameStores",
-                                       variable=self.auto_gamestores)
-        self.gs_toggle.grid(row=15,columnspan=3,sticky="w")
-        self.hint.grid(row=16, columnspan=3, sticky="w", pady=4)
+        self.hint.grid(row=11, columnspan=3, sticky="w", pady=4)
+        self.stores = ttk.Label(body, wraplength=535)
+        self.stores.grid(row=12, columnspan=3, sticky="w", pady=4)
         actions = ttk.Frame(body)
-        actions.grid(row=17, columnspan=3, sticky="ew", pady=10)
+        actions.grid(row=13, columnspan=3, sticky="ew", pady=10)
         self.buttons = []
         for action, text in (("check", "Проверить"), ("install", "Установить"), ("connect", "Подключиться")):
             button = ttk.Button(actions, text=text, command=lambda a=action: self.begin(a))
@@ -252,8 +190,8 @@ class Wizard:
         self.cancel.pack(side="right")
         self.status = ttk.Label(body, text="Пароль не сохраняется. Введите его перед каждой операцией.",
                                 wraplength=530, justify="left")
-        self.status.grid(row=18, columnspan=3, sticky="nw")
-        window.minsize(615, 630)
+        self.status.grid(row=14, columnspan=3, sticky="nw")
+        window.minsize(615, 570)
         self.configure()
         window.after(80, self.poll)
 
@@ -277,29 +215,21 @@ class Wizard:
             self.put("local_ip", "")
             self.put("password", "")
             self.put("root", "" if local else "/SCUM")
-            self.only.set(not local)
             self.runtime.set(False)
         self.trust_label.configure(text="known_hosts" if protocol == "sftp" else "Сертификат")
         hint = {"ftps": "Оставьте поле пустым для системного доверия. Можно выбрать CA в PEM или проверенный .cer самого сервера.",
                 "sftp": "Для SFTP нужен Paramiko и файл known_hosts с проверенным ключом сервера.",
-                "local": ("Выберите папку SCUM с Binaries и Saved. Запустите сервер с модом и нажмите «Подключиться»."
-                          if self.only.get() else "Выберите папку с Binaries и Saved. Панель .NET запускается через Start-Local.cmd.")}
+                "local": "Выберите папку SCUM с Binaries и Saved. Запустите сервер с модом и нажмите «Подключиться»."}
         self.hint.configure(text=hint[protocol])
+        self.stores.configure(text="Ключи WarGM и GameStores вводятся в настройках магазинов на сервере. " +
+            ("Мастер можно закрыть. Для обработки заказов оставьте игровой сервер включённым." if local else
+             "После настройки можно выключить ПК. Заказы обрабатывает сервер на хостинге."))
         self.mode.configure(state="disabled" if self.busy else "readonly")
         self.runtime_toggle.configure(state="disabled" if self.busy else "normal")
-        if not self.only.get() or event is not None:
-            self.put("shop_key", "")
-            self.put("gamestores_key", "")
-            self.auto_shop.set(False)
-            self.auto_gamestores.set(False)
-        self.shop_toggle.configure(state="normal" if not self.busy and self.only.get() else "disabled")
-        self.gs_toggle.configure(state="normal" if not self.busy and self.only.get() else "disabled")
         for field, widget in self.fields.items():
-            disabled = self.busy or (local and field not in ("root", "shop_key","gamestores_key")) or (field == "local_ip" and protocol != "ftps")
-            disabled = disabled or (field in ("shop_key","gamestores_key") and not self.only.get())
+            disabled = self.busy or (local and field != "root") or (field == "local_ip" and protocol != "ftps")
             widget.configure(state="disabled" if disabled else "normal")
         self.key.configure(state="disabled" if self.busy or local else "normal")
-        self.toggle.configure(state="disabled" if self.busy else "normal")
         self.directory.configure(state="normal" if local and not self.busy else "disabled")
         for button in self.buttons:
             button.configure(state="disabled" if self.busy else "normal")
@@ -310,39 +240,29 @@ class Wizard:
             return
         values = {k: entry.get() for k, entry in self.fields.items()}
         password = values.pop("password")
-        shop_key = values.pop("shop_key").strip()
-        gs_key = values.pop("gamestores_key").strip()
         try:
-            opts = options(PROTOCOLS[self.mode.get()], game_only=self.only.get(),
-                           open_runtime=self.runtime.get(), **values)
-            opts = replace(opts, process_shop=action=="connect" and opts.game_only and self.auto_shop.get(),
-                           process_gamestores=action=="connect" and opts.game_only and self.auto_gamestores.get())
+            opts = options(PROTOCOLS[self.mode.get()], open_runtime=self.runtime.get(), **values)
         except panel.Problem as error:
             self.status.configure(text=str(error))
             return
         self.put("password", "")
-        self.put("shop_key", "")
-        self.put("gamestores_key", "")
-        self.auto_shop.set(False)
-        self.auto_gamestores.set(False)
         self.stop.clear()
         self.decision.clear()
         self.busy = True
         self.configure()
         self.cancel.configure(text="Отключиться" if action == "connect" else "Отменить")
         self.status.configure(text="Подождите…")
-        threading.Thread(target=self.worker, args=(action,opts,password,shop_key if action=="connect" else "",
-                                                  gs_key if action=="connect" else "")).start()
+        threading.Thread(target=self.worker, args=(action,opts,password)).start()
 
     def confirm(self, summary):
         self.queue.put(("confirm", summary))
         self.decision.wait()
         return self.writing
 
-    def worker(self, action, opts, password, shop_key="", gs_key=""):
+    def worker(self, action, opts, password):
         try:
             result = perform(action, opts, password, self.stop,
-                             lambda text: self.queue.put(("info", text)), self.confirm, shop_key, gs_key)
+                             lambda text: self.queue.put(("info", text)), self.confirm)
         except Exception as error:
             result = (str(error) if isinstance(error, (panel.Problem, hosting.Problem)) else
                       "Не удалось выполнить операцию. Проверьте комплект, адрес, доступ, ключи и путь к SCUM.")

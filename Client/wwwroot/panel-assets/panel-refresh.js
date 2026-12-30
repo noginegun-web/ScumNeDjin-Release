@@ -134,7 +134,9 @@
     const ids=[...requested].slice(0,25);ids.forEach(id=>requested.delete(id));pending=true;
     try{
       const url=new URL('/api/steam-profiles',location.origin);url.searchParams.set('ids',ids.join(','));
-      const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(8000)});
+      const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(8000),
+        mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer',
+        headers:location.protocol==='https:' ? {'X-API-KEY':state.apiKey} : {}});
       if(!response.ok)throw new Error('steam_unavailable');
       const body=await response.json();
       for(const id of ids){const data=body.profiles?.[id];profiles.set(id,{data:data?.steamId===id?data:{steamId:id,failed:true,checkedAt:null},at:Date.now()});}

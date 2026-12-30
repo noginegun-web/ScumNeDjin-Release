@@ -1154,7 +1154,7 @@ function api(path, opts = {}) {
     return Promise.reject(error);
   }
   const headers = Object.assign({ 'X-API-KEY': state.apiKey }, opts.headers || {});
-  // Warden-style request correlation for server/proxy logs, without changing
+  // request correlation for server/proxy logs, without changing
   // the existing API-key gate or command semantics.  The native bridge keeps
   // its own operationId in the command receipt.
   if (!headers['X-Request-ID'] && !headers['x-request-id']) {
@@ -1165,7 +1165,7 @@ function api(path, opts = {}) {
   const url = base && /^https?:\/\//i.test(base) ? `${base}${path}` : path;
   const method = String(opts.method || 'GET').toUpperCase();
   const requestedTimeout = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : (method === 'GET' ? 45000 : 120000);
-  const timeoutMs = sessionStorage.getItem('hostLinkSession') ? Math.max(80000, requestedTimeout) : requestedTimeout;
+  const timeoutMs = location.protocol === 'http:' && sessionStorage.getItem('hostLinkSession') ? Math.max(80000, requestedTimeout) : requestedTimeout;
   const controller = !opts.signal && typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
   const requestOptions = Object.assign({}, opts, {
@@ -1174,6 +1174,13 @@ function api(path, opts = {}) {
     signal: opts.signal || (controller && controller.signal) || undefined
   });
   delete requestOptions.timeoutMs;
+  if (location.protocol === 'https:') {
+    if (base || typeof path !== 'string' || !path.startsWith('/api/')) {
+      if (timer) window.clearTimeout(timer);
+      return Promise.reject(new Error('Запрос вне панели отклонён.'));
+    }
+    Object.assign(requestOptions, {mode:'same-origin', redirect:'error', credentials:'omit', referrerPolicy:'no-referrer'});
+  }
   return fetch(url, requestOptions)
     .then(async res => {
       const text = await res.text();
@@ -1312,7 +1319,7 @@ async function downloadDiagnosticsPackage() {
   if (!state.apiKey) throw new Error('Ключ доступа не задан.');
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const headers = { 'X-API-KEY': state.apiKey };
-  const response = window.SCUMNED_PORTAL ? null : await fetch(diagnosticsArchiveUrl(), { headers, cache: 'no-store' });
+  const response = window.SCUMNED_PORTAL ? null : await fetch(diagnosticsArchiveUrl(), { headers, cache:'no-store', mode:'same-origin', redirect:'error', credentials:'omit', referrerPolicy:'no-referrer' });
   let textFallback = window.SCUMNED_PORTAL || [404, 405, 501].includes(response.status);
   if (response && !response.ok && !textFallback) {
     const text = await response.text().catch(() => '');
@@ -2506,7 +2513,7 @@ const configLabels = {
   WargmServerId: 'ID сервера Wargm',
   ShopId: 'ID магазина GameStores',
   StoreId: 'ID магазина GameStores',
-  SecretKey: 'Ключ GameStores. В режиме «Только мод» оставьте поле пустым и введите ключ в мастере на ПК',
+  SecretKey: 'Ключ GameStores',
   ServerId: 'ID сервера GameStores',
   GameStoresServerId: 'ID сервера GameStores',
   PollIntervalSeconds: 'Интервал опроса, сек',
@@ -5258,7 +5265,7 @@ async function refreshEvents() {
   els.recentEvents.innerHTML = renderEvents(list.slice(0, 8));
 }
 
-// Warden-inspired staff audit surface.  Midway keeps this strictly read-only:
+// staff audit surface.  Midway keeps this strictly read-only:
 // reads the action journal once; command receipts and background checks are
 // views of that journal, not duplicate event/diagnostic endpoints.
 function auditRedactText(value) {
@@ -9833,12 +9840,21 @@ function renderWargmModuleFields(config) {
       complexBlocks.push(renderObjectEditor(key, value));
       return;
     }
+    if (/^(apikey|secretkey)$/i.test(key) && typeof value === 'string') {
+      const label = String(key).toLowerCase() === 'apikey' ? 'Ключ WarGM' : 'Ключ GameStores';
+      primitiveRows.push(`<div class="setting-row module-setting-row">
+        <div class="setting-label"><label>${label}</label><span>Хранится на игровом сервере. Доступ к файлам сервера даёт доступ к ключу.</span></div>
+        <div class="setting-control"><input type="password" autocomplete="off" spellcheck="false"
+          data-config-key="${escapeAttr(key)}" value="${escapeAttr(value)}" aria-label="${label}"/></div>
+      </div>`);
+      return;
+    }
     primitiveRows.push(renderConfigSettingRow(key, value));
   });
   const active = state.wargmConfigTab === 'products' ? 'products' : 'settings';
   const settings = `<section class="setting-group card module-basic-settings">
     <h3><span class="icon">⚙</span> Основные настройки</h3>
-    <div class="setting-list">${primitiveRows.join('') || '<div class="muted-line">Основных параметров пока нет.</div>'}</div>
+    <p class="module-settings-help">Ключ и правила выдачи сохраните в этой панели. Заказы обрабатывает игровой сервер, пока он запущен. После настройки мастер можно закрыть.</p>\n    <div class="setting-list">${primitiveRows.join('') || '<div class="muted-line">Основных параметров пока нет.</div>'}</div>
   </section>
   ${complexBlocks.length ? `<div class="module-complex-settings">${complexBlocks.join('')}</div>` : ''}`;
   return `<div class="module-settings-view wargm-module-view">
@@ -15066,6 +15082,13 @@ async function verifyPanelCredentials(apiKey, apiBase = '') {
 
   const previous = { apiKey: state.apiKey, apiBase: state.apiBase };
   const normalizedBase = normalizeApiBase(apiBase);
+  const https = location.protocol === 'https:';
+  if (!https && !(location.protocol === 'http:' && location.hostname === '127.0.0.1')) {
+    throw new Error('Для удалённого входа откройте панель по HTTPS.');
+  }
+  if (https && (!/^[0-9a-f]{64}$/.test(key) || (apiBase && normalizedBase !== location.origin))) {
+    throw new Error('Проверьте адрес панели и ключ доступа.');
+  }
   state.apiConnectionGeneration = (Number(state.apiConnectionGeneration) || 0) + 1;
   renderRecentMapPoints();
   state.apiKey = key;
@@ -15073,7 +15096,10 @@ async function verifyPanelCredentials(apiKey, apiBase = '') {
   currentLogContext();
   try {
     // /api/status is protected by the runtime API key and is read-only.
-    await api('/api/status');
+    const status = await api('/api/status');
+    if (https && (status?.ok !== true || status.mode !== 'server' || !status.bridge)) {
+      throw new Error('Панель не подтвердила состояние сервера.');
+    }
     return true;
   } catch (error) {
     state.apiKey = previous.apiKey;
@@ -15090,7 +15116,7 @@ function startAuthenticatedPanel() {
   document.documentElement.classList.remove('panel-access-locked');
   document.title = 'ScumNeD';
   if (els.panelAccessKey) els.panelAccessKey.value = '';
-  if (els.apiKey) els.apiKey.value = state.apiKey;
+  if (els.apiKey) els.apiKey.value = location.protocol === 'https:' ? '' : state.apiKey;
   if (els.serverHost) els.serverHost.value = state.apiBase || window.location.origin;
 
   // Catalogs are loaded when a page actually needs them.
@@ -15112,8 +15138,11 @@ async function unlockPanelFromGate() {
     // The access screen always validates against the panel currently open in this tab.
     await verifyPanelCredentials(key, '');
     startAuthenticatedPanel();
-  } catch (_) {
-    setPanelAccessError('Ключ не принят или панель пока недоступна.');
+  } catch (error) {
+    if (location.protocol === 'https:' && els.panelAccessKey) els.panelAccessKey.value = '';
+    setPanelAccessError(error?.httpStatus === 429
+      ? 'Слишком много попыток входа. Повторите через минуту.'
+      : 'Ключ не принят или панель пока недоступна.');
     if (els.panelAccessKey) els.panelAccessKey.focus();
   } finally {
     setPanelAccessBusy(false);
@@ -15238,7 +15267,7 @@ if (els.taskSearch) els.taskSearch.addEventListener('input', () => {
   renderTasks();
 });
 
-els.apiKey.value = state.apiKey;
+els.apiKey.value = location.protocol === 'https:' ? '' : state.apiKey;
 if (els.serverHost) els.serverHost.value = state.apiBase || window.location.origin;
 if (window.SCUMNEDI18n) {
   window.addEventListener('scumned:languagechange', event => {
@@ -15267,7 +15296,7 @@ if (els.panelLanguage && !window.SCUMNEDI18n) {
 els.saveApiKey.addEventListener('click', async () => {
   try {
     await verifyPanelCredentials(els.apiKey ? els.apiKey.value : '', els.serverHost ? els.serverHost.value : '');
-    if (els.apiKey) els.apiKey.value = state.apiKey;
+    if (els.apiKey) els.apiKey.value = location.protocol === 'https:' ? '' : state.apiKey;
     if (els.serverHost) els.serverHost.value = state.apiBase || window.location.origin;
     showResult(els.quickResult, 'Подключено. Обновляю состояние...');
     refreshCatalogs().catch(toast);

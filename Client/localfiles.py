@@ -1,17 +1,15 @@
-"""Local transport for Direct. The game owns all files except our pending request."""
+"""Local transport for SCUM/Saved/ScumNeDjin/panel-link."""
 import os
 from pathlib import Path
 import re
 import stat
 
 import panel
+from hosting import REQUEST_LIMIT, RESPONSE_LIMIT
 
 
-_COMMANDS = ("command.json", "managed-command.json")
-_MAILBOX = {"heartbeat.json": 2048, "claimed.json": 65536, **dict.fromkeys(_COMMANDS, 65536),
-            "result.json": 2 * 1024 * 1024, "managed-result.json": 2 * 1024 * 1024}
 _TEMP = re.compile(r"[a-f0-9]{32}\.tmp")
-_LOG = re.compile(r"(?:chat|login|vehicle_destruction)_[0-9]{14}\.log")
+_RESPONSE = re.compile(r"[a-f0-9]{32}\.response")
 
 
 def _directory(path):
@@ -29,28 +27,24 @@ def _check(info):
         raise ValueError("Not a single regular file")
 
 
-def _read(path, limit, *, journal=False):
+def _read(path, limit):
     before = path.lstat()
     _check(before)
     size = before.st_size
-    if not journal and size > limit:
+    if size > limit:
         raise ValueError("Oversized mailbox file")
-    # Keep UTF-16 code units aligned in a tail read.
-    offset = (max(0, size - limit) + 1) & ~1
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     with os.fdopen(os.open(path, flags), "rb") as stream:
         opened = os.fstat(stream.fileno())
         _check(opened)
         if not os.path.samestat(before, opened):
             raise ValueError("File replaced while opening")
-        stream.seek(offset)
-        data = stream.read(size - offset)
+        data = stream.read(size)
         after = os.fstat(stream.fileno())
         _check(after)
-    if len(data) != size - offset or (not journal and
-            (after.st_size != size or after.st_mtime_ns != before.st_mtime_ns)):
+    if len(data) != size or after.st_size != size or after.st_mtime_ns != before.st_mtime_ns:
         raise ValueError("File changed during read")
-    return data, offset
+    return data, after
 
 
 class LocalFiles:
@@ -59,42 +53,40 @@ class LocalFiles:
         if (not root.is_absolute() or ".." in root.parts or root.anchor.startswith(("\\\\", "//"))
                 or any(":" in p or p.endswith((" ", ".")) for p in root.parts[1:])):
             raise ValueError("Choose a local SCUM folder")
-        self._mail = root / "Binaries" / "Win64" / "nedjin_bridge"
-        self._logs = root / "Saved" / "SaveFiles" / "Logs"
+        self._mail = root / "Saved" / "ScumNeDjin" / "panel-link"
         self._root_id = _directory(root)
         self._mail_id = _directory(self._mail)
-        self._saved_id = _directory(root / "Saved")
         self._pending = {}
+        self._requests = set()
+        self._responses = {}
 
-    @property
-    def client(self):
-        return self
-
-    def _folder(self, *, logs=False):
-        root = self._mail.parents[2]
-        if _directory(root) != self._root_id:
+    def _folder(self):
+        if _directory(self._mail.parents[2]) != self._root_id:
             raise ValueError("SCUM directory replaced")
-        if logs:
-            if _directory(root / "Saved") != self._saved_id:
-                raise ValueError("Save directory replaced")
-            _directory(self._logs)
-            return self._logs
         if _directory(self._mail) != self._mail_id:
             raise ValueError("Mailbox replaced")
         return self._mail
 
     def read(self, name, limit):
-        if name not in _MAILBOX or type(limit) is not int or limit < 0:
+        if type(limit) is not int or limit < 0:
             raise ValueError("Invalid mailbox request")
-        path = self._folder() / name
+        key = name == "access.key"
+        if not key and (not _RESPONSE.fullmatch(name) or name not in self._requests):
+            raise ValueError("Unknown response")
         try:
-            return _read(path, min(limit, _MAILBOX[name]))[0]
+            body, identity = _read(self._folder() / name, min(limit, 64 if key else RESPONSE_LIMIT))
         except FileNotFoundError:
+            if key:
+                raise
+            self._folder()
             return None
+        if not key:
+            self._responses[name] = identity
+        return body
 
     def put(self, name, payload):
         if (not _TEMP.fullmatch(name) or not isinstance(payload, bytes)
-                or not 0 < len(payload) <= _MAILBOX["command.json"]):
+                or not 0 < len(payload) <= REQUEST_LIMIT):
             raise ValueError("Invalid pending request")
         path = self._folder() / name
         with path.open("xb") as stream:
@@ -116,7 +108,7 @@ class LocalFiles:
         return path
 
     def rename(self, old, new):
-        if new not in _COMMANDS:
+        if not _TEMP.fullmatch(old) or new != old[:-4] + ".request":
             raise ValueError("Invalid mailbox destination")
         path = self._owned(old)
         dest = self._folder() / new
@@ -128,23 +120,22 @@ class LocalFiles:
             os.link(path, dest, follow_symlinks=False)
             path.unlink()
         del self._pending[old]
+        self._requests.add(old[:-4] + ".response")
 
     def delete(self, name):
-        self._owned(name).unlink()
-        del self._pending[name]
-
-    def journal_names(self):
-        with os.scandir(self._folder(logs=True)) as entries:
-            for entry in entries:
-                if _LOG.fullmatch(entry.name):
-                    # Win32 directory enumeration does not supply a link count.
-                    info = os.lstat(entry.path)
-                    if stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and not (
-                            getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-                        yield entry.name
-
-    def journal_tail(self, name):
-        from scum_logs import _TAIL
-        if not _LOG.fullmatch(name):
-            raise ValueError("Invalid SCUM journal")
-        return _read(self._folder(logs=True) / name, _TAIL, journal=True)
+        if name in self._pending:
+            self._owned(name).unlink()
+            del self._pending[name]
+            return
+        before = self._responses.get(name)
+        if before is None:
+            raise ValueError("Not a read response")
+        path = self._folder() / name
+        current = path.lstat()
+        _check(current)
+        if (not os.path.samestat(before, current) or current.st_size != before.st_size
+                or current.st_mtime_ns != before.st_mtime_ns):
+            raise ValueError("Response changed")
+        path.unlink()
+        self._requests.remove(name)
+        del self._responses[name]

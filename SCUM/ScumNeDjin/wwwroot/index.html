@@ -137,11 +137,7 @@
 <label for="apiKey">Ключ доступа</label>
 <input aria-label="Ключ доступа" autocomplete="off" id="apiKey" placeholder="Ключ доступа" type="password"/>
 <button class="btn primary" id="connectBtn">Переподключить</button>
-<label for="panelLanguage">Язык панели</label>
-<select id="panelLanguage">
-<option value="ru">Русский</option>
-<option value="en">English</option>
-</select>
+
 </div>
 </details>
 <div class="sidebar-footer">
@@ -159,7 +155,11 @@
 <span class="pill" id="bridgePill">мост: ...</span>
 <span class="pill" id="playersPill">игроки: 0</span>
 <span aria-live="polite" class="refresh-meta" id="refreshMeta" role="status">Ещё не обновлялось</span>
-<button aria-label="Обновить текущий раздел" class="icon-btn" id="refreshBtn" title="Обновить текущий раздел">↻</button>
+<button aria-label="Обновить текущий раздел" class="icon-btn" id="refreshBtn" title="Обновить текущий раздел">↻</button><span aria-hidden="true">◎</span>
+<select aria-label="Язык панели" id="panelLanguage" style="width:152px;max-width:32vw">
+<option value="ru">Русский</option>
+<option value="en">English</option>
+</select>
 </div>
 </header>
 <section class="page active dashboard-page" id="page-servers">

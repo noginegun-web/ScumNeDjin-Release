@@ -114,7 +114,7 @@ class Sftp:
 def connect(protocol, host, port, user, password, root, known_hosts=None, ca=None, *, game_only=False, local_ip=""):
     folder = remote_folder(root)
     if game_only:
-        folder = str(PurePosixPath(root) / "Binaries" / "Win64" / "nedjin_bridge")
+        raise ValueError("Expected the server panel mailbox")
     if (not host or not user or not password or not 0 < port <= 65535 or
             any(c in host for c in "/\\@ ") or
             any(ord(c) < 32 or ord(c) == 127 for c in host + user + password)):
@@ -349,7 +349,6 @@ def main():
     parser.add_argument("host")
     parser.add_argument("root", help="Абсолютный путь к папке SCUM на хостинге")
     parser.add_argument("--user", required=True)
-    parser.add_argument("--game-only", action="store_true", help="Подключиться напрямую к моду SCUM")
     parser.add_argument("--port", type=int)
     parser.add_argument("--known-hosts", type=Path)
     parser.add_argument("--ca", type=Path, help="Корневой сертификат PEM или проверенный сертификат сервера .cer")
@@ -365,15 +364,9 @@ def main():
     try:
         password = getpass.getpass("Пароль доступа к файлам хостинга: ")
         with connect(args.protocol, args.host, port, args.user, password,
-                     args.root, args.known_hosts, args.ca, game_only=args.game_only) as remote:
+                     args.root, args.known_hosts, args.ca) as remote:
             del password
-            if args.game_only:
-                sys.path.insert(0, str(BASE))
-                sys.modules["hosting"] = sys.modules[__name__]
-                from direct import Direct
-                link = Direct(remote, BASE / "modules.json")
-            else:
-                link = Link(remote)
+            link = Link(remote)
             with start(link, folder) as server:
                 if not webbrowser.open(server.origin + "/#" + server.session):
                     raise Problem(503, "Не удалось открыть браузер по умолчанию.")

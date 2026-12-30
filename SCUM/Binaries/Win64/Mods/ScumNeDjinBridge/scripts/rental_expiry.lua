@@ -110,9 +110,15 @@ return function(api,json)
     if exists~=true or mark or api.readAll(path..".nedjin-rollback") or api.priorRentalReturn(job.row) then
       release(job);return
     end
+    -- The single-dispatch route requires a live RPC. An offline owner is
+    -- not a failed attempt: leave the lease unreserved until a later sweep.
+    -- Never clear a reservation after dispatch, even if its reply was lost.
+    local live=api.resolveRentalNoticePlayer(job.owner.steam,"","","cleanup-expired")
+    if not live or live.steam~=job.owner.steam or not live.rpc or not api.isValidObject(live.rpc)
+      or not api.playerInfoHasLiveAdminChannel(live) or not same(job) then release(job);return end
     if not api.writeAll(path,job.identity,function(original) return original==nil end)
       or api.readAll(path)~=job.identity or not same(job) then release(job);return end
-    if not api.destroyVehicleRef(job.id,job.owner,"cleanup-expired") then release(job);return end
+    if not api.destroyVehicleRef(job.id,live,"cleanup-expired") then release(job);return end
     local queued=api.nativeVehiclePollGoneAsync(job.id,"expire-after-"..job.id,
       guarded(job,function(read,gone)
         if read==true and gone==false then settle(job) else release(job) end

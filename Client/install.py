@@ -20,6 +20,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import panel
 import secureftp
+from host_files import MANAGED
 
 APP = "SCUM/ScumNeDjin/"
 WIN = "SCUM/Binaries/Win64/"
@@ -39,6 +40,7 @@ MINHOOK_LICENSE = "d5c2224982b0b95a16b098a561335fa93f3eaf4d0aa964b7843edb986df78
 # A manifest can describe the old Lua-only package or this complete, pinned set.
 # Activation and consent files are created on the destination, never imported.
 NATIVE_SHA256 = {
+    APP + "host-stock.dll": "9c43c364aac6afe3796ea86b82e96a6686a4728af0941db2fb65ea6e389bf5d7",
     MOD + "native/balance-stock.dll": "5ee91f8d2edfb89b6aa93dc61ae3872d3807e137e7ff3b3eece55e4dd2fa4711",
     MOD + "native/loot-stock.dll": "d37ae817291a601c0dc0070fc5bf153971c4fced58215f0acc6038e52f2b9054",
     MOD + "native/garage-stock.dll": "e488b30842f586b6975cb64d9c7d38738ecc23e33d5ef148b9d2eb98d90afce1",
@@ -64,8 +66,8 @@ RUNTIME_CONFLICTS = panel.LOADER_FILES | {
     "xinput1_3.dll", "xinput1_4.dll", "dsound.dll", "dllmods", "ue4ss_signatures",
 }
 REQUIRED = {
-    APP + "ScumWarden.Server.exe", APP + "e_sqlite3.dll", APP + "modules.json",
-    APP + "Start-Local.cmd", APP + "wwwroot/index.html", APP + "wwwroot/panel-assets/app.js",
+    *(APP + name for name in MANAGED), APP + "modules.json", APP + "host-stock.dll", MAILBOX,
+    APP + "wwwroot/index.html", APP + "wwwroot/panel-assets/app.js",
     APP + "wwwroot/panel-assets/host-start.js", ACTIVE, MOD + "scripts/main.lua",
     MOD + "scripts/bot_shop_json.lua", WIN + "nedjin_bridge/README.txt",
 }
@@ -148,17 +150,16 @@ def inspect_bundle(folder, *, game_only=False, open_runtime=False):
     if manifest.stat().st_size > 2 * 1024 * 1024:
         raise panel.Problem("Слишком большой список файлов.")
     hashes = json.loads(manifest.read_text("utf-8-sig"), object_pairs_hook=panel.unique)
-    required = {name for name in REQUIRED if not game_only or not name.startswith(APP)}
+    required = REQUIRED
     if (not isinstance(hashes, dict) or not required <= hashes.keys() or len(hashes) > 4096 or
             len({name.casefold() for name in hashes}) != len(hashes)):
         raise panel.Problem("В files.json неполный или неоднозначный список файлов.")
-    if game_only and (MAILBOX not in hashes or not any(name.startswith(CONFIG) for name in hashes)):
-        raise panel.Problem("Для режима --game-only нужны config_mailbox.lua и стартовые настройки.")
+    if not any(name.startswith(CONFIG) for name in hashes):
+        raise panel.Problem("Отсутствуют стартовые настройки.")
     for name, value in hashes.items():
         if not allowed(name) or not isinstance(value, str) or not re.fullmatch("[0-9a-fA-F]{64}", value):
             raise panel.Problem("Недопустимый путь или SHA-256 в files.json.")
-    plan = [entry for entry in checked_tree(folder, folder / "SCUM", hashes)
-            if not (game_only and entry[0].startswith(APP))]
+    plan = list(checked_tree(folder, folder / "SCUM", hashes))
     if open_runtime:
         runtime = folder / RUNTIME_DIR
         plan.extend((WIN + name, path, digest, size)
@@ -435,14 +436,13 @@ def install(target, plan, *, write=False, report=print, open_runtime=False):
         if marker is None or len(marker.parents) < len(PurePosixPath(ACTIVE).parts):
             raise panel.Problem("В комплекте отсутствует мод ScumNeDjinBridge.")
         folder = marker.parents[len(PurePosixPath(ACTIVE).parts) - 1]
-        game_only = not any(name.startswith(APP) for name, *_ in plan)
-        if plan != inspect_bundle(folder, game_only=game_only, open_runtime=open_runtime):
+        if plan != inspect_bundle(folder, open_runtime=open_runtime):
             raise panel.Problem("Изменился состав установки. Записи не было.")
     elif any(not allowed(name) for name, *_ in plan):
         raise panel.Problem("Недопустимый путь для записи. Установка UE4SS требует --open-runtime.")
     if native:
-        report("Проверяю SCUMServer.exe и UE4SS для шести библиотек. Ключ --install подтверждает установку "
-               "гаража, защиты контейнеров, восстановления транспорта, чтения сохранения и охоты. "
+        report("Проверяю SCUMServer.exe и UE4SS для семи библиотек. Ключ --install подтверждает установку "
+               "гаража, защиты контейнеров, восстановления транспорта, чтения сохранения, охоты, сбора предметов и панели. "
                "События охоты включаются отдельно в настройках.")
     mods, existing = _destination(target, open_runtime, native)
     root = target.root
@@ -538,8 +538,6 @@ def main():
             else:
                 command.add_argument("--ca", type=Path)
         command.add_argument("root", help="Папка SCUM, в которой находятся Binaries и Saved.")
-        command.add_argument("--game-only", action="store_true",
-                             help="Только мод, канал связи и настройки, без отдельной программы на сервере.")
         command.add_argument("--open-runtime", action="store_true",
                              help="Добавить UE4SS 4.0.0 на чистый сервер Windows с разрешения хостера.")
         command.add_argument("--install", action="store_true",
@@ -548,7 +546,7 @@ def main():
                                   "чтения сохранений, если они входят в комплект.")
     args = cli.parse_args()
     try:
-        plan = inspect_bundle(BASE.parent, game_only=args.game_only, open_runtime=args.open_runtime)
+        plan = inspect_bundle(BASE.parent, open_runtime=args.open_runtime)
         if args.install:
             print("Установка на остановленный сервер. Не изменяйте файлы параллельно.", flush=True)
         if args.protocol == "local":
