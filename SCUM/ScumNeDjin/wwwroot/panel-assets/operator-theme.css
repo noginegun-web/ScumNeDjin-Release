@@ -1,0 +1,129 @@
+/* ScumNeDjin · MOD+ и проект MIDWAY.
+   Keep layout, access gates, map categories and status meanings independent of the theme. */
+html.midway-unified,html.midway-unified body#midwayPanel{
+ --brand-bg:#0e1013;--brand-surface:#191c21;--brand-raised:#22262d;--brand-line:#30343c;
+ --brand-text:#f3f4f6;--brand-muted:#a4aab5;--brand-accent:#ff7a30;--brand-accent-text:#ff9a57;
+ --brand-active:#ff7a3015;--brand-active-line:#ff7a303d;--brand-input:#12151a;
+ --bg:var(--brand-bg);--panel:var(--brand-surface);--panel-2:var(--brand-raised);--surface:var(--brand-surface);
+ --panel-hover:#282d35;--ink:var(--brand-text);--text:var(--brand-text);--muted:var(--brand-muted);
+ --line:var(--brand-line);--border:var(--brand-line);--panel-border:var(--brand-line);
+ --accent:var(--brand-accent);--accent-2:#ff9a57;--accent-glow:#ff7a3020;--accent-soft:#ff7a3015;
+ --side:#111318;--side-ink:#c6cad2;--shadow:0 12px 36px #0003;--radius:10px;--radius-control:7px;
+ --ndj-bg:var(--brand-bg);--ndj-surface:var(--brand-surface);--ndj-surface-2:var(--brand-raised);
+ --ndj-line:var(--brand-line);--ndj-line-strong:#3c424c;--ndj-text:var(--brand-text);--ndj-muted:var(--brand-muted);
+ --ndj-accent:var(--brand-accent);--ndj-primary:var(--brand-accent);--ndj-primary-2:#ff9a57;
+ --ndj-info:#81bbec;--ndj-danger:#f08087;--ndj-warn:#e8bd78;
+ --nedjin-border:var(--brand-line);--nedjin-glass:var(--brand-surface);--nedjin-glass-strong:#111318;
+ --nedjin-soft-line:#ffffff0c;--nedjin-shadow:var(--shadow);--nedjin-blue-glow:#ff7a3015;
+ --ops-panel:var(--brand-surface);--ops-panel-2:var(--brand-raised);--ops-line:var(--brand-line);
+ --sx-bg:var(--brand-bg);--sx-bg-2:#111318;--sx-panel:var(--brand-surface);--sx-panel-2:var(--brand-raised);
+ --sx-line:var(--brand-line);--sx-line-strong:#3c424c;--sx-ink:var(--brand-text);--sx-muted:var(--brand-muted);
+ --sx-orange:var(--brand-accent);--sx-orange-2:#ff9a57;--sx-soft:#ffffff08;
+ --danger:#f08087;--good:#79c799;--warn:#e8bd78;--mono:Consolas,monospace;
+ color-scheme:dark
+}
+html.midway-unified body#midwayPanel{background:var(--brand-bg)!important;color:var(--brand-text)!important;font:14px/1.6 "Segoe UI",Arial,sans-serif!important;-webkit-font-smoothing:antialiased}
+#midwayPanel .shell,#midwayPanel .main{background:var(--brand-bg)!important;background-image:none!important}
+html.midway-unified #midwayPanel :is(.side,.top){background:#111318!important;background-image:none!important;border-color:#292d34!important;box-shadow:none!important;backdrop-filter:none!important}
+html.midway-unified #midwayPanel .brand-mark{width:36px!important;height:36px!important;min-width:36px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.midway-unified #midwayPanel .brand-name{font-family:"Segoe UI",Arial,sans-serif!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.7px!important;text-transform:none!important;color:var(--brand-text)!important;background:none!important;-webkit-text-fill-color:var(--brand-text)!important}
+html.midway-unified #midwayPanel :is(.brand-sub,.nav-group){color:var(--brand-muted)!important;font-size:10px!important;font-weight:500!important;letter-spacing:.08em!important}
+html.midway-unified #midwayPanel :is(h1,h2,h3){font-family:inherit!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--brand-text)!important;font-weight:700!important;line-height:1.3!important}
+html.midway-unified #midwayPanel #pageTitle{font-size:25px!important;letter-spacing:-.6px!important}
+html.midway-unified #midwayPanel h2{font-size:19px!important}
+html.midway-unified #midwayPanel h3{font-size:15px!important}
+html.midway-unified #midwayPanel :is(.hint,.muted,.muted-line,.workspace-description){color:var(--brand-muted)!important;font-size:12px!important;line-height:1.6!important}
+html.midway-unified #midwayPanel :is(.panel,.card,.tool-card,.metric,.server-card,.summary-card,.task-card,.player-row,.module-card,.operator-module-guide,.operator-section-help,.profile-header,.dashboard-status-strip,.workspace-power,.workspace-shortcuts button,.connection-panel,.world-kpis article,.task-kpis article,.statistics-metric,.operator-audit-row,.task-run,.module-editor,.module-list-panel){
+ background:var(--brand-surface)!important;background-image:none!important;border:1px solid var(--brand-line)!important;border-radius:10px!important;box-shadow:none!important;backdrop-filter:none!important
+}
+html.midway-unified #midwayPanel :is(.panel,.card,.metric,.server-card,.summary-card,.task-card)::before,
+html.midway-unified #midwayPanel :is(.panel,.card,.metric,.server-card,.summary-card,.task-card)::after{background:none!important;box-shadow:none!important;pointer-events:none!important}
+html.midway-unified #midwayPanel :is(.btn,.icon-btn,.preset-tag,.tab,.nav-item,.sidebar-search,.panel-access-card button){
+ font:600 13px/1.4 "Segoe UI",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+ box-shadow:none!important;text-shadow:none!important;background-image:none!important;
+ transition:background-color 120ms ease,border-color 120ms ease!important
+}
+html.midway-unified #midwayPanel :is(.btn,.icon-btn,.preset-tag,.sidebar-search){
+ border:1px solid #3c414b!important;border-radius:7px!important;background:var(--brand-raised)!important;color:var(--brand-text)!important
+}
+html.midway-unified #midwayPanel .btn{min-height:40px!important;padding:10px 15px!important}
+html.midway-unified #midwayPanel .icon-btn{min-width:36px;min-height:36px}
+html.midway-unified #midwayPanel :is(.btn.primary,.btn.accent,.panel-access-card button){background:var(--brand-accent)!important;border:1px solid var(--brand-accent)!important;color:#17100b!important;font-weight:750!important}
+html.midway-unified #midwayPanel .btn.danger{background:#392127!important;border-color:#85505a!important;color:#ffb4bd!important}
+html.midway-unified #midwayPanel .btn.subtle{background:#171a20!important;color:#c6cad2!important}
+html.midway-unified #midwayPanel :is(.btn,.tab,.nav-item,.icon-btn):disabled{opacity:.45!important;cursor:not-allowed!important;transform:none!important}
+html.midway-unified #midwayPanel :is(.btn,.tab,.nav-item,.preset-tag)::before,
+html.midway-unified #midwayPanel :is(.btn,.tab,.nav-item,.preset-tag)::after{background:none!important;box-shadow:none!important;pointer-events:none!important}
+html.midway-unified #midwayPanel :is(.tabs,.world-tabs,.audit-tabs,.task-tabs,.economy-tabs,.workspace-tabs){display:flex;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid var(--brand-line);border-radius:9px;background:#111318;align-items:center}
+html.midway-unified #midwayPanel :is(.tab,#profileWorkspace .workspace-tabs button){min-height:40px!important;padding:10px 14px!important;min-width:0!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:#b2b4bc!important}
+html.midway-unified #midwayPanel :is(.tab.active,.tab[aria-selected=true],#profileWorkspace .workspace-tabs button[aria-selected=true]){background:var(--brand-active)!important;color:var(--brand-accent-text)!important;border-color:var(--brand-active-line)!important}
+html.midway-unified #midwayPanel .nav-item{border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:#b8bdc7!important;padding:10px 12px!important}
+html.midway-unified #midwayPanel .nav-item.active{background:var(--brand-active)!important;color:var(--brand-accent-text)!important;border-color:var(--brand-active-line)!important;box-shadow:inset 2px 0 var(--brand-accent)!important}
+html.midway-unified #midwayPanel .nav-item.active>span{color:var(--brand-accent-text)!important}
+html.midway-unified #midwayPanel :is(.nav-icon,.workspace-shortcut-icon){background:transparent!important;color:var(--brand-accent-text)!important;box-shadow:none!important}
+html.midway-unified #midwayPanel :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+ font:13px/1.5 "Segoe UI",Arial,sans-serif!important;color:var(--brand-text)!important;background:var(--brand-input)!important;
+ border:1px solid #3c424c!important;border-radius:7px!important;box-shadow:none!important;max-width:100%;min-width:0
+}
+html.midway-unified #midwayPanel :is(input,textarea)::placeholder{color:#9097a4!important;opacity:1}
+html.midway-unified #midwayPanel :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--brand-accent)!important}
+html.midway-unified #midwayPanel :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid #ffad76!important;outline-offset:3px!important}
+html.midway-unified #midwayPanel :is(.toolbar,.task-toolbar,.audit-toolbar){gap:12px!important;align-items:center}
+html.midway-unified #midwayPanel :is(.toolbar,.task-toolbar,.audit-toolbar) :is(input,select){min-height:40px!important}
+html.midway-unified #midwayPanel table{border-collapse:collapse;border-color:var(--brand-line)!important}
+html.midway-unified #midwayPanel th{background:var(--brand-raised)!important;color:#b8bdc7!important;font-size:11px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;padding:12px 14px!important}
+html.midway-unified #midwayPanel td{color:var(--brand-text)!important;font-size:13px!important;border-color:var(--brand-line)!important;padding:12px 14px!important}
+html.midway-unified #midwayPanel :is(.badge,.pill){font-size:11px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important}
+html.midway-unified #midwayPanel :is(.result,.log){background:var(--brand-input)!important;color:#c6cad2!important;border:1px solid var(--brand-line)!important;border-radius:7px!important;box-shadow:none!important;font-weight:400!important}
+html.midway-unified #midwayPanel :is(.result,.log):empty{min-height:0!important;padding:0!important;border:0!important}
+html.midway-unified #midwayPanel :is(.metric-value,.task-kpis strong){font-size:26px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+html.midway-unified #midwayPanel :is(.player-avatar,.profile-avatar){background:#ff7a301a!important;color:var(--brand-accent-text)!important;box-shadow:none!important;border-color:#ff7a303d!important}
+html.midway-unified #midwayPanel .operator-section-help{padding:10px 14px!important;background:#15181d!important}
+html.midway-unified #midwayPanel .operator-section-help summary{font-size:12px!important;color:#b8bdc7!important;font-weight:500!important}
+html.midway-unified #midwayPanel .page-head p{color:var(--brand-muted);font-size:13px;line-height:1.6}
+html.midway-unified #midwayPanel :is(.world-kpis,.task-kpis){gap:10px!important;background:none!important}
+html.midway-unified #midwayPanel .map-side-title{font-weight:650!important;text-transform:none!important;letter-spacing:0!important}
+html.midway-unified #midwayPanel .map-entity-card{background:var(--brand-surface)!important;border-color:#484e59!important;color:var(--brand-text)!important;box-shadow:0 12px 36px #0007!important}
+html.midway-unified #midwayPanel .modal :is(.modal-card,.command-palette-card){background:var(--brand-surface)!important;border:1px solid #3c414b!important;border-radius:12px!important;color:var(--brand-text)!important;box-shadow:0 16px 48px #0008!important}
+html.midway-unified #midwayPanel #commandPalette .command-palette-result{border-color:var(--brand-line)!important;background:var(--brand-surface)!important;color:var(--brand-text)!important;box-shadow:none!important}
+html.midway-unified #midwayPanel #commandPalette .command-palette-result.active{background:var(--brand-active)!important;border-color:var(--brand-active-line)!important}
+html.midway-unified #midwayPanel #panelAccessGate{background:radial-gradient(ellipse at 80% 10%,#ff7a300a,transparent 50%),var(--brand-bg)!important;color:var(--brand-text)!important;font-family:inherit!important}
+html.midway-unified #midwayPanel .panel-access-card{background:var(--brand-surface)!important;border-color:var(--brand-line)!important;border-radius:14px!important;box-shadow:0 24px 64px #0005!important}
+html.midway-unified #midwayPanel .panel-access-card label{color:var(--brand-muted)!important}
+html.midway-unified #midwayPanel .panel-access-card .brand{margin:0 0 24px;padding:0;border:0;display:flex;gap:12px;align-items:center}
+html.midway-unified #midwayPanel *{scrollbar-color:#484e59 #111318;scrollbar-width:thin}
+html.midway-unified #midwayPanel ::-webkit-scrollbar-thumb{background:#484e59!important;border-radius:7px}
+html.midway-unified #midwayPanel ::-webkit-scrollbar-track{background:#111318!important}
+/* Legacy page rules carry IDs; keep their nested surfaces in the same theme. */
+html.midway-unified #midwayPanel :is(#page-servers,#page-world,#page-modules,#page-settings,#page-tasks,#page-audit,#page-statistics,#page-trader-economy) :is(.server-card,.module-browser,.module-list-tools,.module-editor,.config-container,.setting-group,.world-kpis article,.task-kpis article,.statistics-metric,.operator-audit-row,.task-run){background:var(--brand-surface)!important;background-image:none!important;border-color:var(--brand-line)!important;box-shadow:none!important}
+html.midway-unified #midwayPanel :is(.service-card,.player-card){background:var(--brand-surface)!important;border-color:var(--brand-line)!important;background-image:none!important}
+html.midway-unified #midwayPanel :is(.player-card .player-action,.player-card .player-open){background:var(--brand-accent)!important;color:#17100b!important}
+html.midway-unified #midwayPanel :is(.workspace-shortcuts small,.module-favorites-filter){color:var(--brand-muted)!important}
+html.midway-unified #midwayPanel :is(.sidebar-search-icon,.command-palette-result-icon){color:var(--brand-accent-text)!important;background:transparent!important}
+html.midway-unified #midwayPanel .server-kv b,html.midway-unified #midwayPanel .profile-stat{background:var(--brand-input)!important;border-color:var(--brand-line)!important}
+html.midway-unified #midwayPanel #page-modules .module-card.active{background:var(--brand-active)!important;border-color:var(--brand-active-line)!important;box-shadow:inset 2px 0 var(--brand-accent)!important}
+html.midway-unified #midwayPanel .module-icon{background:var(--brand-raised)!important;border-color:var(--brand-line)!important;color:var(--brand-accent-text)!important;box-shadow:none!important}
+html.midway-unified #midwayPanel input:checked + .slider{background:var(--brand-accent)!important}
+html.midway-unified #midwayPanel :is(.config-container,.wargm-rule-modal-card,.simple-module-modal-card,.simple-setting-modal-card,.scheduler-job-modal-card){background:var(--brand-surface)!important;background-image:none!important;color:var(--brand-text)!important;border-color:var(--brand-line)!important}
+html.midway-unified #midwayPanel #page-modules .module-editor :is(.simple-setting-card,.module-setting-row){background:var(--brand-surface)!important;background-image:none!important;border-color:var(--brand-line)!important;box-shadow:none!important}
+html.midway-unified #midwayPanel #page-modules .module-editor .simple-setting-card::before,html.midway-unified #midwayPanel #page-modules .module-editor .simple-setting-card::after{display:none!important}
+html.midway-unified #midwayPanel #page-modules .module-editor :is(.simple-setting-card-main>span,.setting-label>label,.simple-setting-card-value){color:var(--brand-text)!important}
+html.midway-unified #midwayPanel #page-modules .module-editor :is(.simple-setting-card-main>small,.setting-label>span,.simple-setting-hint){color:var(--brand-muted)!important}
+html.midway-unified #midwayPanel #page-modules .module-editor .mini-action{background:var(--brand-raised)!important;background-image:none!important;border:1px solid var(--brand-line)!important;color:var(--brand-text)!important;border-radius:7px!important;min-height:38px}
+@media(hover:hover){
+ html.midway-unified #midwayPanel :is(.btn,.icon-btn,.preset-tag):not(:disabled):hover{filter:brightness(1.1);transform:none!important}
+ html.midway-unified #midwayPanel :is(.tab,.nav-item):not(.active):hover{background:#252930!important;color:var(--brand-text)!important}
+ html.midway-unified #midwayPanel tbody tr:hover{background:#22262d!important}
+}
+@media(max-width:760px){
+ html.midway-unified #midwayPanel :is(.tabs,.world-tabs,.audit-tabs,.task-tabs,.economy-tabs){flex-wrap:nowrap;overflow-x:auto;max-width:100%;scroll-snap-type:x proximity}
+ html.midway-unified #midwayPanel .tab{flex-shrink:0;scroll-snap-align:start}
+ html.midway-unified #midwayPanel #pageTitle{font-size:21px!important}
+ html.midway-unified #midwayPanel .btn{min-height:42px!important}
+ html.midway-unified #midwayPanel .top .top-actions{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;gap:8px!important}
+ html.midway-unified #midwayPanel .top .top-actions .pill{width:auto!important;flex:0 1 auto!important;min-width:0!important}
+ html.midway-unified #midwayPanel .top .refresh-meta{flex:1 1 180px!important;font-size:11px!important}
+ html.midway-unified #midwayPanel .top #refreshBtn{flex:0 0 36px!important;min-height:36px!important;min-width:36px!important}
+ html.midway-unified #midwayPanel .top{gap:12px!important}
+}
+@media(prefers-reduced-motion:reduce){html.midway-unified #midwayPanel *,html.midway-unified #midwayPanel *::before,html.midway-unified #midwayPanel *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

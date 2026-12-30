@@ -1,0 +1,22 @@
+{
+  "enabled": false,
+  "pollSeconds": 6,
+  "marginMeters": 0,
+  "watchedTypes": [
+    "ImprovisedMine",
+    "Mine_01",
+    "Mine_02",
+    "ImprovisedClaymore",
+    "Claymore",
+    "PressureCookerBomb",
+    "PipeBomb",
+    "PromTrap"
+  ],
+  "action": "teleport_to_mine",
+  "warningsBeforeAction": 1,
+  "requireOnline": true,
+  "exemptSteamIds": [],
+  "channel": "local",
+  "message": "Placing a mine outside your flag is not allowed. Enjoy your own trap.",
+  "warnMessage": "Warning: arming a mine outside your flag is not allowed. Next one takes you with it."
+}

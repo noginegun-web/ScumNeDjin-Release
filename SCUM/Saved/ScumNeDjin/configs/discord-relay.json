@@ -1,0 +1,31 @@
+{
+  "Enabled": false,
+  "GuildId": "",
+  "RetryGeneration": 0,
+  "PollSeconds": 5,
+  "Routes": {
+    "system": "",
+    "presence": "",
+    "chat": "",
+    "chat_local": "",
+    "chat_squad": "",
+    "combat": "",
+    "event_kill": "",
+    "traps": "",
+    "violations": "",
+    "admin": "",
+    "bank": "",
+    "trade": "",
+    "currency": "",
+    "economy": "",
+    "vehicles": "",
+    "chests": "",
+    "basebuilding": "",
+    "squads": "",
+    "quests": "",
+    "fame": "",
+    "crafting": "",
+    "bunker": "",
+    "events": ""
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "Enabled": false,
+  "CommandsAuthoritative": true,
+  "Commands": [],
+  "Versions": [],
+  "MaxCommands": 64,
+  "CommandDelayMs": 1200
+}

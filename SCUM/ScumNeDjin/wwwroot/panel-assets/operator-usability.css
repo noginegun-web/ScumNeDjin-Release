@@ -1,0 +1,85 @@
+/* MIDWAY CASCADE: preserve legacy geometry; theme has priority. */
+@layer midway-hidden, midway, legacy;
+@layer legacy {
+/* Composer stays compact without sacrificing labels or touch targets. */
+#page-chat .chat-compose-panel { order:-1; }
+#page-chat .chat-layout { display:flex !important;flex-direction:column !important; }
+#page-chat .chat-delivery-options { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0; }
+#page-chat .chat-compose-panel label { display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#d9d7d4;min-width:0; }
+#page-chat .chat-compose-panel [hidden] { display:none !important; }
+#page-chat .chat-compose-panel input, #page-chat .chat-compose-panel select { width:100%;min-height:42px;height:42px;box-sizing:border-box; }
+#page-chat .chat-compose-grid { display:flex !important;gap:12px;align-items:start; }
+#page-chat #chatTargetField { flex:0 1 280px; }
+#page-chat .chat-message-field { flex:1; }
+html body #page-chat .chat-compose-panel textarea#chatMessage { width:100%;height:78px !important;min-height:78px !important;box-sizing:border-box; }
+#page-chat #chatByteCount { font-size:11px;margin-top:4px; }
+#page-chat .chat-over-limit { color:#ff9a9a; }
+#page-chat #chatResult { white-space:pre-wrap;max-height:140px;overflow:auto; }
+@media(max-width:1000px) { #page-chat .chat-delivery-options {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:600px) {
+  #page-chat .chat-delivery-options {grid-template-columns:1fr;gap:10px;}
+  #page-chat .chat-compose-grid {flex-direction:column;}
+  #page-chat #chatTargetField, #page-chat .chat-message-field {flex:auto;width:100%;}
+}
+/* Stable screen-sized labels, regardless of map zoom. */
+#page-map #mapMarkers .map-marker-wrap {
+  transform: translate(-50%, -50%) scale(var(--map-marker-scale, 1)) !important;
+}
+#page-map #mapMarkers .map-marker-wrap.player { z-index: 20 !important; }
+#page-map #mapMarkers .map-marker-wrap.player:hover,
+#page-map #mapMarkers .map-marker-wrap.player:focus-within { z-index: 50 !important; }
+html body #page-map #mapMarkers .map-marker-wrap.player .marker.player {
+  width: 16px !important; height: 16px !important; min-width: 16px !important; min-height:16px !important; padding:0 !important;
+  background: var(--player-color, #ff8a4d) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 3px #0f1011e6, 0 2px 8px #000000bb !important;
+}
+#page-map #mapMarkers .map-marker-label {
+  font: 600 13px/1.35 system-ui, sans-serif !important;
+  color: #ffffff !important; background: #121314f5 !important;
+  border: 1px solid var(--player-color, #ff8a4d) !important;
+  border-radius: 5px !important; padding: 3px 7px !important;
+  max-width: 200px !important; bottom: 20px !important;
+  text-overflow: ellipsis; white-space: nowrap;
+  text-shadow: none !important; box-shadow: 0 2px 6px #00000099 !important;
+  transform: translateX(-50%) translate(var(--label-dx, 0px), var(--label-dy, 0px)) !important;
+}
+#page-map #mapMarkers .map-marker-wrap:hover .map-marker-label { max-width: 340px !important; }
+.map-label-link { position:absolute;left:50%;top:50%;height:1px;background:var(--player-color,#ff8a4d);opacity:.7;transform-origin:0 0;pointer-events:none;z-index:-1; }
+.map-touch-mode { display: none; }
+.operator-map-tiles { position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none;transform-origin:center;z-index:0; }
+.operator-map-tiles[hidden] { display:none !important; }
+#page-map .operator-map-tiles img { width:100%;height:100%;min-height:0;object-fit:fill;transform:none !important; }
+/* Compact history retains full text; long messages wrap instead of truncating. */
+html body #page-chat #chatList.chat-container .chat-message {
+  grid-template-columns: 62px 100px 140px minmax(0, 1fr) 38px !important;
+  grid-template-rows: auto !important;
+  min-height: 42px !important; height: auto !important;
+  gap: 6px 9px !important; padding: 8px 10px !important;
+  align-items: start !important;
+}
+html body #page-chat #chatList.chat-container .chat-message .chat-text { grid-column: 4 !important; grid-row: 1 !important; overflow-wrap: anywhere; }
+html body #page-chat #chatList.chat-container .chat-message .chat-time { grid-column: 1 !important; grid-row: 1 !important; }
+html body #page-chat #chatList.chat-container .chat-message .chat-badge { grid-column: 2 !important; grid-row: 1 !important; }
+html body #page-chat #chatList.chat-container .chat-message .chat-author { grid-column: 3 !important; grid-row: 1 !important; }
+html body #page-chat #chatList.chat-container .chat-message .chat-actions { grid-column: 5 !important; grid-row: 1 !important; }
+@media (pointer: coarse), (max-width: 760px) {
+  .map-touch-mode { display: inline-flex; }
+  #page-map #mapFrame { touch-action: pan-y pinch-zoom !important; overscroll-behavior: auto !important; }
+  #page-map #mapFrame.touch-map-active, #page-map #mapFrame:fullscreen { touch-action: none !important; }
+  html body button, html body a, html body label, html body input:not([type=range]), html body select { touch-action: manipulation; }
+  html body .page :is(.event-list,.statistics-player-list,.map-controls,.module-item-results) { overscroll-behavior-y:auto !important; }
+  .page, .panel, .event-list, .chat-container, .statistics-player-list, .map-layout > aside,
+  html body #page-chat #chatList.chat-container, #page-chat #chatResult, #page-map .map-controls {
+    overscroll-behavior-y: auto !important;
+  }
+  html body #page-chat #chatList.chat-container .chat-message {
+    grid-template-columns: 54px minmax(60px, auto) minmax(0, 1fr) 32px !important;
+    grid-template-rows: auto auto !important;
+    gap: 4px 6px !important; padding: 7px 8px !important;
+  }
+  html body #page-chat #chatList.chat-container .chat-message .chat-text { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  html body #page-chat #chatList.chat-container .chat-message .chat-actions { grid-column: 4 !important; }
+}
+
+}

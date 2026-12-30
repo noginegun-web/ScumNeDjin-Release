@@ -1,38 +1,59 @@
 name: Quality
-
 on:
-  push:
-    branches: ["community"]
   pull_request:
+  push:
+    branches: [community]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   managed-and-web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: "8.0.x"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - run: dotnet build ScumWarden.sln -c Release --nologo
-      - run: node --check src/ScumWarden.Server/wwwroot/app.js
-      - run: node --check ue4ss/ScumNeDjin/web/app.js
+      - run: python -I -B scripts/check-source.py
+      - run: dotnet build Sources/src/ScumWarden.Server/ScumWarden.Server.csproj -c Release --nologo
 
   native:
-    # The native bridge requires the MSVC toolchain shipped on the 2022 image.
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
-      - name: Check public tree
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: 'python -I -m pip install --only-binary=:all: --no-deps pefile==2024.8.26 lupa==2.8'
+      - name: Build and test six native components without game files
         shell: pwsh
-        run: ./scripts/Test-PublicTree.ps1
-      - name: Configure native bridge
-        run: cmake -S src/native -B build/native -G "Visual Studio 17 2022" -A x64 -DSCUM_NEDJIN_PUBLIC_REQUIRE_CONFIGURED_API_KEY=ON
-      - name: Build native bridge
-        run: cmake --build build/native --config Release
+        run: |
+          $vswhere=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs=& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if(!$vs){throw 'Install x64 MSVC and the Windows SDK.'}
+          # Configure x64 tools directly so a non-interactive shell does not depend
+          # on the batch / AutoRun environment or a pre-existing Windows SDK path.
+          $version=(Get-Content -LiteralPath (Join-Path $vs 'VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt') -Raw).Trim()
+          $msvc=Join-Path $vs "VC\Tools\MSVC\$version"
+          $kits=(Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots' -Name KitsRoot10).KitsRoot10
+          $sdk=Get-ChildItem -LiteralPath (Join-Path $kits 'Include') -Directory | Where-Object {
+              $_.Name -match '^10\.0\.\d+\.0$' -and
+              (Test-Path -LiteralPath (Join-Path $_.FullName 'ucrt\stddef.h')) -and
+              (Test-Path -LiteralPath (Join-Path $kits "Lib\$($_.Name)\um\x64\bcrypt.lib"))
+          } | Sort-Object {[version]$_.Name} -Descending | Select-Object -First 1 -ExpandProperty Name
+          if(!$sdk){throw 'Windows SDK x64 not found.'}
+          $env:PATH="$msvc\bin\Hostx64\x64;$kits\bin\$sdk\x64;$env:PATH"
+          $env:INCLUDE="$msvc\include;$kits\Include\$sdk\ucrt;$kits\Include\$sdk\shared;$kits\Include\$sdk\um"
+          $env:LIB="$msvc\lib\x64;$kits\Lib\$sdk\ucrt\x64;$kits\Lib\$sdk\um\x64"
+          python -I -B scripts/test-native.py

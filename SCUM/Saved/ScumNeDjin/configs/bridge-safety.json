@@ -1,0 +1,9 @@
+{
+  "Enabled": false,
+  "MaxChatMessageBytes": 220,
+  "EnableDirectTeleport": false,
+  "FastItemDeliveryEnabled": false,
+  "ConcurrentPlayerDeliveriesEnabled": false,
+  "FastLootMetadataEnabled": false,
+  "FastDlcDeliveryEnabled": false
+}

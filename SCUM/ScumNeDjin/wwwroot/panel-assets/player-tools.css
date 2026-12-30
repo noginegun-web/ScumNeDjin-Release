@@ -1,0 +1,15 @@
+.map-card-field b { user-select: all; cursor: text; }
+.map-entity-card .button-row { flex-wrap: wrap; }
+.player-lock-summary { margin: 12px 0; min-width: 0; }
+.player-lock-summary h3 { margin-bottom: 8px; }
+.player-lock-counts, .player-lock-rates { display: grid; gap: 12px; margin: 16px 0; }
+.player-lock-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.player-lock-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.player-lock-summary article { padding: 16px; border: 1px solid var(--border, #344452); border-radius: 6px; background: var(--panel, #1a222b); }
+.player-lock-summary strong, .player-lock-summary span { display: block; }
+.player-lock-summary strong { font-size: 24px; margin-bottom: 8px; }
+.player-lock-summary span { color: var(--muted, #b3bec9); font-size: 13px; }
+@media (max-width: 520px) {
+  .player-lock-counts { grid-template-columns: 1fr; }
+  .player-lock-summary article { padding: 12px; }
+}

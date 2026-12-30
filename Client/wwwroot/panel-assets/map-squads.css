@@ -1,0 +1,31 @@
+/* Final map layout overrides: compact controls and legible fixed-size markers. */
+@layer midway-hidden {
+html body #page-map #mapMarkers .map-marker-wrap.player .map-marker-label.map-label-visible{opacity:1!important;visibility:inherit!important;bottom:auto!important;left:var(--player-label-x)!important;top:var(--player-label-y)!important;transform:none!important}
+}
+/* Reuse the panel's functional layer; layered !important beats unlayered. */
+@layer classic-functional {
+html body #page-map .map-frame:fullscreen{height:100vh!important;min-height:0!important}
+html body #page-map .map-layout{grid-template-columns:minmax(0,1fr) 292px!important;gap:16px!important;align-items:start!important}
+html body #page-map .map-frame{height:calc(100vh - 235px)!important;min-height:560px!important;max-height:none!important}
+html body #page-map .map-side{position:sticky!important;top:12px!important;max-height:calc(100vh - 155px)!important;overflow:auto!important;min-width:0;padding:16px!important;display:flex!important;flex-direction:column!important;gap:16px!important}
+#page-map .map-side *{box-sizing:border-box}
+html body #page-map .map-side .map-side-section{display:grid!important;gap:9px!important;min-width:0;margin:0!important}
+html body #page-map .map-side label{display:flex!important;align-items:center!important;gap:9px!important;min-height:30px!important;padding:4px 0!important;margin:0!important;line-height:1.4!important;word-break:normal!important}
+html body #page-map .map-side label input[type=checkbox]{width:17px!important;height:17px!important;flex:0 0 17px;margin:0!important}
+html body #page-map .map-side label span{flex:1;min-width:0;white-space:normal!important}
+#page-map .map-layer-count{flex:0 0 auto;margin-left:auto;font-variant-numeric:tabular-nums}
+html body #page-map .map-side :is(select,input[type=number],input[type=range],.btn){max-width:100%!important;min-width:0!important;width:100%!important}
+html body #page-map .map-side :is(.btn,select){min-height:40px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:normal!important}
+#page-map .map-side :is(small,p){display:block;line-height:1.5;overflow-wrap:anywhere;margin:0}
+#page-map .map-avatar-help{font-size:11px;color:#a9b7c7}.map-team-error{color:#efb26a}
+html body #page-map #mapMarkers .map-marker-wrap.player{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;transform:translate(-50%,-50%) scale(var(--map-marker-scale,1))!important}
+html body #page-map #mapMarkers .marker.player{display:grid!important;place-items:center!important;position:relative!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;padding:0!important;border:2px solid #f3f7fb!important;border-radius:50%!important;overflow:visible!important;background:#243748!important;color:white!important;box-shadow:0 1px 5px #000c!important;transform:none!important}
+html body #page-map #mapMarkers .map-player-avatar{display:grid;place-items:center;width:24px!important;height:24px!important;border-radius:50%;overflow:hidden;font:700 11px/1 "Segoe UI",sans-serif;pointer-events:none}
+html body #page-map #mapMarkers .map-player-avatar img{position:static!important;width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;object-fit:cover!important;transform:none!important;border-radius:50%}
+#page-map .map-player-count{position:absolute;right:-9px;top:-9px;border:1px solid #fff;border-radius:12px;padding:1px 4px;background:#f87925;color:#121820;font:700 10px/14px "Segoe UI",sans-serif;min-width:18px;pointer-events:none}
+html body #page-map #mapMarkers .player .map-marker-label{display:none!important;transform:none!important;max-width:160px!important;height:21px!important;line-height:17px!important;padding:2px 6px!important;box-sizing:border-box;border-radius:4px!important;background:#101923e8!important;border:1px solid #8092a455!important;font:600 12px/17px "Segoe UI",sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;pointer-events:none}
+html body #page-map #mapMarkers .player .map-marker-label.map-label-visible{display:block!important;opacity:1!important;visibility:inherit!important;left:var(--player-label-x)!important;top:var(--player-label-y)!important;bottom:auto!important}
+#page-map .map-side .workspace-replay-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:1050px){html body #page-map .map-layout{grid-template-columns:minmax(0,1fr)!important}html body #page-map .map-side{position:static!important;max-height:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #page-map .map-frame{height:65vh!important;min-height:430px!important}}
+@media(max-width:600px){html body #page-map .map-side{grid-template-columns:minmax(0,1fr)!important}html body #page-map .map-frame{min-height:390px!important;height:62vh!important}#page-map .page-head .button-row{display:flex;flex-wrap:wrap;gap:6px}}
+}

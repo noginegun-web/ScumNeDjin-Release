@@ -1,0 +1,39 @@
+#vehicleJournal[hidden]{display:none!important}
+.vj-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}
+.vj-filters label{display:grid;gap:6px;min-width:150px;flex:1}
+.vj-filters input,.vj-filters select{width:100%;min-width:0}
+.vj-categories{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.vj-categories .tab{white-space:normal;text-transform:none}
+.vj-row{display:grid;grid-template-columns:54px minmax(150px,1fr) minmax(180px,1fr) minmax(170px,1fr);gap:14px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--border,#34424e);font-size:13px}
+.vj-row>div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;overflow-wrap:anywhere}
+.vj-row small,.vj-status,.vj-note{color:var(--muted,#aeb9c5)}
+.vj-row .vehicle-art{width:50px;height:42px;position:relative;display:block}
+.vj-row .vehicle-thumbnail,.vj-row .vehicle-illustration{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.vj-copy{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit;overflow-wrap:anywhere;min-width:0}
+.vj-copy:hover{text-decoration:underline;color:var(--accent,#ff7927)}
+.vj-copy::after{content:' ⧉';font-size:12px;opacity:.65}
+.vj-unknown-art{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border,#34424e);border-radius:6px;color:var(--muted,#aeb9c5);font-size:20px}
+.vj-status{font-size:12px;line-height:1.5;min-height:20px}
+.vj-badge{font-size:12px;width:fit-content;max-width:100%;box-sizing:border-box;padding:3px 7px;border-radius:4px;background:#323b45}
+.vj-badge.sold{color:#a4ddb8}.vj-badge.stolen{color:#ffc482}.vj-badge.destroyed{color:#ffadad}.vj-badge.deleted{color:#c4ced9}
+.vj-badge.disappeared{color:#f3d58b}
+.vj-badge.missing{color:#f3d58b}.vj-badge.reappeared{color:#a4ddb8}
+.vj-badge.recovered{color:#a4ddb8}.vj-badge.recovery{color:#f3d58b}
+.vj-source{overflow-wrap:anywhere;line-height:1.4}
+.vj-row>.vj-analysis{
+  grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:baseline;
+  column-gap:14px;row-gap:2px;line-height:1.45;color:var(--muted,#aeb9c5);
+}
+.vj-analysis>*{min-width:0;max-width:100%}
+.vj-verdict.confirmed{color:#a4ddb8}
+.vj-verdict.probable,.vj-partial{color:#f3d58b}
+.vj-partial{font-size:12px}
+.vj-analysis summary{cursor:pointer;color:var(--accent,#ff9a59);padding:5px 0}
+.vj-analysis summary:hover{text-decoration:underline}
+.vj-analysis details[open]{flex-basis:100%}
+.vj-analysis ul{list-style:none;padding:0 0 0 12px;border-left:2px solid var(--border,#34424e);margin:3px 0 6px}
+.vj-analysis li{padding:3px 0;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.vj-analysis details{flex-basis:100%}.vj-analysis summary{padding:10px 0}}
+.vj-pages{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.vj-pages span{font-size:12px}.vj-empty{padding:24px 10px;color:var(--muted,#aeb9c5)}
+@media(max-width:700px){.vj-row{grid-template-columns:42px minmax(0,1fr);gap:10px}.vj-row>div:nth-child(n+3){grid-column:2}.vj-row .vehicle-art{width:40px;height:36px}.vj-filters label{min-width:120px}.vj-filters label:first-child{flex-basis:100%}.vj-categories .tab{padding:7px 10px}}

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+
+<html class="panel-access-locked" data-midway-theme="workspace-v2" lang="ru">
+<head>
+<meta name="panel-catalog-asset" content="/panel-assets/item-grid-metadata.json"/>
+<meta name="panel-catalog-asset" content="/panel-assets/game-catalog-icons.json"/>
+<meta name="panel-catalog-asset" content="/panel-assets/game-catalog-native.json"/>
+<meta name="panel-catalog-asset" content="/panel-assets/game-catalog-visibility.json"/>
+<link rel="stylesheet" href="/panel-assets/panel-map-controls.css?v=20261129-controls-r1">
+<style>@layer midway-hidden,classic-functional,midway;</style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MIDWAY — Панель управления</title>
+<link href="/panel-assets/scumned-mark.svg?v=midway-20260929" rel="icon"/>
+<link href="/panel-assets/app.css?v=20261026-classic-r1" rel="stylesheet"/>
+<link href="/panel-assets/panel-audit.css?v=20261224-grants" rel="stylesheet"/>
+<style>
+    /* Critical access gate: keep all panel content out of view before the API key is verified. */
+    html.panel-access-locked,
+    html.panel-access-locked body {
+      min-height: 100%;
+      margin: 0;
+      background: #070b12;
+    }
+    html.panel-access-locked .shell { display: none !important; }
+    #panelAccessGate { display: none; }
+    html.panel-access-locked #panelAccessGate {
+      box-sizing: border-box;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 24px;
+      color: #e7edf8;
+      font: 16px/1.45 Inter, Segoe UI, Arial, sans-serif;
+    }
+    .panel-access-card {
+      box-sizing: border-box;
+      width: min(100%, 360px);
+      padding: 28px;
+      border: 1px solid #263448;
+      border-radius: 14px;
+      background: #101722;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .38);
+    }
+    .panel-access-card h1 { margin: 0 0 18px; font-size: 20px; }
+    .panel-access-card label { display: grid; gap: 8px; font-size: 13px; color: #b9c5d6; }
+    .panel-access-card input {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid #34445b;
+      border-radius: 8px;
+      background: #080d14;
+      color: #f6f8fc;
+    }
+    .panel-access-card button {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #ff5a3c;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .panel-access-card button:disabled { cursor: wait; opacity: .68; }
+    .panel-access-error { min-height: 20px; margin: 12px 0 0; color: #ff8879; font-size: 13px; }
+  </style>
+<link href="/panel-assets/operator-usability.css?v=20261026-classic-r1" rel="stylesheet"/>
+<meta content="#111315" name="theme-color"/><link href="/panel-assets/midway-theme.css?v=midway-workspace-20260929-20-r1" rel="stylesheet"/><link rel="stylesheet" href="/panel-assets/classic-map-profile.css?v=20261122-owner-parity2"/>
+</head>
+<body>
+<main aria-labelledby="panelAccessTitle" id="panelAccessGate"><section aria-label="MIDWAY SCUM MOD+" class="mw-access-story">
+<div class="mw-eyebrow"><i></i> MIDWAY / SCUM MOD+</div>
+<img alt="Эмблема MIDWAY" class="mw-access-emblem" height="171" src="/panel-assets/scumned-mark.svg" width="180"/>
+<h2>ТВОЙ СЕРВЕР.<br/><em>ТВОИ ПРАВИЛА.</em></h2>
+<p>Игроки, мир и инструменты управления.<br/>Всё под твоим контролем.</p>
+<span class="mw-access-edition">ПАНЕЛЬ АДМИНИСТРАТОРА <b>// 01</b></span></section>
+<form class="panel-access-card" id="panelAccessForm" novalidate=""><div class="mw-eyebrow mw-login-kicker">АВТОРИЗАЦИЯ <span>01 / ACCESS</span></div>
+<h1 id="panelAccessTitle">Вход в панель</h1><p class="mw-access-description">Введите ключ доступа к вашему серверу.</p>
+<label for="panelAccessKey">Ключ доступа
+        <input autocapitalize="none" autocomplete="off" autofocus="" id="panelAccessKey" placeholder="Ваш ключ доступа" required="" spellcheck="false" type="password"/>
+</label>
+<button id="panelAccessSubmit" type="submit">Войти в панель  →</button>
+<p class="panel-access-error" id="panelAccessError" role="alert"></p>
+<div class="mw-access-note">Доступ только для администрации.<br/>Ключ не сохраняется в хранилище браузера.</div></form>
+</main>
+<div class="shell">
+<aside class="side">
+<div class="brand">
+<div aria-hidden="true" class="brand-mark"><img alt="" decoding="async" height="54" src="/panel-assets/scumned-mark.svg" width="56"/></div>
+<div>
+<div class="brand-name">MIDWAY</div>
+<div class="brand-sub">SCUM MOD+ / ADMIN</div>
+</div>
+<button aria-controls="primaryNav connectionPanel" aria-expanded="false" aria-label="Открыть меню" class="icon-btn mobile-nav-toggle" id="mobileNavToggle" title="Меню" type="button">☰</button>
+</div>
+<button aria-controls="commandPalette" aria-haspopup="dialog" class="sidebar-search" id="globalSearchButton" type="button">
+<span aria-hidden="true" class="sidebar-search-icon">⌕</span>
+<span class="sidebar-search-label">Поиск по панели</span>
+<kbd>Ctrl K</kbd>
+</button>
+<nav aria-label="Основная навигация" class="nav" id="primaryNav">
+<span class="nav-group" data-index="01">Сервер и игроки</span>
+<button aria-current="page" class="nav-item active" data-page="servers"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg></span> Обзор</button>
+<button class="nav-item" data-page="players"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"></path></svg></span> Игроки</button>
+<button class="nav-item" data-page="map"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"></path></svg></span> Карта</button>
+<button class="nav-item" data-page="squads"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"></path><path d="m8 12 3 3 5-6"></path></svg></span> Отряды</button>
+<button class="nav-item" data-page="world"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg></span> Мир</button>
+<span class="nav-group" data-index="02">События</span>
+<button class="nav-item" data-page="chat"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4Z"></path><path d="M8 8h8m-8 4h5"></path></svg></span> Чат</button>
+<button class="nav-item" data-page="kills"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 1v5m0 12v5M1 12h5m12 0h5"></path></svg></span> Убийства</button>
+<button class="nav-item" data-page="audit"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="18" rx="1" width="14" x="5" y="3"></rect><path d="M9 7h6m-6 5h6m-6 5h4"></path></svg></span> Журнал событий</button>
+<button class="nav-item" data-page="statistics"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15V9m5 6V5m5 10v-7"></path></svg></span> Статистика</button>
+<button type="button" class="nav-item" data-page="item-trail" data-keywords="WarGM магазин заказ покупка предметы выдача SteamID"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.3 7M3 5v6h6M12 7v5l3 2"/></svg></span> История предметов</button>
+<span class="nav-group" data-index="03">Управление</span>
+<button class="nav-item" data-page="tasks"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"></path></svg></span> Расписание</button>
+<button class="nav-item" data-page="modules"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5Z"></path><path d="m3 12 9 5 9-5M3 17l9 5 9-5"></path></svg></span> Модули</button>
+<button class="nav-item" data-keywords="конфиги конфигурация ServerSettings.ini настройки сервера configs configuration" data-page="settings"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3"></circle><circle cx="15" cy="17" r="3"></circle></svg></span>Настройки сервера</button>
+<button class="nav-item" data-page="console"><span aria-hidden="true"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m6 9 3 3-3 3m7 0h4"></path></svg></span> Серверная консоль</button>
+</nav>
+<details class="connection-panel" id="connectionPanel">
+<summary>
+<span>Настройки панели</span>
+<span class="connection-summary-status">
+<span class="dot" id="serverStatusDot"></span>
+<span id="serverStatusText">проверка...</span>
+</span>
+</summary>
+<div class="connection">
+<label for="serverSelect">Сервер</label>
+<select id="serverSelect"></select>
+<label for="serverHost">Адрес панели</label>
+<input aria-label="Адрес панели" id="serverHost" placeholder="IP:PORT или URL панели"/>
+<label for="apiKey">Ключ доступа</label>
+<input aria-label="Ключ доступа" autocomplete="off" id="apiKey" placeholder="Ключ доступа" type="password"/>
+<button class="btn primary" id="connectBtn">Переподключить</button>
+<label for="panelLanguage">Язык панели</label>
+<select id="panelLanguage">
+<option value="ru">Русский</option>
+<option value="en">English</option>
+</select>
+</div>
+</details>
+<div class="sidebar-footer">
+<a href="https://github.com/noginegun-web/ScumNeDjin-Release" target="_blank" rel="noopener noreferrer">ScumNeDjin · GitHub</a>
+<button id="supportAuthorBtn" type="button">Поддержать MOD+ и MIDWAY</button>
+</div>
+</aside>
+<main class="main">
+<header class="top">
+<div>
+<div class="crumb" id="crumb">Платформа</div>
+<h1 id="pageTitle">Обзор сервера</h1>
+</div>
+<div class="top-actions">
+<span class="pill" id="bridgePill">мост: ...</span>
+<span class="pill" id="playersPill">игроки: 0</span>
+<span aria-live="polite" class="refresh-meta" id="refreshMeta" role="status">Ещё не обновлялось</span>
+<button aria-label="Обновить текущий раздел" class="icon-btn" id="refreshBtn" title="Обновить текущий раздел">↻</button>
+</div>
+</header>
+<section class="page active dashboard-page" id="page-servers">
+<div class="dashboard-frame"><section aria-label="Состояние сервера" class="mw-hero"><div class="mw-hero-copy">
+<div class="mw-eyebrow"><i></i> MIDWAY / УПРАВЛЕНИЕ СЕРВЕРОМ</div>
+<h2>ЦЕНТР УПРАВЛЕНИЯ</h2>
+<p class="mw-hero-description">Состояние сервера и инструменты администратора.</p>
+<div class="dashboard-status-strip">
+<span><small>Сервер</small><strong id="dashboardServerName">SCUM NEDJIN</strong></span>
+<span><small>Статус</small><strong id="dashboardStatusText">проверка</strong></span>
+<span class="dashboard-bridge-meta" id="dashboardBridgeMeta">Канал: проверка...</span>
+</div></div><div aria-hidden="true" class="mw-hero-symbol"><img alt="" height="181" src="/panel-assets/scumned-mark.svg" width="190"/></div><span aria-hidden="true" class="mw-hero-index">MIDWAY SYSTEMS / 01</span></section>
+
+<div class="metrics stats-grid" id="statusGrid"></div>
+<div class="server-list" id="serverList"></div>
+<section class="panel server-admin-panel">
+<div class="panel-head">
+<h2>Управление сервером</h2>
+<span class="pill" id="serverControlStatus">проверка...</span>
+</div>
+<div class="server-control-actions">
+<button class="btn primary" data-server-control-action="start" title="Запустить сервер через панель хостинга" type="button">▶ Старт</button>
+<button class="btn" data-server-control-action="restart" title="Перезапустить сервер через панель хостинга" type="button">↻ Рестарт</button>
+<button class="btn danger" data-server-control-action="stop" title="Остановить сервер через панель хостинга" type="button">■ Стоп</button>
+</div>
+<pre class="result compact" id="serverControlResult"></pre>
+</section>
+<div class="split diagnostics-grid">
+
+
+</div>
+</div>
+</section>
+<section aria-hidden="true" class="page" hidden="" id="page-settings">
+<p class="muted-line">Игровые параметры сервера и конфигурационные файлы. Сохранение не перезапускает сервер; изменения обычно применяются после рестарта.</p>
+<section class="panel server-config-panel" id="serverConfigPanel">
+<div class="panel-head">
+<h2>Редактор конфигов</h2>
+<div class="server-config-head-actions">
+<button aria-pressed="false" class="icon-btn" id="serverConfigExpand" title="Развернуть редактор">⛶</button>
+<button class="icon-btn" id="serverConfigRefresh" title="Обновить список конфигов">↻</button>
+</div>
+</div>
+<div class="server-config-layout">
+<div class="server-config-list" id="serverConfigList"></div>
+<div class="server-config-editor">
+<div class="server-config-toolbar">
+<strong id="serverConfigTitle">Файл не выбран</strong>
+<span class="pill warn">после рестарта</span>
+</div>
+<p class="server-config-note">На Ark-хостинге часть настроек может перезаписываться панелью хостинга при старте сервера.</p>
+<textarea aria-label="Содержимое выбранного конфига" id="serverConfigContent" placeholder="Выберите конфиг слева" spellcheck="false"></textarea>
+<div class="button-row">
+<button class="btn primary" disabled="" id="serverConfigSave" title="Сначала успешно загрузите выбранный конфиг." type="button">Сохранить</button>
+<button class="btn" id="serverConfigReload" type="button">Перечитать</button>
+</div>
+<pre aria-live="polite" class="result compact" id="serverConfigResult" role="status"></pre>
+</div>
+</div>
+</section>
+</section>
+<section class="page" id="page-players">
+<div class="players-summary" id="playersSummary"></div>
+<div class="toolbar players-toolbar">
+<input id="playerSearch" aria-label="Поиск игрока по имени или SteamID" placeholder="Поиск по имени или SteamID"/>
+<select id="playersSort">
+<option value="name">Сортировка: имя</option>
+<option value="money">Сортировка: деньги</option>
+<option value="fame">Сортировка: слава</option>
+<option value="login">Сортировка: последний вход</option>
+</select>
+<button class="btn" id="refreshPlayers">Обновить</button>
+</div>
+<section aria-hidden="true" class="player-profile-view hidden" id="playerProfile">
+<div class="profile-header card">
+<div class="profile-avatar" id="profAvatar">--</div>
+<div class="profile-info">
+<h2 id="profName">Игрок</h2>
+<div class="profile-badges">
+<span class="badge offline" id="profStatus">оффлайн</span>
+<span class="badge" id="profSteamId">SteamID не выбран</span>
+</div>
+</div>
+<div class="profile-stats">
+<div class="stat-item">
+<label>Профиль</label>
+<span id="profProfileId">-</span>
+</div>
+</div>
+<button class="btn subtle" id="profClose" type="button">Скрыть</button>
+</div>
+<section id="profileWorkspace" class="operator-workspace" aria-label="Сведения об игроке"></section>
+<div class="profile-tools-grid">
+<div aria-hidden="true" aria-live="polite" class="button-row compact runtime-mutation-guard hidden" data-runtime-mutation-guard="">
+<span class="muted-line" data-runtime-mutation-status=""></span>
+<button class="btn subtle" data-refresh-runtime-target="" type="button">Обновить список игроков</button>
+</div>
+<div class="tool-card card">
+<h3><span class="tool-icon">ITEM</span> Выдача предметов</h3>
+<div class="tool-body">
+<input id="profItemSearch" list="itemCatalog" placeholder="ID предмета или поиск по каталогу" type="text"/>
+<div class="input-row">
+<input id="profItemAmount" min="1" placeholder="Кол-во" type="number" value="1"/>
+<button class="btn primary" data-runtime-mutation="" id="profSpawnBtn" type="button">Выдать игроку</button>
+</div>
+<div class="quick-presets">
+<button class="preset-tag" data-profile-preset="CannedGoulash" type="button">Еда</button>
+<button class="preset-tag" data-profile-preset="Water_05L" type="button">Вода</button>
+<button class="preset-tag" data-profile-preset="Emergency_bandage_Big" type="button">Бинт</button>
+</div>
+<div class="welcome-pack-strip profile-welcome-strip" id="playerWelcomeStripProfile">
+<div>
+<b id="playerWelcomeStatusProfile">Стартпак</b>
+<span id="playerWelcomeHintProfile">Статус обновится при открытии игрока.</span>
+</div>
+<div class="button-row compact welcome-pack-actions">
+<button class="btn primary" data-runtime-mutation="" id="playerActionWelcomeProfile" type="button">Выдать стартпак</button>
+<button class="btn" data-runtime-mutation="" id="playerActionWelcomeResetProfile" type="button">Снять стартпак</button>
+</div>
+</div>
+<div class="welcome-pack-strip profile-welcome-strip battlepass-status-strip" id="playerBattlepassStripProfile">
+<div>
+<b id="playerBattlepassStatusProfile">Battlepass</b>
+<span id="playerBattlepassHintProfile">Настройки Battlepass ещё не проверены.</span>
+</div>
+<button class="btn subtle" id="playerBattlepassRefreshProfile" type="button">Проверить Battlepass</button>
+</div>
+</div>
+</div>
+<div class="tool-card card">
+<h3><span class="tool-icon">MOVE</span> Перемещение</h3>
+<div class="tool-body">
+<p class="muted-line" id="profLocation" role="status">Координаты недоступны</p>
+<div class="coords-row">
+<input id="profX" placeholder="X" type="number"/>
+<input id="profY" placeholder="Y" type="number"/>
+<input id="profZ" placeholder="Z" type="number"/>
+</div>
+<button class="btn primary" data-runtime-mutation="" id="profTeleportBtn" type="button">Переместить игрока</button>
+<button class="btn" id="profOpenPositionBtn" type="button">Открыть расширенный телепорт</button>
+</div>
+</div>
+<div class="tool-card card">
+<h3><span class="tool-icon">TOOLS</span> Управление</h3>
+<div class="tool-body button-column">
+<button class="btn" id="profInventoryBtn" type="button">Инвентарь</button>
+<button class="btn" id="profBalanceBtn" type="button">Баланс</button>
+<button class="btn" id="profCharacterBtn" type="button">Навыки и атрибуты</button>
+<button class="btn" id="profVehicleBtn" type="button">Транспорт</button>
+</div>
+</div>
+<div class="tool-card card danger-zone">
+<h3><span class="tool-icon">MOD</span> Модерация</h3>
+<div class="tool-body">
+<input id="profReason" placeholder="Причина действия" type="text"/>
+<div class="input-row">
+<button class="btn" id="profKickBtn" type="button">Кикнуть</button>
+<button class="btn danger" id="profBanBtn" type="button">Забанить</button>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="profile-action-dock hidden" id="profileActionDock"></div>
+<pre class="result profile-result" id="profActionResult"></pre>
+</section>
+<div class="players" id="playersList"></div>
+</section>
+<section class="page" id="page-map" hidden aria-hidden="true">
+        <div class="page-head">
+          <div>
+            <h2>Живая карта</h2>
+            <p>Игроки и объекты на карте. Перетаскивай карту и приближай колёсиком.</p>
+          </div>
+          <div class="button-row">
+            <button class="btn" id="refreshMap">Обновить</button>
+            <button class="btn" id="mapZoomOut" aria-label="Отдалить карту">−</button>
+            <button class="btn" id="mapReset">Заполнить окно</button>
+            <button class="btn" id="mapFit">Весь остров</button>
+            <button class="btn" id="mapZoomIn" aria-label="Приблизить карту">+</button>
+            <input class="map-zoom-slider" id="mapZoomSlider" type="range" min="25" max="400" step="1" value="100" aria-label="Масштаб карты" />
+            <span class="map-zoom-readout" id="mapZoomReadout" aria-live="polite">100%</span>
+            <button class="btn" id="mapFullscreen" type="button" title="Открыть карту на весь экран">На весь экран</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-frame" id="mapFrame" tabindex="0" role="application" aria-label="Интерактивная карта SCUM">
+            <div class="map-tile-layer" id="mapTileLayer" aria-hidden="true"></div>
+            <img id="mapImage" alt="Карта SCUM" />
+            <div class="map-sectors" id="mapSectors"></div>
+            <svg class="map-trails" id="mapTrails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="markers" id="mapMarkers"></div>
+            <div id="mapSelection" class="map-entity-card" role="region" aria-label="Выбранный объект" hidden></div>
+          </div>
+          <aside class="panel map-side">
+            <div class="map-side-section">
+              <div class="map-side-title">Слои</div>
+              <label><input type="checkbox" id="layerPlayers" aria-label="Показывать игроков" checked /> <span>Игроки</span><b class="map-layer-count" id="layerPlayersCount">0</b></label>
+              <label><input type="checkbox" id="layerVehicles" aria-label="Показывать транспорт" checked /> <span>Транспорт</span><b class="map-layer-count" id="layerVehiclesCount">0</b></label>
+              <label><input type="checkbox" id="layerChests" aria-label="Показывать сундуки" checked /> <span>Сундуки</span><b class="map-layer-count" id="layerChestsCount">0</b></label>
+              <label><input type="checkbox" id="layerFlags" aria-label="Показывать флаги" checked /> <span>Флаги</span><b class="map-layer-count" id="layerFlagsCount">0</b></label>
+              <label><input type="checkbox" id="layerTrails" aria-label="Показывать треки игроков" checked /> <span>Треки перемещений</span><b class="map-layer-count" id="layerTrailsCount">0</b></label>
+            </div>
+            <div class="map-side-section">
+              <div class="map-side-title">Отслеживание</div>
+              <select id="mapTrackPlayer" aria-label="Игрок для отслеживания">
+                <option value="">Выберите игрока</option>
+              </select>
+              <button class="btn" id="mapClearTrail" type="button">Скрыть трек</button>
+              <small class="muted" id="mapTrailStatus" role="status">Ожидаем перемещение и следующий свежий снимок.</small>
+            </div>
+            <div class="map-side-section map-cursor-section">
+              <div class="map-side-title">Курсор</div>
+              <div class="map-cursor-coords" id="mapCursorCoords">Наведите курсор на карту</div>
+            </div>
+            <details class="map-data-details"><summary>Свежесть и полнота данных</summary><div class="stat-list" id="mapStats"></div></details>
+          </aside>
+        </div>
+      </section>
+<section class="page" id="page-squads">
+<div class="toolbar">
+<input id="squadSearch" placeholder="Поиск по отряду или участнику"/>
+<button class="btn" id="refreshSquads">Обновить</button>
+</div>
+<div class="panel">
+<div class="event-list tall" id="squadsList"></div>
+</div>
+</section>
+<section class="page" id="page-chat">
+<div class="chat-layout">
+<section class="panel chat-compose-panel">
+<div class="panel-head">
+<div>
+<h2>Отправить сообщение</h2>
+<p class="hint">Выберите получателя и способ доставки. Имя отправителя показывается перед текстом.</p>
+</div>
+<span class="chat-compose-badge" id="chatDeliveryBadge">Чат</span>
+</div>
+<div class="chat-delivery-options">
+<label>Способ доставки<select id="chatDelivery"><option value="announce">Объявление — #Announce</option><option value="chat" selected>Сообщение в чат</option></select></label>
+<label>Получатель<select id="chatAudience"><option value="all">Все игроки</option><option value="player">Один игрок</option></select></label>
+<label id="chatDestinationField">Чат<select id="chatDestination"><option value="global">Глобальный</option><option value="local">Локальный</option><option value="squad">Отряд</option><option value="admin">Админ</option><option value="server">Серверный</option><option value="private">Адресное сообщение</option></select></label>
+<label id="chatSenderField">Имя отправителя<input autocomplete="off" id="chatSender" placeholder="Сервер"/></label>
+</div>
+<div class="chat-compose-grid">
+<label id="chatTargetField">Игрок<input autocomplete="off" id="chatTarget" placeholder="Точный SteamID или ник онлайн-игрока"/></label>
+<label class="chat-message-field">Текст сообщения<textarea id="chatMessage" placeholder="Сообщение" rows="3"></textarea></label>
+</div>
+<p class="hint" id="chatDeliveryHint">Выберите чат и получателя.</p>
+<p aria-live="polite" class="hint" id="chatByteCount">0 / 220 байт</p>
+<div class="button-row">
+<button class="btn primary" id="sendChat">Отправить</button>
+<button class="btn" id="clearChat" type="button">Очистить логи</button>
+<pre class="result compact" id="chatResult"></pre>
+</div>
+</section>
+<section class="panel chat-reader-panel">
+<div class="panel-head">
+<h2>Чат сервера</h2>
+<button class="icon-btn" id="refreshChat" title="Обновить">↻</button>
+</div>
+<div class="toolbar single">
+<select aria-label="Канал чата" id="chatChannel">
+<option value="all">Все чаты</option>
+<option value="global">Глобальный</option>
+<option value="server">Сервер</option>
+<option value="private">Адресные</option>
+<option value="local">Локальный</option>
+<option value="squad">Отряд</option>
+<option value="admin">Админ</option>
+</select>
+<input id="chatSearch" placeholder="Поиск по сообщению или игроку"/>
+</div>
+<p class="hint chat-read-meta" id="chatReadMeta">Только переписка. Убийства — в разделе «Убийства», команды — в журнале.</p>
+<div aria-label="История переписки" class="event-list tall" id="chatList" role="log"></div>
+</section>
+</div>
+</section>
+<section class="page" id="page-kills">
+<div class="toolbar">
+<input id="killsSearch" placeholder="Поиск по убийце, жертве, оружию"/>
+<button class="btn" id="refreshKills">Обновить</button>
+<button class="btn" id="clearKills" type="button">Очистить убийства</button>
+</div>
+<div class="panel">
+<div class="event-list tall" id="killsList"></div>
+</div>
+</section>
+<section class="page" id="page-economy">
+<div class="page-head">
+<div>
+<h2>Экономика</h2>
+<p>Обзор денег, банка и платных действий. Начисления выполняются из карточки выбранного игрока.</p>
+</div>
+<button class="btn" id="refreshEconomy">Обновить</button>
+</div>
+<div class="economy-tabs">
+<button class="tab active" data-economy-tab="overview" type="button">Обзор</button>
+<button class="tab" data-economy-tab="prices" type="button">Цены</button>
+<button class="tab" data-economy-tab="wallets" type="button">Кошельки</button>
+<button class="tab" data-economy-tab="bank" type="button">Банк</button>
+<button class="tab" data-economy-tab="recent" type="button">Операции</button>
+</div>
+<div class="economy-layout">
+<section class="panel economy-main-panel">
+<div class="panel-head">
+<h2>Деньги и расходы</h2>
+</div>
+<div class="event-list tall" id="economyList"></div>
+</section>
+<section class="panel economy-legacy-actions" hidden="">
+<h2>Баланс игрока</h2>
+<input id="economyTarget" placeholder="SteamID или имя"/>
+<select id="economyCurrency">
+<option value="Normal">Обычные деньги</option>
+<option value="Gold">Золото</option>
+</select>
+<input id="economyAmount" placeholder="Изменение баланса" type="number"/>
+<button class="btn primary" id="economyApply">Изменить баланс</button>
+<input id="fameAmount" placeholder="Начислить славу (+/-)" type="number"/>
+<button class="btn" id="fameApply">Начислить славу</button>
+<pre class="result compact" id="economyResult"></pre>
+</section>
+</div>
+</section>
+<section class="page modules-layout" id="page-modules">
+<div class="page-head">
+<div>
+<h2>Модули</h2>
+<p>Настройки игровых команд, сервисов и интеграций.</p>
+</div>
+<div class="button-row">
+<button class="btn" id="reloadModules" title="Загрузить настройки всех модулей с сервера. Сервер не перезапускается.">Перечитать все настройки</button>
+
+</div>
+</div>
+<div class="players-summary" id="moduleSummary"></div>
+<div class="modules-wrap">
+<aside aria-label="Выбор модуля" class="module-browser">
+<button type="button" class="mw-module-picker" id="mwModulePickerToggle" aria-expanded="false"><span><small>Текущий модуль</small><b data-mw-current-module>Выбрать модуль</b></span><span aria-hidden="true">⌄</span></button>
+<div class="module-list-tools">
+<label class="module-search">Найти модуль<input autocomplete="off" id="moduleSearch" aria-label="Поиск модулей по названию или команде" placeholder="Название или команда…" type="search"/></label>
+<label class="module-state-filter">Состояние<select id="moduleStateFilter"><option value="all">Все модули</option><option value="enabled">Включённые</option><option value="disabled">Выключенные</option><option value="unknown">Не определено</option></select></label>
+<p aria-live="polite" class="muted-line" id="moduleFilterCount" role="status"></p>
+</div>
+<div aria-label="Список модулей" class="module-list" id="moduleList" role="group"></div>
+</aside>
+<section class="panel module-editor">
+<div class="mw-module-header">
+<div class="panel-head">
+<h2 id="moduleTitle">Модуль</h2>
+</div>
+<div class="mw-module-disable"><button class="btn danger" hidden="" id="deleteModule">Отключить</button></div>
+<div class="module-actions" id="moduleActions"></div>
+<p aria-live="polite" class="module-settings-help" hidden="" id="moduleEditorFeedback" role="status"></p>
+</div>
+<div class="mw-module-scroll" aria-label="Параметры выбранного модуля" tabindex="0">
+<div class="module-fields" id="moduleFields"></div>
+<div class="module-catalog" id="moduleCatalog">
+<div class="module-catalog-head">
+<h3>Каталог</h3>
+<span class="muted-line" id="moduleCatalogCount">0 / 0</span>
+</div>
+<div class="catalog-toolbar">
+<input id="moduleCatalogSearch" placeholder="Поиск предмета или транспорта"/>
+<select id="moduleCatalogMode">
+<option value="items">Предметы</option>
+<option value="vehicles">Транспорт</option>
+</select>
+</div>
+<div class="catalog-categories" id="moduleCatalogCategories"></div>
+<div class="catalog-grid" id="moduleCatalogGrid"></div>
+<div class="catalog-selected" id="moduleCatalogSelected">Ничего не выбрано.</div>
+</div>
+<div class="config-container">
+<label for="moduleConfig">Расширенные настройки</label>
+<textarea id="moduleConfig" spellcheck="false"></textarea>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="page" id="page-services">
+<div class="service-workspace-head">
+<div>
+<h2>Операции с игроком</h2>
+<p>Структурированные действия: стартпак, дома, перемещение, аренда, Wargm и Discord. Редкие низкоуровневые команды доступны отдельно.</p>
+<button class="btn subtle service-console-link" data-page-link="console" type="button">Открыть расширенные команды</button>
+</div>
+<input id="serviceTarget" placeholder="SteamID, runtime или имя игрока"/>
+</div>
+<div class="service-tabs">
+<button class="tab active" data-service-tab="player" type="button">Игрок</button>
+<button class="tab" data-service-tab="travel" type="button">Координаты</button>
+<button class="tab" data-service-tab="vehicle" type="button">Аренда</button>
+<button class="tab" data-service-tab="wargm" type="button">Магазин</button>
+<button class="tab" data-service-tab="discord" type="button">Discord</button>
+</div>
+<div class="service-grid">
+<section class="panel service-card service-card-welcome" data-service-section="player">
+<h2>Стартовый набор</h2>
+<p class="service-card-note">Выдача и сброс WelcomePack для тестов или ручной помощи.</p>
+<button class="btn primary" id="welcomeClaim">Выдать набор</button>
+<button class="btn" id="welcomeReset">Сбросить таймеры</button>
+<div class="event-list compact-list" id="welcomeTimers"></div>
+</section>
+<section class="panel service-card service-card-home" data-service-section="player">
+<h2>Домашние точки</h2>
+<p class="service-card-note">Сохранённые точки игрока и быстрый возврат к ним.</p>
+<input id="homeLabel" placeholder="Название точки"/>
+<button class="btn primary" id="homeSet">Сохранить текущую позицию</button>
+<button class="btn" id="homeListRefresh">Обновить список</button>
+<div class="event-list compact-list" id="homeList"></div>
+</section>
+<section class="panel service-card service-card-travel" data-service-section="travel" hidden="">
+<h2>Быстрое перемещение</h2>
+<p class="service-card-note">Ручной телепорт по маршруту или координатам.</p>
+<select id="fastRoute"></select>
+<input id="fastFare" min="0" placeholder="Сумма списания (если нужна)" type="number"/>
+<div class="muted-line" id="fastPricePreview">Выбери игрока и маршрут, чтобы увидеть цену.</div>
+<div class="triple">
+<input id="fastX" placeholder="X" type="number"/>
+<input id="fastY" placeholder="Y" type="number"/>
+<input id="fastZ" placeholder="Z" type="number"/>
+</div>
+<button class="btn primary" id="fastTravelGo">Телепортировать</button>
+</section>
+<section class="panel service-card service-card-rental" data-service-section="vehicle" hidden="">
+<h2>Аренда транспорта</h2>
+<p class="service-card-note">Создать арендованный транспорт рядом с игроком.</p>
+<select id="rentalVehicle"></select>
+<input id="rentalMinutes" max="1440" min="1" placeholder="Минуты аренды" type="number" value="10"/>
+<button class="btn primary" id="rentVehicle">Выдать транспорт</button>
+<button class="btn" id="rentalCleanup">Очистить истёкшую аренду</button>
+</section>
+<section class="panel service-card service-card-scan" data-service-section="travel" hidden="">
+<h2>Скан текущего квадрата</h2>
+<p class="service-card-note">Проверка сектора вокруг выбранного игрока.</p>
+<button class="btn" id="scanSector">Сканировать игрока</button>
+</section>
+<section class="panel wargm-panel wide" data-service-section="wargm" hidden="">
+<div class="wargm-head">
+<div>
+<h2>Магазин Wargm</h2>
+<p>Цель берется из поля SteamID или имени игрока сверху.</p>
+</div>
+<span class="wargm-mode-pill" id="wargmModePill">Предметы</span>
+</div>
+<div class="wargm-topline">
+<label class="wargm-field">
+<span>Что выдать</span>
+<select id="wargmMode">
+<option value="item">Предметы / кейс</option>
+<option value="vehicle">Транспорт</option>
+<option value="cargodrop">Cargo drop на игрока</option>
+<option value="vip">VIP</option>
+<option value="money">Баланс</option>
+<option value="gold">Золото</option>
+<option value="fame">Очки славы</option>
+<option value="skill">Навык</option>
+<option value="allskills">Все навыки</option>
+<option value="attributes">Атрибуты</option>
+<option value="command">Команда</option>
+</select>
+</label>
+<div class="wargm-hint" id="wargmModeHint"></div>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="item">
+<div class="wargm-block-title">
+<h3>Предметы или кейс</h3>
+<span>Можно добавить несколько строк: всё уйдет одной заявкой.</span>
+</div>
+<div class="wargm-item-builder">
+<label class="wargm-field">
+<span>ID предмета</span>
+<input id="wargmItemId" list="itemCatalog" placeholder="Например Weapon_MK18"/>
+</label>
+<label class="wargm-field small">
+<span>Кол-во</span>
+<input id="wargmQty" min="1" type="number" value="1"/>
+</label>
+<button class="btn" id="wargmAddItem" type="button">Добавить</button>
+</div>
+<div class="mini-list wargm-items-list" id="wargmItemsList"></div>
+<button class="btn subtle" id="wargmClearItems" type="button">Очистить набор</button>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="vehicle">
+<label class="wargm-field">
+<span>ID транспорта</span>
+<input id="wargmVehicleId" list="vehicleCatalog" placeholder="Например BPC_WolfsWagen"/>
+</label>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="money gold fame vip">
+<label class="wargm-field">
+<span>Сумма / дней VIP</span>
+<input id="wargmAmount" placeholder="Например 1000 или 30" type="number"/>
+</label>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="skill">
+<div class="wargm-skill-grid">
+<label class="wargm-field">
+<span>Навык</span>
+<input id="wargmSkill" list="skillCatalog" placeholder="Например Handgun"/>
+</label>
+<label class="wargm-field small">
+<span>Уровень</span>
+<input id="wargmSkillLevel" max="4" min="0" type="number" value="3"/>
+</label>
+<label class="wargm-field small">
+<span>Опыт</span>
+<input id="wargmSkillExperience" min="0" type="number" value="0"/>
+</label>
+</div>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="allskills">
+<div class="wargm-block-title">
+<h3>Все навыки сразу</h3>
+<span>Выдаст полный список навыков SCUM по очереди. Обычно ставь уровень 4.</span>
+</div>
+<div class="wargm-skill-grid">
+<label class="wargm-field small">
+<span>Уровень</span>
+<input id="wargmAllSkillLevel" max="4" min="0" type="number" value="4"/>
+</label>
+<label class="wargm-field small">
+<span>Опыт</span>
+<input id="wargmAllSkillExperience" min="0" type="number" value="0"/>
+</label>
+</div>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="attributes">
+<div class="quad wargm-attributes">
+<label class="wargm-field"><span>Сила</span><input id="wargmStrength" placeholder="3" type="number"/></label>
+<label class="wargm-field"><span>Тело</span><input id="wargmConstitution" placeholder="3" type="number"/></label>
+<label class="wargm-field"><span>Ловкость</span><input id="wargmDexterity" placeholder="3" type="number"/></label>
+<label class="wargm-field"><span>Интеллект</span><input id="wargmIntelligence" placeholder="3" type="number"/></label>
+</div>
+</div>
+<div class="wargm-mode-block" data-wargm-mode="command">
+<label class="wargm-field">
+<span>Команда</span>
+<textarea id="wargmCommand" placeholder="#Announce Покупка выдана {name}" spellcheck="false"></textarea>
+</label>
+</div>
+<div class="wargm-preview" id="wargmPreview"></div>
+<div class="button-row wargm-actions">
+<button class="btn" id="wargmSync">Синхронизировать покупки</button>
+<button class="btn" id="wargmConfirm">Подтвердить выданные</button>
+<button class="btn primary" id="wargmDeliver">Выдать выбранное</button>
+</div>
+</section>
+<section class="panel service-card service-card-discord" data-service-section="discord" hidden="">
+<h2>Discord Log</h2>
+<p class="service-card-note">Можно отправлять события через webhook или через Discord-бота в выбранные каналы. Токен хранится отдельно в секретном файле.</p>
+<div class="discord-control-grid">
+<label>
+<span>Куда отправить тест</span>
+<select id="discordRoute">
+<option value="system">Система</option>
+<option value="presence">Входы/выходы</option>
+<option value="chat">Чат</option>
+<option value="combat">Бои</option>
+</select>
+</label>
+<label>
+<span>Bot token</span>
+<input autocomplete="off" id="discordBotToken" placeholder="Вставь токен бота, если выбран режим Bot Channel" type="password"/>
+</label>
+</div>
+<textarea id="discordMessage" placeholder="Тестовое сообщение Discord" spellcheck="false"></textarea>
+<div class="button-row">
+<button class="btn" id="discordStatus">Статус</button>
+<button class="btn" id="discordSaveToken">Сохранить токен</button>
+<button class="btn primary" id="discordTest">Отправить тест</button>
+</div>
+</section>
+<section class="panel wide service-result-panel" data-service-result="">
+<h2>Результат</h2>
+<pre class="result" id="serviceResult"></pre>
+</section>
+</div>
+</section>
+<section class="page" id="page-world">
+<div class="page-head">
+<div>
+<h2>Мир</h2>
+<p>Базы, транспорт, контейнеры и владельцы. Выбери категорию или найди нужный объект.</p>
+</div>
+<button class="btn" id="refreshWorld" type="button">Обновить</button>
+</div>
+<div aria-label="Разделы мира" class="world-tabs" role="tablist">
+<button class="tab active" data-world-tab="bases" role="tab" type="button">Базы</button>
+<button class="tab" data-world-tab="vehicles" role="tab" type="button">Транспорт</button>
+<button class="tab" data-world-tab="containers" role="tab" type="button">Контейнеры</button>
+<button class="tab" data-world-tab="economy" role="tab" type="button">Экономика</button>
+<button class="tab" data-world-tab="owners" role="tab" type="button">Владельцы</button>
+</div>
+<div class="toolbar world-toolbar">
+<input aria-label="Поиск по миру" id="worldSearch" placeholder="Поиск по владельцу, ID или типу">
+<span class="hint" id="worldSource">Источник: ожидание снимка</span>
+</input></div>
+<section class="panel world-panel">
+<div class="world-kpis" id="worldKpis"></div>
+<div class="world-table-wrap" id="worldList"></div>
+</section>
+</section>
+<section class="page" id="page-item-trail" aria-label="История предметов" hidden>
+  <div id="itemTrail">История предметов пока недоступна.</div>
+</section>
+<section class="page" id="page-audit">
+<div class="page-head">
+<div>
+<h2>Журнал событий</h2>
+<p>Что произошло на сервере, кто выполнил действие и чем оно завершилось.</p>
+</div>
+<button class="btn" id="refreshAudit" type="button">Обновить</button>
+</div>
+<div aria-label="Разделы аудита" class="audit-tabs" role="tablist">
+<button aria-selected="true" class="tab active" data-audit-tab="actions" role="tab" type="button">Действия</button>
+<button aria-selected="false" class="tab" data-audit-tab="commands" role="tab" type="button">Команды игроков и панели</button>
+<button aria-selected="false" class="tab" data-audit-tab="background" role="tab" type="button">Фоновые проверки</button>
+</div>
+<div class="toolbar audit-toolbar">
+<input aria-label="Поиск по аудиту" id="auditSearch" placeholder="Поиск по действию, игроку, SteamID или результату"/>
+<select aria-label="Количество строк аудита" id="auditLimit">
+<option value="100">100 строк</option>
+<option selected="" value="250">250 строк</option>
+<option value="500">500 строк</option>
+</select>
+<span class="hint" id="auditMeta">Журнал ещё не загружен.</span>
+</div>
+<p class="hint">Новые записи сверху. «Принято» означает постановку в очередь, а не завершение в игре. Плановые проверки без изменений вынесены отдельно.</p>
+<section class="panel audit-panel">
+<div class="audit-list" id="auditList"></div>
+</section>
+</section>
+<section class="page" id="page-tasks">
+<div class="page-head">
+<div>
+<h2>Расписание</h2>
+<p>Запланированные события и результаты последних запусков.</p>
+</div>
+<div class="button-row compact">
+<button class="btn subtle" data-page-link="modules" data-task-module="scheduled-events" type="button">Открыть редактор</button>
+<button class="btn" id="refreshTasks" type="button">Обновить</button>
+</div>
+</div>
+<div aria-label="Разделы задач" class="task-tabs" role="tablist">
+<button class="tab active" data-task-tab="jobs" role="tab" type="button">Задания</button>
+<button class="tab" data-task-tab="runs" role="tab" type="button">История запусков</button>
+</div>
+<div class="task-kpis" id="taskKpis"></div>
+<div class="toolbar task-toolbar">
+<input aria-label="Поиск задач" id="taskSearch" placeholder="Поиск задания, режима или команды"/>
+<span class="hint" id="taskSource">Источник: ожидание планировщика</span>
+</div>
+<section class="panel task-panel">
+<div class="task-list" id="taskList"></div>
+</section>
+</section>
+<section class="page" id="page-statistics">
+<div class="statistics-workspace-head">
+<div>
+<h2>Статистика игроков</h2>
+<p>Активность, достижения и история игроков, включая тех, кто сейчас не в сети.</p>
+</div>
+<button class="icon-btn" id="refreshOperationsStats" title="Обновить статистику">↻</button>
+</div>
+<div class="statistics-summary" id="operationsStatsSummary">
+<article><strong id="operationsStatsPlayerCount">-</strong><span>профилей</span></article>
+<article><strong id="operationsStatsLockCount">-</strong><span>попыток на имуществе игроков</span></article>
+<article><strong id="operationsStatsReviewCount">-</strong><span>успешных попыток</span></article>
+<article><strong id="operationsStatsCoverage">-</strong><span>игроков с 10+ попытками</span></article>
+<article><strong id="operationsStatsSnapshot">-</strong><span>обновлено в панели</span></article>
+</div>
+<div class="statistics-toolbar">
+<label>
+<span>Поиск игрока</span>
+<input autocomplete="off" id="operationsStatsSearch" placeholder="Имя, SteamID или профиль"/>
+</label>
+<label>
+<span>Сортировка</span>
+<select id="operationsStatsSort">
+<option value="kills">Убийства</option>
+<option value="headshots">Хедшоты</option>
+<option value="locks">Всего вскрыто замков</option>
+<option value="playtime">Время в игре</option>
+<option value="deaths">Смерти</option>
+<option value="animals">Животные</option>
+<option value="players">Игроки</option>
+<option value="property-lock-successes">Больше успешных взломов имущества</option>
+<option value="property-lock-attempts">Самые активные взломщики — число попыток</option>
+<option value="property-lock-rate">Успешность взлома имущества игроков (от 10 попыток)</option>
+</select>
+</label>
+<span class="statistics-toolbar-meta" id="operationsStatsMeta">Данные ещё не загружены.</span>
+</div>
+<div class="statistics-layout">
+<section class="panel statistics-players-panel">
+<div class="panel-head">
+<div>
+<h2>Игроки</h2>
+<span class="hint">Нажми на профиль, чтобы открыть подробности.</span>
+</div>
+</div>
+<div aria-hidden="true" class="statistics-list-head">
+<span></span><span>Игрок</span><span>Убийства</span><span>Хедшоты</span><span id="operationsStatsLockColumn">Успех вскрытий</span>
+</div>
+<div class="statistics-player-list" id="operationsStatsList"></div>
+<nav aria-label="Страницы игроков" class="statistics-pager" id="statisticsPager"></nav>
+</section>
+<section class="panel statistics-detail-panel">
+<div class="panel-head">
+<div>
+<h2 id="operationsStatsDetailTitle">Профиль игрока</h2>
+<span class="hint" id="operationsStatsDetailSource">Выбери игрока слева.</span>
+</div>
+<button class="icon-btn" id="refreshOperationsPlayer" title="Обновить выбранный профиль">↻</button>
+</div>
+<div class="statistics-detail-empty" id="operationsStatsDetail">Выбери игрока из списка.</div>
+</section>
+</div>
+<p class="hint statistics-footnote">Взлом имущества: двери, транспорт и сундуки других игроков. Проценты — доли успешных и неуспешных попыток, начиная с 10 попыток. Мировые контейнеры не учитываются. Период ограничен сохранёнными журналами сервера.</p>
+</section>
+<section class="page" id="page-console">
+<div class="console-grid">
+<section class="panel">
+<h2>Команда от сервера</h2>
+<textarea id="consoleCommand" placeholder="#ListPlayers" spellcheck="false"></textarea>
+<div class="console-command-toolbar">
+<div class="console-command-presets">
+<select aria-label="Частые команды" id="consolePreset">
+<option value="">Частые команды</option>
+<option value="#ListPlayers">#ListPlayers</option>
+<option value="#Announce ">Объявление всем</option>
+<option value="#Queue">#Queue</option>
+<option value="#ServerInfo">#ServerInfo</option>
+<option value="#ListFlags">#ListFlags</option>
+<option value="#ListVehicles">#ListVehicles</option>
+<option value="#ListSquads">#ListSquads</option>
+<option value="#ShowFlagLocations">#ShowFlagLocations</option>
+<option value="#ShowVehicleLocations">#ShowVehicleLocations</option>
+</select>
+<button class="btn" id="consoleUsePreset" type="button">Вставить</button>
+</div>
+</div>
+<div class="button-row compact console-result-tools">
+<button class="btn subtle" id="consoleClearHistory" type="button">Очистить историю</button>
+<button class="btn subtle" id="consoleCopyResult" type="button">Скопировать результат</button>
+<button class="btn subtle" id="consoleExportResult" type="button">Экспортировать результат</button>
+</div>
+<p class="hint">Ctrl+Enter — выполнить. История хранится только до закрытия вкладки.</p>
+<p class="hint">Не требует игрока онлайн. Доступны только команды из справочника ниже. Выдачи, телепорты и баланс остаются в карточке игрока.</p>
+<button class="btn primary" disabled="" id="runConsole">Выполнить</button>
+</section>
+<section class="panel">
+<h2>Состояние канала</h2>
+<div class="mini-list" id="consoleTransportStatus">Проверка канала ещё не запускалась.</div>
+<button class="btn" id="refreshConsoleTransport">Проверить канал</button>
+<p class="hint">Серверная консоль выполняет команды через защищённое подключение панели.</p>
+</section>
+<section class="panel console-player-legacy" hidden="">
+<h2>Предметы</h2>
+<input id="itemTarget" placeholder="SteamID или имя"/>
+<input id="itemId" list="itemCatalog" placeholder="ID предмета, например CannedGoulash"/>
+<input aria-label="Количество предметов" id="itemQty" min="1" type="number" value="1"/>
+<div class="button-row">
+<button class="btn" id="grantItem">Выдать</button>
+<button class="btn" id="equipItem">В руки</button>
+<button class="btn" id="prewarmItem">Проверить</button>
+<button class="btn" id="addItemBatch">В список</button>
+<button class="btn primary" id="grantItemBatch">Выдать список</button>
+</div>
+<div class="mini-list item-batch-list" id="itemBatchList"></div>
+</section>
+<section class="panel console-player-legacy" hidden="">
+<h2>Координаты и баланс</h2>
+<input id="actionTarget" placeholder="SteamID или имя"/>
+<div class="triple">
+<input id="teleportX" placeholder="X" type="number"/>
+<input id="teleportY" placeholder="Y" type="number"/>
+<input id="teleportZ" placeholder="Z" type="number"/>
+</div>
+<button class="btn" id="teleportPlayer">Телепорт</button>
+<select id="moneyCurrency">
+<option value="Normal">Обычные деньги</option>
+<option value="Gold">Золото</option>
+</select>
+<input id="moneyAmount" placeholder="Сумма" type="number"/>
+<button class="btn" id="changeMoney">Баланс</button>
+</section>
+<section class="panel console-player-legacy" hidden="">
+<h2>Создание транспорта</h2>
+<input id="vehicleId" list="vehicleCatalog" placeholder="ID транспорта, например BPC_WolfsWagen"/>
+<input id="vehicleMinutes" max="1440" min="0" placeholder="Время жизни, мин (0 = без автоудаления)" type="number" value="0"/>
+<button class="btn" id="spawnVehicle">Создать</button>
+</section>
+<section class="panel wide">
+<h2>Результат</h2>
+<pre aria-live="polite" class="result" id="consoleResult">Выберите команду из справочника или введите её вручную.</pre>
+</section>
+<section class="panel wide"><h2>Справочник серверных команд</h2><div class="operator-console-catalog" id="operatorConsoleCatalog">Загружается с сервера…</div></section>
+</div>
+</section>
+<section class="page" id="page-diagnostics">
+<div class="diagnostic-strip">
+<div class="diag-tile">
+<span>Bridge</span>
+<strong id="diagBridge">checking...</strong>
+</div>
+<div class="diag-tile">
+<span>Heartbeat</span>
+<strong id="diagHeartbeat">-</strong>
+</div>
+<div class="diag-tile">
+<span>Queue</span>
+<strong id="diagQueue">-</strong>
+</div>
+<div class="diag-tile">
+<span>Current</span>
+<strong id="diagCurrent">idle</strong>
+</div>
+<div class="diag-tile">
+<span>Command channel</span>
+<strong id="diagServerCommand">checking...</strong>
+</div>
+<div class="diag-tile">
+<span>GameThread</span>
+<strong id="diagRuntime">checking...</strong>
+</div>
+<div class="diag-tile">
+<span>SCUM.log</span>
+<strong id="diagServerLog">checking...</strong>
+</div>
+<div class="diag-tile wide">
+<span>Last delivery</span>
+<strong id="diagLastDelivery">none</strong>
+</div>
+</div>
+<div class="smoke-actions">
+<button class="btn" id="smokeBridge">Проверить мост</button>
+<button class="btn" id="smokeApple">Apple_2</button>
+<button class="btn" id="smokeWeapon">Weapon_MK18</button>
+<button class="btn" id="smokeVehicle">Транспорт</button>
+<span class="muted-line">Цель берётся из поля SteamID/имени на вкладке сервисов.</span>
+</div>
+<div class="split">
+<section class="panel">
+<div class="panel-head">
+<h2>Очередь действий</h2>
+<button class="icon-btn" id="refreshQueueStatus" title="Обновить">↻</button>
+</div>
+<pre class="log" id="queueStatus"></pre>
+</section>
+<section class="panel">
+<div class="panel-head">
+<h2>Trace команд</h2>
+<button class="icon-btn" id="refreshTrace" title="Обновить">↻</button>
+</div>
+<pre class="log" id="traceLog"></pre>
+</section>
+<section class="panel">
+<div class="panel-head">
+<h2>Лог сервера</h2>
+<button class="icon-btn" id="refreshServerLog" title="Обновить">↻</button>
+</div>
+<pre class="log" id="serverLog"></pre>
+</section>
+<section class="panel">
+<div class="panel-head">
+<h2>Runtime-мост</h2>
+<button class="icon-btn" id="refreshRuntimeLog" title="Обновить">↻</button>
+</div>
+<pre class="log" id="runtimeLog"></pre>
+</section>
+<section class="panel">
+<div class="panel-head">
+<h2>Журнал действий</h2>
+<button class="icon-btn" id="refreshActionLog" title="Обновить">↻</button>
+</div>
+<pre class="log" id="actionLog"></pre>
+</section>
+</div>
+</section>
+<section class="page" id="page-downloads">
+<div class="panel">
+<div class="panel-head">
+<h2>Файлы пакета</h2>
+<button class="icon-btn" id="refreshDownloads" title="Обновить">↻</button>
+</div>
+<div class="downloads" id="downloadsList"></div>
+</div>
+</section>
+<footer class="mw-page-footer"><span><b>MIDWAY</b> / SCUM MOD+</span><span>ПАНЕЛЬ УПРАВЛЕНИЯ <i></i> WORKSPACE 2.0</span></footer></main>
+</div>
+<div aria-live="polite" class="diagnostic-support hidden" id="diagnosticSupport">
+<div class="diagnostic-support-text">
+<strong id="diagnosticSupportTitle">Обнаружена ошибка SCUM NeDjin</strong>
+<span id="diagnosticSupportMessage">Скачайте диагностический пакет, откройте тикет в Discord и прикрепите файл вручную.</span>
+</div>
+<div class="diagnostic-support-actions">
+<button class="btn diagnostic-support-btn diagnostic-support-download" id="downloadDiagnosticsPackage" type="button">Скачать логи</button>
+<a class="btn diagnostic-support-btn diagnostic-support-link" href="https://github.com/noginegun-web/ScumNeDjin-Release/issues" id="openDiagnosticsDiscord" rel="noopener noreferrer" target="_blank">Открыть тикет</a>
+</div>
+</div>
+<div aria-hidden="true" class="modal hidden command-palette-modal" id="commandPalette">
+<div aria-labelledby="commandPaletteTitle" aria-modal="true" class="modal-card command-palette-card" role="dialog">
+<div class="modal-head">
+<div>
+<small>Навигация</small>
+<h2 id="commandPaletteTitle">Поиск по панели</h2>
+</div>
+<button aria-label="Закрыть" class="icon-btn" id="commandPaletteClose" title="Закрыть" type="button">×</button>
+</div>
+<div class="command-palette-body">
+<label class="sr-only" for="commandPaletteInput">Поиск страницы, плагина или команды</label>
+<input aria-controls="commandPaletteResults" autocomplete="off" id="commandPaletteInput" placeholder="Страница, плагин или команда…" spellcheck="false" type="search"/>
+<div aria-label="Результаты поиска" class="command-palette-results" id="commandPaletteResults" role="listbox"></div>
+<small class="command-palette-hint">↑ ↓ выбрать · Enter открыть · Esc закрыть</small>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal hidden" id="playerActionModal">
+<div aria-labelledby="playerActionTitle" class="modal-card" id="playerActionCard" role="region" tabindex="-1">
+<div class="modal-head">
+<div>
+<small>Игрок</small>
+<h2 id="playerActionTitle">Действия</h2>
+</div>
+<button aria-label="Закрыть карточку игрока" class="icon-btn" id="playerActionClose" title="Закрыть" type="button">×</button>
+</div>
+<div class="modal-body">
+<label class="player-card-identity" for="playerActionTarget"><span>Адресат действий</span><input aria-label="Выбранный игрок — адресат действий" id="playerActionTarget" placeholder="SteamID или имя" readonly=""/></label>
+<div aria-hidden="true" aria-live="polite" class="button-row compact runtime-mutation-guard hidden" data-runtime-mutation-guard="">
+<span class="muted-line" data-runtime-mutation-status=""></span>
+<button class="btn subtle" data-refresh-runtime-target="" type="button">Обновить список игроков</button>
+</div>
+<div aria-label="Действия с игроком" class="tabs action-tabs" role="tablist">
+<button class="tab active" data-player-tab="message">Сообщение</button>
+<button class="tab" data-player-tab="inventory">Инвентарь</button>
+<button class="tab" data-player-tab="items">Предметы</button>
+<button class="tab" data-player-tab="position">Позиция</button>
+<button class="tab" data-player-tab="economy">Баланс</button>
+<button class="tab" data-player-tab="character">Персонаж</button>
+<button class="tab" data-player-tab="vehicle">Транспорт</button>
+<button class="tab" data-player-tab="guard">Модерация</button>
+</div>
+<fieldset class="player-card-fields" id="playerActionFields">
+<legend class="sr-only">Параметры действия</legend>
+<section class="action-pane active" data-player-pane="message">
+<label for="playerActionMessage">Личное сообщение</label>
+<textarea id="playerActionMessage" placeholder="Сообщение игроку"></textarea>
+<button class="btn primary" data-runtime-mutation="" id="playerActionSendMessage">Отправить</button>
+</section>
+<section class="action-pane" data-player-pane="inventory">
+<div class="button-row">
+<button class="btn" id="playerInventoryRefresh">Обновить инвентарь</button>
+<button class="btn" data-runtime-mutation="" id="playerActionClearInventory">Очистить инвентарь</button>
+</div>
+<div class="inventory-inline-add" data-feature-hidden="add-inventory-item" hidden="">
+<label for="playerInventoryAddItemId"><span>Предмет для инвентаря</span><input id="playerInventoryAddItemId" list="itemCatalog" placeholder="ID предмета для инвентаря"/></label>
+<label for="playerInventoryAddItemQty"><span>Количество</span><input id="playerInventoryAddItemQty" max="20" min="1" type="number" value="1"/></label>
+<button class="btn primary" data-runtime-mutation="" id="playerInventoryAddItem">Положить в инвентарь</button>
+</div>
+<div class="inventory-panel" id="playerInventoryBody"></div>
+</section>
+<section class="action-pane" data-player-pane="items">
+<div class="player-item-fields">
+<label for="playerActionItemId"><span>Предмет</span><input aria-describedby="playerItemHint" id="playerActionItemId" list="itemCatalog" placeholder="Найди в каталоге или укажи ID"/></label>
+<label for="playerActionItemQty"><span id="playerItemQtyLabel" data-i18n-skip="">Количество</span><input aria-describedby="playerItemHint" id="playerActionItemQty" max="100" min="1" step="1" type="number" value="1"/></label>
+<label for="playerActionStackCount"><span id="playerStackLabel" data-i18n-skip="">В стаке</span><input aria-describedby="playerItemHint" id="playerActionStackCount" inputmode="numeric" pattern="[0-9]*" placeholder="0" autocomplete="off"/></label>
+</div>
+<p class="muted-line" id="playerItemHint" data-i18n-skip=""><strong id="playerStackTotal" aria-live="polite"></strong><span id="playerStackHint"></span></p>
+<div class="button-row item-action-row">
+<button class="btn primary" data-runtime-mutation="" id="playerActionGrantItem">Выдать предмет</button>
+<button class="btn" data-runtime-mutation="" id="playerActionEquipItem">Выдать в руки</button>
+</div>
+<details class="player-item-preparation">
+<summary>Подготовка предмета</summary>
+<p class="muted-line">Загружает ресурс предмета на сервере. Не выдаёт его игроку и не проверяет доставку.</p>
+<button class="btn subtle" id="playerActionPrewarmItem" type="button">Подготовить ресурс</button>
+</details>
+<div class="welcome-pack-strip" id="playerWelcomeStrip">
+<div>
+<b id="playerWelcomeStatus">Стартпак</b>
+<span id="playerWelcomeHint">Проверка статуса идёт только при открытии игрока или обновлении.</span>
+</div>
+<div class="button-row compact welcome-pack-actions">
+<button class="btn subtle" id="playerWelcomeRefresh" type="button">Проверить статус</button>
+<button class="btn primary" data-runtime-mutation="" id="playerActionWelcome">Выдать стартпак</button>
+<button class="btn" data-runtime-mutation="" id="playerActionWelcomeReset">Снять стартпак</button>
+</div>
+</div>
+<div class="welcome-pack-strip battlepass-status-strip" id="playerBattlepassStrip">
+<div>
+<b id="playerBattlepassStatus">Battlepass</b>
+<span id="playerBattlepassHint">Настройки Battlepass ещё не проверены.</span>
+</div>
+<button class="btn subtle" id="playerBattlepassRefresh" type="button">Проверить Battlepass</button>
+</div>
+</section>
+<section class="action-pane" data-player-pane="position">
+<div class="triple labeled-grid">
+<label for="playerActionX"><span>Координата X</span><input id="playerActionX" placeholder="X" type="number"/></label>
+<label for="playerActionY"><span>Координата Y</span><input id="playerActionY" placeholder="Y" type="number"/></label>
+<label for="playerActionZ"><span>Координата Z</span><input id="playerActionZ" placeholder="Z" type="number"/></label>
+</div>
+<label for="playerActionHomeLabel"><span>Название дома</span><input id="playerActionHomeLabel" placeholder="Название дома"/></label>
+<div class="button-row">
+<button class="btn primary" data-runtime-mutation="" id="playerActionTeleport">Телепорт</button>
+<button class="btn" data-runtime-mutation="" id="playerActionSetHome">Сохранить дом</button>
+</div>
+</section>
+<section class="action-pane" data-player-pane="economy">
+<div class="economy-check-card">
+<div class="economy-check-head">
+<div>
+<b>Баланс игрока</b>
+<span>Сохранённые деньги, золото и слава перечитываются по запросу.</span>
+</div>
+<button class="btn" id="playerEconomyRefresh" type="button">Обновить данные</button>
+</div>
+<div class="player-economy-facts" id="playerEconomyFactsBody"></div>
+</div>
+<label for="playerActionCurrency">Валюта</label>
+<select id="playerActionCurrency">
+<option value="Normal">Обычные деньги</option>
+<option value="Gold">Золото</option>
+</select>
+<label for="playerActionAmount"><span>Сумма изменения баланса / слава</span><input id="playerActionAmount" placeholder="Сумма" type="number"/></label>
+<div class="button-row">
+<button class="btn primary" data-runtime-mutation="" id="playerActionMoney">Изменить баланс</button>
+<button class="btn" data-runtime-mutation="" id="playerActionFame">Начислить славу</button>
+</div>
+</section>
+<section class="action-pane character-tools" data-player-pane="character">
+<div class="character-block character-facts-block">
+<div>
+<h3>Сохранённые атрибуты</h3>
+<p>Данные из сохранения сервера. Они могут отставать от текущего состояния персонажа.</p>
+</div>
+<div class="button-row character-actions">
+<button class="btn" id="playerCharacterFactsRefresh" type="button">Обновить данные персонажа</button>
+<span class="muted-line">Кнопка перечитывает сохранённые данные; изменения в игре могут появиться здесь позже.</span>
+</div>
+<div class="player-character-facts" id="playerCharacterFactsBody"></div>
+</div>
+<div class="character-block">
+<div>
+<h3>Атрибуты</h3>
+<p>Выставляет силу, телосложение, ловкость и интеллект выбранному игроку.</p>
+</div>
+<div class="quad labeled-grid">
+<label for="playerActionStrength"><span>Сила</span><input id="playerActionStrength" type="number" value="8"/></label>
+<label for="playerActionConstitution"><span>Телосложение</span><input id="playerActionConstitution" type="number" value="8"/></label>
+<label for="playerActionDexterity"><span>Ловкость</span><input id="playerActionDexterity" type="number" value="8"/></label>
+<label for="playerActionIntelligence"><span>Интеллект</span><input id="playerActionIntelligence" type="number" value="8"/></label>
+</div>
+<button class="btn primary" data-runtime-mutation="" id="playerActionAttributes">Выдать атрибуты</button>
+</div>
+<div class="character-block">
+<div>
+<h3>Навыки</h3>
+<p>Один навык или все актуальные SCUM-навыки. Для максимума укажи уровень 4.</p>
+</div>
+<div class="triple labeled-grid">
+<label for="playerActionSkill"><span>Навык</span><input id="playerActionSkill" list="skillCatalog" placeholder="Например Handgun"/></label>
+<label for="playerActionSkillLevel"><span>Уровень</span><input id="playerActionSkillLevel" max="4" min="0" type="number" value="4"/></label>
+<button class="btn" data-runtime-mutation="" id="playerActionSkillApply">Выдать один навык</button>
+</div>
+<div class="button-row character-actions">
+<button class="btn primary" data-runtime-mutation="" id="playerActionAllSkills">Выдать все навыки</button>
+<span class="muted-line">Навыки идут по очереди с небольшой паузой, чтобы не забивать сервер.</span>
+</div>
+</div>
+</section>
+<section class="action-pane" data-player-pane="vehicle">
+<label for="playerActionVehicleId"><span>Модель транспорта</span><input id="playerActionVehicleId" list="vehicleCatalog" placeholder="ID транспорта"/></label>
+<div class="triple labeled-grid">
+<label for="playerActionRentalMinutes"><span>Срок только для аренды, минут</span><input id="playerActionRentalMinutes" max="1440" min="0" placeholder="Срок только для аренды, минут" type="number" value="10"/></label>
+<label for="playerActionVehicleEntityId"><span>ID транспорта для удаления</span><input id="playerActionVehicleEntityId" placeholder="ID транспорта для удаления"/></label>
+<button class="btn" data-runtime-mutation="" id="playerActionDestroyVehicle">Удалить транспорт</button>
+</div>
+<div class="button-row">
+<button class="btn primary" data-runtime-mutation="" id="playerActionSpawnVehicle">Создать рядом</button>
+<button class="btn" data-runtime-mutation="" id="playerActionRentVehicle">Аренда</button>
+</div>
+<p class="muted-line">«Создать рядом» — без срока аренды и автоудаления проектом. Срок выше применяется только к кнопке «Аренда».</p>
+</section>
+<section class="action-pane" data-player-pane="guard">
+<label for="playerActionReason"><span>Причина модерации</span><input id="playerActionReason" placeholder="Причина"/></label>
+<div class="button-row">
+<button class="btn" id="playerActionKick">Кикнуть</button>
+<button class="btn danger" id="playerActionBan">Забанить</button>
+</div>
+</section>
+</fieldset>
+<div aria-live="polite" class="muted-line" id="playerActionProgress" role="status"></div>
+<pre aria-atomic="true" aria-live="polite" class="result compact" id="playerActionResult" role="status"></pre>
+</div>
+</div>
+</div>
+<datalist id="itemCatalog"></datalist>
+<datalist id="vehicleCatalog"></datalist>
+<datalist id="skillCatalog"></datalist>
+<datalist id="characterPackCatalog"></datalist>
+<div aria-live="polite" aria-relevant="additions" class="notice-region" id="noticeRegion"></div>
+  <link rel="stylesheet" href="/panel-assets/bot-shop-editor.css?v=20261014-sections-r3">
+  <script src="/panel-assets/bot-shop-editor.js?v=20261014-sections-r1"></script>
+  <link rel="stylesheet" href="/panel-assets/dlc-editor.css?v=20261020-hotfix1">
+  <script src="/panel-assets/dlc-editor.js?v=20261020-hotfix1"></script>
+  <link rel="stylesheet" href="/panel-assets/point-item-spawn.css?v=20261026-preserve-live" />
+  <script src="/panel-assets/point-item-spawn.js?v=20261026-preserve-live"></script>
+  <script src="/panel-assets/player-tools.js?v=20261027-map-player-tools-r1"></script>
+  <link rel="stylesheet" href="/panel-assets/player-tools.css?v=20261027-map-player-tools-r1" />
+  <link rel="stylesheet" href="/panel-assets/wargm-finance.css?v=20261129-finance2" />
+  <script src="/panel-assets/wargm-finance.js?v=20261129-finance2"></script>
+  <script src="/panel-assets/animal-hunt.js?v=20261203-r1"></script>
+  <link rel="stylesheet" href="/panel-assets/vehicle-tax.css?v=20261130-cadence-r1" />
+  <script src="/panel-assets/vehicle-tax.js?v=20261130-cadence-r1"></script>
+  <script src="/panel-assets/app.js?v=20261230-logs3"></script>
+  <link rel="stylesheet" href="/panel-assets/item-trail.css?v=20261228-r1">
+  <script src="/panel-assets/item-trail.js?v=20261228-r1"></script>
+  <script src="/panel-assets/vehicle-icons.js?v=20261130-zones-vehicles-r1"></script>
+  <script src="/panel-assets/customer-features.js?v=20261026-preserve-live"></script>
+  <script src="/panel-assets/operator-usability.js?v=20261122-owner-parity2"></script>
+  <link rel="stylesheet" href="/panel-assets/operator-workspace.css?v=20261229-photos1" />
+  <script src="/panel-assets/operator-workspace.js?v=20261230-logs3"></script>
+  <link rel="stylesheet" href="/panel-assets/map-squads.css?v=20261128-map-r1" />
+  <script src="/panel-assets/map-squads.js?v=20261128-map-r1"></script>
+  <script src="/panel-assets/operator-navigation.js?v=20261025-r1"></script>
+<script src="/panel-assets/midway-ui.js?v=midway-workspace-20260929-20-r1"></script>
+<input type="checkbox" id="moduleFavoritesOnly" hidden aria-hidden="true"/>
+<button id="moduleFavoriteToggle" hidden type="button" aria-hidden="true"></button>
+<link rel="stylesheet" href="/panel-assets/portal-statistics.css?v=20261026-classic-map-r2"><script src="/panel-assets/workspace-statistics.js?v=20261104-card1"></script>
+<pre id="quickResult" class="result hidden" aria-live="polite"></pre>
+<link rel="stylesheet" href="/panel-assets/panel-refresh.css?v=20261122-owner-parity2">
+<script src="/panel-assets/player-identity.js?v=20261104-card1"></script>
+<script src="/panel-assets/panel-refresh.js?v=20261230-logs3"></script>
+<link rel="stylesheet" href="/panel-assets/economy-workspace.css?v=20261101-economy2">
+<script src="/panel-assets/economy-model.js?v=20261101-economy2"></script>
+<script src="/panel-assets/customer-economy.js?v=20261101-economy2"></script>
+<link rel="stylesheet" href="/panel-assets/player-connections.css?v=20261101-economy2">
+<link rel="stylesheet" href="/panel-assets/player-identity.css?v=20261104-identity1">
+<script src="/panel-assets/player-connections.js?v=20261230-logs3"></script>
+<link rel="stylesheet" href="/panel-assets/vehicle-journal.css?v=20261230-log-analysis1">
+<script src="/panel-assets/vehicle-journal.js?v=20261230-journal4"></script>
+<script src="/panel-assets/vehicle-owner.js?v=20261108-incidents-r2"></script>
+<link rel="stylesheet" href="/panel-assets/player-card.css?v=20261104-card1">
+<script src="/panel-assets/player-card.js?v=20261229-garage1"></script>
+<script src="/panel-assets/panel-view-state.js?v=20261201-view1"></script>
+<script src="/panel-assets/host-start.js" defer></script>
+<link rel="stylesheet" href="/panel-assets/game-catalog.css?v=20261223-r1">
+<script src="/panel-assets/game-catalog.js?v=20261223-r1"></script>
+</body>
+</html>

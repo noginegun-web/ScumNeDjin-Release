@@ -1,0 +1,20 @@
+{
+  "Enabled": false,
+  "Name": "Оповещение о взломе базы",
+  "Description": "/allert1: 7 дней / 25000; /allert2: 14 дней / 50000; /allert3: 30 дней / 80000. Банк Normal; без автопродления.",
+  "RuntimeValidated": false,
+  "AllowFlagOwnerWithoutSquad": false,
+  "DamageRuntimeValidated": false,
+  "TrapRuntimeValidated": false,
+  "ExplosionRuntimeValidated": false,
+  "ExternalNotificationsEnabled": false,
+  "Price7Days": 25000,
+  "Price14Days": 50000,
+  "Price30Days": 80000,
+  "FlagRadiusCm": 5000,
+  "FlagZoneShape": "square",
+  "CommandCooldownSeconds": 15,
+  "EventMaxAgeSeconds": 15,
+  "AlertMessage": "[Охрана базы] На территории флага твоего отряда взламывают замок!",
+  "AlertMessageEnglish": "[Base alarm] A lock is being picked in your squad's flag territory!"
+}

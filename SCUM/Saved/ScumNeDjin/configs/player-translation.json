@@ -1,0 +1,18 @@
+{
+  "Enabled": false,
+  "Provider": "google-apps-script",
+  "Endpoint": "",
+  "AutoLanguageFromIp": true,
+  "DefaultChatEnabled": true,
+  "GeoIpFile": "",
+  "FreeTierConfirmed": false,
+  "Region": "",
+  "ApiKeyFile": "",
+  "MonthlyByteBudget": 500000,
+  "Languages": "ru,en,uk,de,fr,es,pt,it,pl,cs,nl,sv,fi,da,el,ro,hu,tr,ar,fa,hi,id,vi,th,zh,zt,ja,ko",
+  "MaxRequestsPerMinute": 30,
+  "TimeoutSeconds": 5,
+  "QueueTtlSeconds": 20,
+  "MaxQueue": 128,
+  "GlobalChatEnabled": true
+}
