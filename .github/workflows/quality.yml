@@ -24,7 +24,7 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - run: python -I -B scripts/check-source.py
-      - run: dotnet build Sources/src/ScumWarden.Server/ScumWarden.Server.csproj -c Release --nologo
+      - run: dotnet build Sources/host/ScumNeDjin.Host.csproj -c Release --nologo
 
   native:
     runs-on: windows-2022
@@ -36,7 +36,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: 'python -I -m pip install --only-binary=:all: --no-deps pefile==2024.8.26 lupa==2.8'
-      - name: Build and test six native components without game files
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build and test seven native components without game files
         shell: pwsh
         run: |
           $vswhere=Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'

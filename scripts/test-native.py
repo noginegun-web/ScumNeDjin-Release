@@ -44,6 +44,7 @@ def test(work):
     for module, flags in (
         ("balance", []),
         ("garage", ["--tests-only"]),
+        ("host", ["--tests-only"]),
         ("loot", ["--tests-only"]),
         ("container_guard", ["--vendor", hook, "--self-test"]),
         ("vehicle_recovery", ["-MinHook", hook, "-CheckOnly"]),

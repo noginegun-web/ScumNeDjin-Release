@@ -1,13 +1,37 @@
 'use strict';
 (async () => {
-  // The FTP client passes a single browser-session credential. Direct
-  // connections still use the standard password form and protected /api/status.
-  const ticket = /^#[0-9a-f]{64}$/.test(location.hash) ? location.hash.slice(1) : '';
-  if (ticket) history.replaceState(null, '', location.pathname);
+  // Only the wizard on loopback accepts its own ephemeral browser ticket.
+  // A direct HTTPS session always starts at the regular access form.
+  const wizard = location.protocol === 'http:' && location.hostname === '127.0.0.1';
+  const ticket = wizard && /^#[0-9a-f]{64}$/.test(location.hash) ? location.hash.slice(1) : '';
+  if (ticket || !wizard && (location.hash || location.search)) history.replaceState(null, '', location.pathname);
   const control = document.getElementById('serverHost');
   if (control) {
     control.value = location.origin;
     control.readOnly = true;
+  }
+  if (location.protocol === 'https:') {
+    const description = document.querySelector('#panelAccessGate .mw-access-description');
+    if (description) description.textContent = 'Адрес сервера — ' + location.host +
+      '. Введите ключ доступа к веб-панели из файла https.key. После обновления страницы войдите заново.';
+    if (els.panelAccessKey) els.panelAccessKey.placeholder = 'Ключ доступа к веб-панели';
+    const clear = () => {
+      state.apiKey = '';
+      state.panelUnlocked = false;
+      if (els.panelAccessKey) els.panelAccessKey.value = '';
+      if (els.apiKey) els.apiKey.value = '';
+      document.documentElement.classList.add('panel-access-locked');
+    };
+    window.addEventListener('pagehide', clear);
+    window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+    if (els.connectBtn) {
+      const signOut = document.createElement('button');
+      signOut.type = 'button';
+      signOut.className = 'btn';
+      signOut.textContent = 'Выйти';
+      signOut.addEventListener('click', () => { clear(); location.replace(location.pathname); });
+      els.connectBtn.after(signOut);
+    }
   }
   document.getElementById('supportAuthorBtn')?.addEventListener('click', () => {
     const dialog = document.createElement('dialog');
@@ -31,7 +55,7 @@
     document.body.append(dialog);
     dialog.showModal();
   });
-  const session = ticket || sessionStorage.getItem('hostLinkSession');
+  const session = wizard && (ticket || sessionStorage.getItem('hostLinkSession'));
   // Both entry points share one pending operation and one connection snapshot.
   let shopPending = false;
   const statuses = {
@@ -93,7 +117,6 @@
   }
   function queueText(action, data, store) {
     if (!data || data.ok === false || data.success === false || data.error) throw new Error();
-    const direct = data.previewOnly === true;
     const lines = [];
     if (action === 'sync') {
       if (data.synced !== true || ![data.fetched,data.pending,data.skipped].every(n => Number.isSafeInteger(n) && n >= 0)
@@ -103,7 +126,7 @@
     } else {
       if (!Array.isArray(data.pending)) throw new Error();
       lines.push(store + '. Заказов на момент синхронизации — ' + data.pending.length + '.');
-      if (direct && Number.isFinite(Date.parse(data.syncedUtc))) {
+      if (Number.isFinite(Date.parse(data.syncedUtc))) {
         lines.push('Список обновлён ' + new Date(data.syncedUtc).toLocaleString('ru-RU') + '.');
       }
     }
@@ -120,7 +143,7 @@
       else {
         if (typeof row.steamId === 'string' && /^7656119\d{10}$/.test(row.steamId)) details.push('Steam ID ' + row.steamId);
         if (Number.isSafeInteger(row.quantity) && row.quantity > 0) details.push(row.quantity + ' шт.');
-        if (direct && row.deliveryEligible !== true) details.push('нужна проверка правила или получателя');
+        if (row.deliveryEligible === false) details.push('нужна проверка правила или получателя');
       }
       lines.push('№' + label(row.operationId) + ' · ' + details.filter(Boolean).join(' · '));
     }

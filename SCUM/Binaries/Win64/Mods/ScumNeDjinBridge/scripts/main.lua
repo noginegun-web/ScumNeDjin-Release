@@ -29177,12 +29177,18 @@ function playerStatsNativeSnapshot(statsParam)
   return snapshot
 end
 
-function playerStatsSyncNativeSnapshot(info, snapshot)
+function playerStatsSyncNativeSnapshot(info, snapshot, view)
   if info == nil or snapshot == nil then return false end
   local identity = playerStatsIdentity(info)
   if identity == nil then return false end
-  local stats = playerStats()
-  local entry = playerStatsEntry(stats, identity)
+  local stats,entry
+  if view then
+    entry={}
+    for k,v in pairs(view) do entry[k]=v end
+  else
+    stats=playerStats()
+    entry=playerStatsEntry(stats,identity)
+  end
   if entry == nil then return false end
 
   local before = {
@@ -29228,6 +29234,7 @@ function playerStatsSyncNativeSnapshot(info, snapshot)
       entry.playtimeSeconds ~= before.playtimeSeconds then
     changed = true
   end
+  if view then return entry end
   if not changed then return false end
   local okSave = savePlayerStats(stats)
   if okSave then
@@ -29331,19 +29338,53 @@ end
 -- Read them through the existing native read-only SQLite worker before falling
 -- back to reflected RPC hooks. This avoids inferring animal/puppet deaths from
 -- unstable damage callbacks and keeps /stats consistent with the game itself.
+do
+  local codec=dofile(COMMUNITY_MOD.."scripts/bot_shop_json.lua")
+  local sequence=0
+  function CommunityPlayerSnapshot(info,command,ms,callback)
+    local target=operationTargetTupleFromInfo(info,{requireSteam=true,requireRuntime=true})
+    if not target or not target.profileId:match("^[1-9]%d*$") or #target.profileId>19 then
+      return false,"No current profile"
+    end
+    sequence=sequence+1
+    local at=os.time()
+    local id="playerdb-"..at.."-"..math.floor(os.clock()*1000000).."-"..sequence
+    local hands=command=="player_inventory_snapshot"
+    local function verify(raw)
+      local result=codec.decode(raw,8192)
+      assert(result.id==id and result.ok==true and result.command==command)
+      assert(result.steamId==target.steam and result.profileId==target.profileId)
+      assert(os.time()>=at and os.time()-at<=math.ceil(ms/1000))
+      local live=revalidateOperationTargetTuple(target,{requirePawn=hands})
+      assert(live and operationTargetTupleMatchesLive(target,live) and operationTargetTupleMatchesLive(target,info))
+      assert(profileKeyForPlayer(live)==target.profileId and profileKeyForPlayer(info)==target.profileId)
+      local data=result.data
+      if hands then
+        local row=data.rows[1]
+        assert(#data.rows==1 and row.slotKind=="hands" and math.type(row.entityId)=="integer")
+        assert(row.entityId>0 and row.entityId<=9007199254740991 and type(row.health)=="number" and row.health>0)
+        assert(type(row.itemId)=="string" and row.itemId:match("^[a-zA-Z0-9_%-]+$"))
+        assert(type(row.itemClass)=="string" and not row.itemClass:find('[%c"]'))
+      else
+        for _,k in ipairs({"kills","prisonerKills","puppetsKilled","animalsKilled","headshots","minutesSurvived"}) do
+          assert(type(data[k])=="number" and data[k]>=0)
+        end
+        assert(data.deaths==codec.null or (type(data.deaths)=="number" and data.deaths>=0))
+      end
+      return codec.encode(data)
+    end
+    return nativeHttpCommandAsync(command,command,codec.encode({steamId=target.steam,profileId=target.profileId}),ms,id,
+      function(ok,_,raw)
+        local checked,body=pcall(verify,ok==true and raw or "")
+        if checked then callback(true,"",body)
+        else callback(false,"Player snapshot unavailable.","{}") end
+      end)
+  end
+end
+
 function playerStatsNativeSnapshotAsync(info, onResult)
-  if info == nil then return false, "player info missing" end
-  local steamId = tostring(info.steam or info.steamId or "")
-  local name = tostring(info.name or info.playerName or "")
-  if steamId == "" and name == "" then return false, "player identity missing" end
-  local requestId = "player-stats-db-" .. tostring(info.runtimeKey or info.steam or info.name or os.time()) ..
-    "-" .. tostring(math.floor(os.clock() * 1000000))
-  local queued, message = nativeHttpCommandAsync(
-    "player-stats-db",
-    "player_stats_snapshot",
-    '{"steamId":' .. js(steamId) .. ',"name":' .. js(name) .. '}',
+  local queued, message = CommunityPlayerSnapshot(info,"player_stats_snapshot",
     math.max(1000, math.min(configNumber("player-stats", { "DbReadTimeoutMs", "dbReadTimeoutMs" }, 3000), 10000)),
-    requestId,
     function(okNative, resultMessage, result)
       local snapshot = nil
       if okNative == true then
@@ -29664,12 +29705,13 @@ function formatPlayerStatsPlaytime(seconds, english)
   return tostring(minutes) .. " мин."
 end
 
-function playerStatsLines(info)
-  updatePlayerStatsPlaytimeForInfo(info, os.time())
+function playerStatsLines(info, snapshot)
+  if not snapshot then updatePlayerStatsPlaytimeForInfo(info, os.time()) end
   local identity = identityFromInfo(info, "")
   local stats = playerStats()
   local entry = identity ~= nil and stats[identityKey(identity.steam, identity.name, identity.dbId)] or nil
   entry = entry or { killsTotal = 0, playerKills = 0, zombieKills = 0, animalKills = 0, otherKills = 0, headshots = 0, deaths = 0, playtimeSeconds = 0 }
+  if snapshot then entry=playerStatsSyncNativeSnapshot(info,snapshot,entry) or entry end
   local english = playerLanguage(info) == "en"
   local vip = vipActiveRecordForInfo(info) ~= nil or hasPermission(info, "vip.active")
   local vipUrl = configString("player-stats", { "VipDiscordUrl", "vipDiscordUrl" }, "https://example.invalid/")
@@ -29694,8 +29736,8 @@ function playerStatsLines(info)
 end
 
 function sendPlayerStats(info)
-  local function sendNow()
-    return sendTargetMessageLines(info, playerStatsLines(info), "player-stats", playerHelpChatType, {
+  local function sendNow(snapshot)
+    return sendTargetMessageLines(info, playerStatsLines(info,type(snapshot)=="table" and snapshot or nil), "player-stats", playerHelpChatType, {
       delayMs = math.max(80, configNumber("player-stats", { "LineDelayMs", "lineDelayMs" }, 140)),
       compactMessage = "Статистика игрока подготовлена. Используй " .. commandUsage("stats") .. " позже, если ответ ещё не пришёл.",
       forceQueue = true,
@@ -29705,13 +29747,7 @@ function sendPlayerStats(info)
   end
   local dbQueued = playerStatsNativeSnapshotAsync(info, function(okNative, snapshot, message, result)
     if okNative and snapshot ~= nil then
-      local synced = playerStatsSyncNativeSnapshot(info, snapshot)
-      appendLog("player stats db snapshot received steam=" .. tostring(info.steam or info.name or "") ..
-        " synced=" .. tostring(synced) ..
-        " kills=" .. tostring(snapshot.kills or "-") ..
-        " zombies=" .. tostring(snapshot.zombieKills or "-") ..
-        " animals=" .. tostring(snapshot.animalKills or "-"))
-      sendNow()
+      sendNow(snapshot)
       return
     end
     appendLog("player stats db snapshot unavailable steam=" .. tostring(info.steam or info.name or "") ..
@@ -36949,20 +36985,8 @@ function itemUpgradeHeldSnapshotFromDbResult(result, sourceItem)
 end
 
 function itemUpgradeHeldSnapshotDbAsync(live, sourceItem, requestSuffix, onResult)
-  local steam = tostring((live or {}).steam or (live or {}).steamId or "")
-  local name = tostring((live or {}).name or "")
-  if steam == "" and name == "" then
-    if type(onResult) == "function" then onResult(nil, "player identity missing for DB inventory snapshot", "{}") end
-    return false, "player identity missing for DB inventory snapshot"
-  end
-  local payload = '{"steamId":' .. js(steam) .. ',"name":' .. js(name) .. '}'
-  local requestId = "item-upgrade-inventory-" .. tostring(requestSuffix or "") .. "-" .. tostring(steam ~= "" and steam or name)
-  local queued, queueMessage = nativeHttpCommandAsync(
-    "player_inventory_snapshot",
-    "player_inventory_snapshot",
-    payload,
+  local queued, message = CommunityPlayerSnapshot(live,"player_inventory_snapshot",
     math.max(500, math.min(math.floor(configNumber("bridge-safety", { "ItemUpgradeInventorySnapshotTimeoutMs", "itemUpgradeInventorySnapshotTimeoutMs" }, 2500) or 2500), 8000)),
-    requestId,
     function(okNative, message, result)
       if okNative ~= true then
         if type(onResult) == "function" then onResult(nil, tostring(message or "DB inventory snapshot failed"), tostring(result or "{}")) end
@@ -36971,7 +36995,7 @@ function itemUpgradeHeldSnapshotDbAsync(live, sourceItem, requestSuffix, onResul
       local snapshot, reason = itemUpgradeHeldSnapshotFromDbResult(result, sourceItem)
       if type(onResult) == "function" then onResult(snapshot, reason, tostring(result or "{}")) end
     end)
-  return queued, queueMessage
+  return queued, message
 end
 
 -- The upgrade is intentionally a small asynchronous transaction.  It never
@@ -45925,7 +45949,6 @@ end
 
 COMMAND_POLL_BUSY = COMMAND_POLL_BUSY or false
 COMMAND_POLL_INVALID_SIGNATURE = COMMAND_POLL_INVALID_SIGNATURE or ""
-COMMUNITY_SERVER_APP=readAll("../../ScumNeDjin/modules.json")~=nil
 safeAsyncLoop("command-poll", math.max(500, configNumber("bridge-safety", { "CommandPollIntervalMs", "commandPollIntervalMs" }, 1500)), function()
   if COMMAND_POLL_BUSY then return end
   local text = readAll(COMMAND_FILE)
@@ -46128,4 +46151,11 @@ end
 
 CommunityFlags.install()
 
+COMMUNITY_SERVER_APP = true
 dofile(COMMUNITY_MOD .. "scripts/operator.lua")
+do
+  local loaded, start = pcall(package.loadlib, "../../ScumNeDjin/host-stock.dll", "host_start")
+  if not loaded or type(start) ~= "function" or not pcall(start) then
+    print("[ScumNeDjin] Could not load host-stock.dll. Check the installation and host-start.log.")
+  end
+end
