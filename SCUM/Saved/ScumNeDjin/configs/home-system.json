@@ -1,0 +1,10 @@
+{
+  "Enabled": false,
+  "DefaultMaxHomes": 2,
+  "VipMaxHomes": 5,
+  "TeleportDelaySeconds": 0,
+  "TeleportCooldownMinutes": 60,
+  "CancelMoveDistance": 150,
+  "SuccessArrivalDistance": 600,
+  "VipPermission": "sethome.vip"
+}

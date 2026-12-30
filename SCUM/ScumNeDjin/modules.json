@@ -1,0 +1,2086 @@
+{
+  "welcome-pack": {
+    "name": "Стартовый набор",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "RequiredPermission": "",
+      "CooldownHours": 30000,
+      "SerializeClaimsGlobally": true,
+      "InterItemDelayMs": 1500,
+      "SuccessMessage": "Стартовый набор выдан.",
+      "RentalVehicleMinutes": 1440,
+      "RentalVehicleSalePenalty": 25000,
+      "RentalVehicles": [
+        {
+          "Enabled": false,
+          "Alias": "starter-vehicle",
+          "DisplayName": "Стартовый транспорт",
+          "AssetName": "BPC_Dirtbike",
+          "Minutes": 240,
+          "MissingVehiclePenalty": 25000,
+          "SuccessMessage": "Стартпак выдан. Транспорт стартового набора выдан на 4 часа."
+        }
+      ],
+      "VipItems": [],
+      "VipSettings": {
+        "Enabled": true,
+        "RequiredPermission": "vip.active",
+        "CooldownHours": 30000,
+        "MoneyAmount": 0,
+        "GoldAmount": 0,
+        "FameAmount": 0,
+        "SuccessMessage": "VIP бонус стартового набора выдан."
+      },
+      "Items": [
+        {
+          "ItemId": "Tactical_Jacket_01_03",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "MilitaryPants_03",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Military_Backpack_01_03",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Military_Helmet_01_03",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Bulletproof_Vest_01",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Tactical_Gloves_01_01",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "CombatBoots",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Weapon_AK47",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Cal_7_62x39mm",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Magazine_RPK",
+          "Quantity": 1
+        }
+      ]
+    }
+  },
+  "daily-pack": {
+    "name": "Ежедневный набор",
+    "category": "players",
+    "config": {
+      "Name": "Ежедневный пак",
+      "Description": "Ежедневная выдача предметов игроку через безопасную очередь WelcomePack.",
+      "Enabled": false,
+      "CooldownHours": 24,
+      "RequiredPermission": "",
+      "SuccessMessage": "Ежедневный пак выдан.",
+      "VipItems": [
+        {
+          "ItemId": "Apple_2",
+          "Quantity": 1
+        }
+      ],
+      "VipSettings": {
+        "Enabled": true,
+        "RequiredPermission": "daily-pack.vip",
+        "CooldownHours": 12,
+        "MoneyAmount": 5000,
+        "GoldAmount": 5,
+        "FameAmount": 50,
+        "SuccessMessage": "VIP бонус ежедневного пака выдан."
+      },
+      "Items": [
+        {
+          "ItemId": "Apple_2",
+          "Quantity": 2
+        },
+        {
+          "ItemId": "CannedGoulash",
+          "Quantity": 1
+        },
+        {
+          "ItemId": "Emergency_bandage_Big",
+          "Quantity": 1
+        }
+      ]
+    }
+  },
+  "battlepass": {
+    "name": "Battlepass",
+    "category": "players",
+    "config": {
+      "Name": "Battlepass",
+      "Description": "Автоматическая 30-дневная серия наград за реальные дни входа. Выдача начинается через минуту после входа, чтобы персонаж успел прогрузиться.",
+      "Enabled": false,
+      "MaxDays": 30,
+      "DelayAfterJoinSeconds": 60,
+      "PollIntervalMs": 5000,
+      "RetryWindowSeconds": 300,
+      "InterItemDelayMs": 1500,
+      "RequiredPermission": "",
+      "SuccessMessage": "Battlepass награда {day}/{maxDays} выдана.",
+      "VipSettings": {
+        "Enabled": true,
+        "RequiredPermission": "battlepass.vip",
+        "SuccessMessage": "VIP Battlepass награда {day}/{maxDays} выдана."
+      },
+      "Rewards": [
+        {
+          "Enabled": true,
+          "Day": 1,
+          "MoneyAmount": 3000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 2,
+          "MoneyAmount": 5000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "Apple_2|2",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 3,
+          "MoneyAmount": 1000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 4,
+          "MoneyAmount": 2000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 5,
+          "MoneyAmount": 2250,
+          "GoldAmount": 0,
+          "FameAmount": 25,
+          "ItemsText": "CannedGoulash|1",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 6,
+          "MoneyAmount": 2500,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 7,
+          "MoneyAmount": 2750,
+          "GoldAmount": 1,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 8,
+          "MoneyAmount": 3000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 9,
+          "MoneyAmount": 3250,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 10,
+          "MoneyAmount": 3500,
+          "GoldAmount": 0,
+          "FameAmount": 25,
+          "ItemsText": "Emergency_bandage_Big|1",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 11,
+          "MoneyAmount": 3750,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 12,
+          "MoneyAmount": 4000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 13,
+          "MoneyAmount": 4250,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 14,
+          "MoneyAmount": 4500,
+          "GoldAmount": 1,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 15,
+          "MoneyAmount": 4750,
+          "GoldAmount": 0,
+          "FameAmount": 25,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 16,
+          "MoneyAmount": 5000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 17,
+          "MoneyAmount": 5250,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 18,
+          "MoneyAmount": 5500,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 19,
+          "MoneyAmount": 5750,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 20,
+          "MoneyAmount": 6000,
+          "GoldAmount": 0,
+          "FameAmount": 25,
+          "ItemsText": "Apple_2|2;CannedGoulash|1",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 21,
+          "MoneyAmount": 6250,
+          "GoldAmount": 1,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 22,
+          "MoneyAmount": 6500,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 23,
+          "MoneyAmount": 6750,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 24,
+          "MoneyAmount": 7000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 25,
+          "MoneyAmount": 7250,
+          "GoldAmount": 0,
+          "FameAmount": 25,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 26,
+          "MoneyAmount": 7500,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 27,
+          "MoneyAmount": 7750,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 28,
+          "MoneyAmount": 8000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 29,
+          "MoneyAmount": 8250,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 30,
+          "MoneyAmount": 8500,
+          "GoldAmount": 1,
+          "FameAmount": 25,
+          "ItemsText": "MRE_Cheeseburger|1;Emergency_bandage_Big|1",
+          "Message": "Battlepass награда {day}/{maxDays} получена."
+        }
+      ],
+      "VipRewards": [
+        {
+          "Enabled": true,
+          "Day": 1,
+          "MoneyAmount": 5000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 2,
+          "MoneyAmount": 8000,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "Apple_2|4",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 3,
+          "MoneyAmount": 3000,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 4,
+          "MoneyAmount": 4100,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 5,
+          "MoneyAmount": 4500,
+          "GoldAmount": 2,
+          "FameAmount": 0,
+          "ItemsText": "CannedGoulash|2",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 6,
+          "MoneyAmount": 4900,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 7,
+          "MoneyAmount": 5300,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 8,
+          "MoneyAmount": 5700,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 9,
+          "MoneyAmount": 6100,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 10,
+          "MoneyAmount": 6500,
+          "GoldAmount": 2,
+          "FameAmount": 0,
+          "ItemsText": "Emergency_bandage_Big|2",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 11,
+          "MoneyAmount": 6900,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 12,
+          "MoneyAmount": 7300,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 13,
+          "MoneyAmount": 7700,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 14,
+          "MoneyAmount": 8100,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 15,
+          "MoneyAmount": 8500,
+          "GoldAmount": 2,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 16,
+          "MoneyAmount": 8900,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 17,
+          "MoneyAmount": 9300,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 18,
+          "MoneyAmount": 9700,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 19,
+          "MoneyAmount": 10100,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 20,
+          "MoneyAmount": 10500,
+          "GoldAmount": 2,
+          "FameAmount": 0,
+          "ItemsText": "Apple_2|4;CannedGoulash|2",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 21,
+          "MoneyAmount": 10900,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 22,
+          "MoneyAmount": 11300,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 23,
+          "MoneyAmount": 11700,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 24,
+          "MoneyAmount": 12100,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 25,
+          "MoneyAmount": 12500,
+          "GoldAmount": 2,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 26,
+          "MoneyAmount": 12900,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 27,
+          "MoneyAmount": 13300,
+          "GoldAmount": 0,
+          "FameAmount": 50,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 28,
+          "MoneyAmount": 13700,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 29,
+          "MoneyAmount": 14100,
+          "GoldAmount": 0,
+          "FameAmount": 0,
+          "ItemsText": "",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        },
+        {
+          "Enabled": true,
+          "Day": 30,
+          "MoneyAmount": 14500,
+          "GoldAmount": 2,
+          "FameAmount": 50,
+          "ItemsText": "MRE_Cheeseburger|2;Emergency_bandage_Big|2",
+          "Message": "VIP Battlepass награда {day}/{maxDays} получена."
+        }
+      ]
+    }
+  },
+  "player-stats": {
+    "name": "Статистика игрока",
+    "category": "players",
+    "config": {
+      "Name": "Статистика игрока",
+      "Description": "Команда /stats показывает убийства игроков, зомби, животных, смерти, время в игре и уровень VIP.",
+      "Enabled": false,
+      "LineDelayMs": 140,
+      "CommandCooldownSeconds": 5,
+      "PlaytimePollIntervalMs": 30000,
+      "MaxPlaytimeGapSeconds": 180,
+      "VipDiscordUrl": ""
+    }
+  },
+  "vip-system": {
+    "name": "VIP игроки",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "DefaultTier": "vip",
+      "DefaultDurationDays": 30,
+      "ExtendExisting": true,
+      "BasePermissions": [
+        "vip.active",
+        "welcome-pack.vip",
+        "sethome.vip",
+        "daily-pack.vip",
+        "battlepass.vip",
+        "sector-scan.vip",
+        "vehicle-rental.vip",
+        "base-loot.vip"
+      ],
+      "TierPermissions": {
+        "premium": [
+          "vip.premium"
+        ]
+      },
+      "Members": [],
+      "Features": {
+        "WelcomePack": {
+          "Enabled": true,
+          "Items": []
+        },
+        "DailyPack": {
+          "Enabled": true,
+          "CooldownHours": 12,
+          "Items": []
+        },
+        "Battlepass": {
+          "Enabled": true
+        },
+        "HomeSystem": {
+          "Enabled": true,
+          "MaxHomes": 5
+        },
+        "SectorScan": {
+          "Enabled": true,
+          "Free": true,
+          "CooldownSeconds": 30
+        },
+        "VehicleRental": {
+          "Enabled": true,
+          "DiscountPercent": 25,
+          "DefaultMinutes": 30,
+          "MaxMinutes": 180,
+          "SpawnCooldownSeconds": 60
+        },
+        "BaseLootCollector": {
+          "Enabled": true,
+          "RadiusCm": 7000,
+          "CooldownSeconds": 60,
+          "MaxItemsPerRun": 150
+        }
+      },
+      "Wargm": {
+        "Enabled": true,
+        "DefaultDurationDays": 30,
+        "SuccessMessage": "VIP активирован."
+      }
+    }
+  },
+  "character-packs": {
+    "name": "Наборы персонажа",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "RequiredPermission": "",
+      "DefaultAttributes": {
+        "Strength": 8,
+        "Constitution": 8,
+        "Dexterity": 8,
+        "Intelligence": 8
+      },
+      "SkillPresets": [
+        {
+          "Name": "rifles-core",
+          "Skill": "rifles",
+          "Level": 3,
+          "Experience": 0,
+          "Description": "Быстрый preset для стрелкового набора."
+        },
+        {
+          "Name": "medical-core",
+          "Skill": "medical",
+          "Level": 3,
+          "Experience": 0,
+          "Description": "Быстрый preset для медицины."
+        },
+        {
+          "Name": "driving-core",
+          "Skill": "driving",
+          "Level": 3,
+          "Experience": 0,
+          "Description": "Быстрый preset для вождения."
+        }
+      ],
+      "Packs": [
+        {
+          "Name": "fullstats",
+          "Aliases": [],
+          "Description": "Панельный пресет для установки базовых атрибутов живому игроку по SteamID.",
+          "Enabled": true,
+          "Permission": "",
+          "CooldownHours": 0,
+          "SuccessMessage": "Атрибуты персонажа обновлены.",
+          "Actions": [
+            {
+              "Type": "PlayerCommand",
+              "Value": "SetAttributes 8 8 8 8",
+              "StopOnFailure": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fast-travel": {
+    "name": "Быстрое перемещение",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "TransferCooldownMinutes": 60,
+      "RatePerMeter": 0.5,
+      "FixedFare": 0,
+      "TeleportDelaySeconds": 5,
+      "TravelConfirmationSeconds": 90,
+      "CancelMoveDistance": 150,
+      "SuccessArrivalDistance": 1500,
+      "Outposts": [
+        {
+          "DisplayName": "A0 Trader",
+          "CommandAlias": "a0",
+          "CenterZone": [
+            -621973.438,
+            -557260.438
+          ],
+          "ArrivalPoint": [
+            -621973.438,
+            -557260.438,
+            50
+          ],
+          "Price": 0
+        },
+        {
+          "DisplayName": "B4 Trader",
+          "CommandAlias": "b4",
+          "CenterZone": [
+            571278.25,
+            -224427.219
+          ],
+          "ArrivalPoint": [
+            571278.25,
+            -224427.219,
+            50
+          ],
+          "Price": 0
+        },
+        {
+          "DisplayName": "C2 Trader",
+          "CommandAlias": "c2",
+          "CenterZone": [
+            -153247.156,
+            289822.219
+          ],
+          "ArrivalPoint": [
+            -153247.156,
+            289822.219,
+            50
+          ],
+          "Price": 0
+        },
+        {
+          "DisplayName": "Z3 Trader",
+          "CommandAlias": "z3",
+          "CenterZone": [
+            24006.01,
+            -676488.25
+          ],
+          "ArrivalPoint": [
+            24006.01,
+            -676488.25,
+            50
+          ],
+          "Price": 0
+        }
+      ]
+    }
+  },
+  "home-system": {
+    "name": "Дом игрока",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "DefaultMaxHomes": 2,
+      "VipMaxHomes": 5,
+      "TeleportDelaySeconds": 0,
+      "TeleportCooldownMinutes": 60,
+      "CancelMoveDistance": 150,
+      "SuccessArrivalDistance": 600,
+      "VipPermission": "sethome.vip"
+    }
+  },
+  "base-loot-collector": {
+    "name": "Сбор лута базы",
+    "category": "players",
+    "config": {
+      "Name": "Сбор лута базы",
+      "Description": "Команда /loot переносит предметы с земли к подходящим сундукам в зоне того же флага. Предметы остаются на земле. Доступ по умолчанию только участникам отряда владельца флага.",
+      "Enabled": false,
+      "RequiredPermission": "",
+      "CommandAliases": [
+        "loot",
+        "collectloot",
+        "sortloot"
+      ],
+      "RequireSquadOwnedFlag": true,
+      "AllowFlagOwnerWithoutSquad": true,
+      "AllowAdminsBypass": false,
+      "RadiusCm": 5000,
+      "FlagZoneShape": "square",
+      "FlagZoneHalfExtentCm": 5000,
+      "CollectWholeFlagZone": true,
+      "EnableSphereOverlapScan": false,
+      "EnableNativeOverlapScan": false,
+      "SphereOverlapObjectTypes": "1",
+      "SphereOverlapMaxActors": 256,
+      "SphereOverlapWorkBudgetMs": 120,
+      "SphereOverlapHardStopMs": 750,
+      "EnableEventRegistryScan": false,
+      "EventRegistryUnknownRefreshLimit": 64,
+      "EnableLevelActorRegistryScan": true,
+      "LevelActorScanMaxActors": 512,
+      "LevelActorScanMaxSlots": 5000,
+      "LevelActorNativeBudgetMs": 80,
+      "LevelActorScanHardStopMs": 250,
+      "LevelActorResolveMaxPaths": 160,
+      "LevelActorResolveBudgetMs": 50,
+      "AllowRuntimeFlagFallback": false,
+      "AllowGlobalInventoryUserScan": false,
+      "CooldownSeconds": 120,
+      "MaxItemsPerRun": 80,
+      "MaxChestsPerRun": 40,
+      "MaxScannedItems": 5000,
+      "MaxScannedChests": 160,
+      "CombinedItemScanLimit": 5000,
+      "CollectAllOnSingleCommand": true,
+      "PreferChestItemScanOnly": false,
+      "BatchItemsPerTick": 1,
+      "BatchDelayMs": 200,
+      "MoveWorkBudgetMs": 90,
+      "SingleItemMoveBudgetMs": 30,
+      "ScanWorkBudgetMs": 0,
+      "ChestScanWorkBudgetMs": 0,
+      "ItemFindAllBudgetMs": 1200,
+      "ItemScanStepBudgetMs": 45,
+      "ItemScanDelayMs": 200,
+      "ItemScanBatchItems": 1,
+      "ItemScanVerboseSamples": false,
+      "InventoryLocationMaxAttempts": 16,
+      "RequireOnFloorPresence": true,
+      "NameContains": true,
+      "DefaultChestName": "Loot",
+      "FallbackToDefaultChest": true,
+      "DatabaseMode": "native-dll",
+      "AllowSqliteExeFallback": false,
+      "SqliteExe": "",
+      "DatabasePath": "..\\..\\Saved\\SaveFiles\\SCUM.db",
+      "DryRun": false,
+      "RelocateBeforeMove": false,
+      "AllowUnsafeDropAroundFallback": false,
+      "ControlledRelocate": true,
+      "ControlledRelocateDelayMs": 1200,
+      "ControlledRelocateMaxPerRun": 25,
+      "RelocateIfFartherThanCm": 650,
+      "RelocateZOffset": 25,
+      "InventoryLocationOccupancyBatch": true,
+      "EnableNativeStoreRpc": false,
+      "NativeStoreRpcExclusive": true,
+      "NativeStoreRpcVerifyDelayMs": 180,
+      "NativeStoreRpcVerifyAttempts": 2,
+      "NativeStoreRpcMaxPerRun": 1,
+      "SuccessMessage": "[Лут] Перенесено к сундукам: {Moved}. Пропущено: {Skipped}.",
+      "EmptyMessage": "[Лут] Подходящего лута рядом с флагом не найдено.",
+      "NoFlagMessage": "[Лут] Встань внутри зоны своего флага.",
+      "AccessDeniedMessage": "[Лут] Сбор доступен только участникам отряда владельца флага.",
+      "DbUnavailableMessage": "[Лут] Проверка владельца флага недоступна: native SQLite DLL не прочитала SCUM.db.",
+      "VipSettings": {
+        "Enabled": true,
+        "RequiredPermission": "base-loot.vip",
+        "RadiusCm": 7000,
+        "CooldownSeconds": 60,
+        "MaxItemsPerRun": 150
+      },
+      "Rules": [
+        {
+          "Enabled": true,
+          "Name": "Оружие",
+          "MatchContains": "weapon;rifle;shotgun;pistol;bow;sword;knife;m82;ak47",
+          "ChestName": "Weapons"
+        },
+        {
+          "Enabled": true,
+          "Name": "Патроны",
+          "MatchContains": "ammo;cal;bullet;magazine;shell;arrow",
+          "ChestName": "Ammo"
+        },
+        {
+          "Enabled": true,
+          "Name": "Медицина",
+          "MatchContains": "bandage;medical;vitamin;painkiller;antibiotic;firstaid",
+          "ChestName": "Medical"
+        },
+        {
+          "Enabled": true,
+          "Name": "Еда и вода",
+          "MatchContains": "apple;food;can;water;drink;mre;meat;goulash",
+          "ChestName": "Food"
+        },
+        {
+          "Enabled": true,
+          "Name": "Одежда",
+          "MatchContains": "jacket;pants;boots;helmet;vest;backpack;gloves;shirt",
+          "ChestName": "Gear"
+        }
+      ]
+    }
+  },
+  "raid-alerts": {
+    "name": "Оповещение о взломе базы",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "Name": "Оповещение о взломе базы",
+      "Description": "/allert1: 7 дней / 25000; /allert2: 14 дней / 50000; /allert3: 30 дней / 80000. Банк Normal; без автопродления.",
+      "RuntimeValidated": false,
+      "AllowFlagOwnerWithoutSquad": false,
+      "DamageRuntimeValidated": false,
+      "TrapRuntimeValidated": false,
+      "ExplosionRuntimeValidated": false,
+      "ExternalNotificationsEnabled": false,
+      "Price7Days": 25000,
+      "Price14Days": 50000,
+      "Price30Days": 80000,
+      "FlagRadiusCm": 5000,
+      "FlagZoneShape": "square",
+      "CommandCooldownSeconds": 15,
+      "EventMaxAgeSeconds": 15,
+      "AlertMessage": "[Охрана базы] На территории флага твоего отряда взламывают замок!",
+      "AlertMessageEnglish": "[Base alarm] A lock is being picked in your squad's flag territory!"
+    }
+  },
+  "mine-protection": {
+    "name": "Контроль установки мин",
+    "category": "players",
+    "config": {
+      "enabled": false,
+      "pollSeconds": 6,
+      "marginMeters": 0,
+      "watchedTypes": [
+        "ImprovisedMine",
+        "Mine_01",
+        "Mine_02",
+        "ImprovisedClaymore",
+        "Claymore",
+        "PressureCookerBomb",
+        "PipeBomb",
+        "PromTrap"
+      ],
+      "action": "teleport_to_mine",
+      "warningsBeforeAction": 1,
+      "requireOnline": true,
+      "exemptSteamIds": [],
+      "channel": "local",
+      "message": "Placing a mine outside your flag is not allowed. Enjoy your own trap.",
+      "warnMessage": "Warning: arming a mine outside your flag is not allowed. Next one takes you with it."
+    }
+  },
+  "player-translation": {
+    "name": "Личный перевод",
+    "category": "players",
+    "config": {
+      "Enabled": false,
+      "Provider": "google-apps-script",
+      "Endpoint": "",
+      "AutoLanguageFromIp": true,
+      "DefaultChatEnabled": true,
+      "GeoIpFile": "",
+      "FreeTierConfirmed": false,
+      "Region": "",
+      "ApiKeyFile": "",
+      "MonthlyByteBudget": 500000,
+      "Languages": "ru,en,uk,de,fr,es,pt,it,pl,cs,nl,sv,fi,da,el,ro,hu,tr,ar,fa,hi,id,vi,th,zh,zt,ja,ko",
+      "MaxRequestsPerMinute": 30,
+      "TimeoutSeconds": 5,
+      "QueueTtlSeconds": 20,
+      "MaxQueue": 128,
+      "GlobalChatEnabled": true
+    }
+  },
+  "vehicle-rental": {
+    "name": "Аренда транспорта",
+    "category": "vehicles",
+    "config": {
+      "Enabled": false,
+      "DefaultRentalMinutes": 10,
+      "MinRentalMinutes": 10,
+      "MaxRentalMinutes": 60,
+      "ChargePenaltyOnMissingVehicle": true,
+      "EnableRuntimeVehicleReturnDestroy": true,
+      "EnableRuntimeVehicleExpireDestroy": true,
+      "EnableRuntimeVehicleTrackAfterSpawn": true,
+      "EnableRuntimeVehicleGenericClassFallback": false,
+      "CaptureVehiclesBeforeSpawn": false,
+      "ExpireDestroyMaxAttempts": 6,
+      "RuntimeDestroyResolveCooldownSeconds": 45,
+      "CleanupMaxPerRun": 1,
+      "RefreshPlayerBeforeVehicleSpawn": false,
+      "GlobalSpawnCooldownSeconds": 60,
+      "PlayerSpawnCooldownSeconds": 600,
+      "DefaultMissingVehiclePenalty": 25000,
+      "WarningMinutesBeforeExpiry": [
+        5,
+        1
+      ],
+      "Vehicles": [
+        {
+          "Alias": "rager",
+          "DisplayName": "Rager",
+          "AssetName": "BPC_Rager",
+          "PricePer10Minutes": 15000,
+          "InitialCharge": 5000,
+          "DefaultMinutes": 10,
+          "MaxMinutes": 120,
+          "MissingVehiclePenalty": 50000
+        },
+        {
+          "Alias": "wolfswaggen",
+          "DisplayName": "WolfsWagen",
+          "AssetName": "BPC_WolfsWagen",
+          "PricePer10Minutes": 12000,
+          "InitialCharge": 4000,
+          "DefaultMinutes": 10,
+          "MaxMinutes": 120,
+          "MissingVehiclePenalty": 50000
+        },
+        {
+          "Alias": "laika",
+          "DisplayName": "Laika",
+          "AssetName": "BPC_Laika",
+          "PricePer10Minutes": 8000,
+          "InitialCharge": 4000,
+          "DefaultMinutes": 10,
+          "MaxMinutes": 120,
+          "MissingVehiclePenalty": 50000
+        },
+        {
+          "Alias": "Dirtbike",
+          "DisplayName": "Транспорт",
+          "AssetName": "BPC_Dirtbike",
+          "PricePer10Minutes": 2500,
+          "InitialCharge": 1000,
+          "DefaultMinutes": 10,
+          "MaxMinutes": 120,
+          "MissingVehiclePenalty": 25000
+        }
+      ],
+      "VipVehicles": []
+    }
+  },
+  "bot-shop": {
+    "name": "Магазин",
+    "category": "commerce",
+    "config": {
+      "SchemaVersion": 1,
+      "Enabled": false,
+      "Name": "Магазин",
+      "CooldownSeconds": 15,
+      "Packages": [],
+      "Sections": []
+    }
+  },
+  "money-transfer": {
+    "name": "Переводы денег",
+    "category": "commerce",
+    "config": {
+      "Name": "Переводы денег",
+      "Description": "Игроки переводят деньги друг другу командой /sendmoney <ник|SteamID> <сумма> или /send <ник|SteamID> <сумма>.",
+      "Enabled": false,
+      "RequiredPermission": "",
+      "Currency": "Normal",
+      "MinAmount": 100,
+      "MaxAmount": 100000,
+      "DailyLimit": 500000,
+      "CooldownSeconds": 30,
+      "FeePercent": 0,
+      "FeeFixed": 0,
+      "RequireBothOnline": true,
+      "AllowSelfTransfer": false,
+      "SuccessMessage": "Перевод отправлен: ${amount} игроку {target}.",
+      "ReceivedMessage": "Получен перевод ${amount} от {sender}.",
+      "UsageMessage": "Формат: /sendmoney <ник|SteamID> <сумма>."
+    }
+  },
+  "item-upgrade": {
+    "name": "Апгрейд предметов",
+    "category": "commerce",
+    "config": {
+      "Name": "Апгрейд предметов",
+      "Description": "Заменяет предмет в руках на настроенный ResultItemId после оплаты. Включайте только для проверенных пар предметов.",
+      "Enabled": false,
+      "AllowReplacement": false,
+      "AllowSameItemId": true,
+      "RequiredPermission": "",
+      "CooldownSeconds": 60,
+      "RequireItemInHands": true,
+      "SpawnResultNearPlayer": true,
+      "SuccessMessage": "Апгрейд выполнен: {source} -> {result}.",
+      "Rules": [
+        {
+          "Enabled": false,
+          "Alias": "barrett-light",
+          "DisplayName": "Лёгкий Barrett",
+          "SourceItemId": "Weapon_M82A1",
+          "ResultItemId": "Weapon_M82A1",
+          "Weight": 1,
+          "Health": 0,
+          "Uses": 0,
+          "Dirtiness": 0,
+          "AmmoCount": 0,
+          "CashValue": 0,
+          "KeyCardSector": "",
+          "CostMoney": 10000,
+          "CostGold": 0,
+          "CostFame": 0,
+          "RequiredCostItemId": "",
+          "RequiredCostItemQuantity": 0,
+          "SuccessMessage": "Предмет улучшен. Заберите новую версию рядом с собой."
+        }
+      ]
+    }
+  },
+  "wargm-shop": {
+    "name": "Магазин Wargm",
+    "category": "commerce",
+    "config": {
+      "Enabled": false,
+      "ProjectId": 0,
+      "ApiKey": "",
+      "WargmServerId": 0,
+      "PollIntervalSeconds": 0,
+      "AutoDeliverPending": true,
+      "AutoDeliveryMaxPerRun": 5,
+      "DeliveryDelaySeconds": 0,
+      "RetryDelaySeconds": 60,
+      "MaxDeliveryAttempts": 0,
+      "DeliveryFilter": "",
+      "RequireRecipientName": false,
+      "DeliverOnlyToOnlinePlayers": true,
+      "AnnounceBeforeDelivery": true,
+      "AnnouncementTemplate": "[Wargm] {player}, покупка \"{offerTitle}\" готовится к выдаче: {delivery}.",
+      "BroadcastDeliveries": false,
+      "AllowUnsafeCommandDelivery": false,
+      "UnsafeCommandInterItemDelayMs": 5000,
+      "UnsafeCommandInterOperationCooldownSeconds": 90,
+      "UnsafeCommandMaxItemsPerOperation": 128,
+      "UnsafeCommandMaxQuantityPerItem": 10,
+      "VehicleGlobalSpawnCooldownSeconds": 20,
+      "VehiclePlayerSpawnCooldownSeconds": 60,
+      "UseClaimInsteadOfSuccess": false,
+      "Rules": [
+        {
+          "Enabled": true,
+          "MatchOfferId": "",
+          "MatchItemId": "",
+          "MatchTitleContains": "Starter Pack",
+          "DeliveryMode": "SpawnItem",
+          "DeliveryLabel": "Starter Pack",
+          "ItemId": "CannedGoulash",
+          "Items": [],
+          "VehicleAsset": "",
+          "Quantity": 1,
+          "Amount": 0,
+          "SkillName": "",
+          "SkillLevel": 0,
+          "SkillExperience": 0,
+          "DurationDays": 0,
+          "Tier": "",
+          "Strength": 0,
+          "Constitution": 0,
+          "Dexterity": 0,
+          "Intelligence": 0,
+          "CommandTemplate": "",
+          "SuccessMessage": "Покупка Wargm выдана."
+        }
+      ]
+    }
+  },
+  "gamestores-shop": {
+    "name": "Магазин GameStores",
+    "category": "commerce",
+    "config": {
+      "Enabled": false,
+      "ShopId": 0,
+      "SecretKey": "",
+      "ServerId": 0,
+      "PollIntervalSeconds": 0,
+      "RequirePlayerClaim": true,
+      "PlayerClaimCommand": "/pay",
+      "ClaimCooldownSeconds": 10,
+      "ManualClaimMaxPerRun": 5,
+      "AutoDeliverPending": true,
+      "AutoDeliveryMaxPerRun": 5,
+      "DeliveryDelaySeconds": 0,
+      "RetryDelaySeconds": 60,
+      "MaxDeliveryAttempts": 0,
+      "DeliverOnlyToOnlinePlayers": true,
+      "AllowDirectItemIdDelivery": false,
+      "AllowUnsafeCommandDelivery": false,
+      "HttpTimeoutSeconds": 20,
+      "Rules": [
+        {
+          "Enabled": true,
+          "MatchBucketId": "",
+          "MatchProductId": "",
+          "MatchItemId": "",
+          "MatchTitleContains": "Starter Pack",
+          "MatchCommandContains": "",
+          "DeliveryMode": "SpawnItem",
+          "DeliveryLabel": "Starter Pack",
+          "ItemId": "CannedGoulash",
+          "Items": [],
+          "VehicleAsset": "",
+          "Quantity": 1,
+          "Amount": 0,
+          "SkillName": "",
+          "SkillLevel": 0,
+          "SkillExperience": 0,
+          "DurationDays": 0,
+          "Tier": "",
+          "Strength": 0,
+          "Constitution": 0,
+          "Dexterity": 0,
+          "Intelligence": 0,
+          "CommandTemplate": "",
+          "SuccessMessage": "Покупка GameStores выдана."
+        }
+      ]
+    }
+  },
+  "bounty-hunt": {
+    "name": "Охота за наградой",
+    "category": "events",
+    "config": {
+      "Enabled": false,
+      "BroadcastThreshold": 3,
+      "HeroThreshold": 5,
+      "MaxBoardEntries": 5,
+      "LeaderKillRewardMode": "None",
+      "LeaderKillRewardAmount": 0,
+      "BroadcastLeaderKillReward": true
+    }
+  },
+  "server-kill-feed": {
+    "name": "Лента убийств",
+    "category": "events",
+    "config": {
+      "Enabled": false,
+      "Prefix": "WILD",
+      "Source": "SaveFilesLogs",
+      "UseRuntimeHooks": false,
+      "AnnounceSuicides": true,
+      "IncludeDistance": true,
+      "IncludeWeapon": true,
+      "FanoutToPlayers": false,
+      "DuplicateWindowSeconds": 4
+    }
+  },
+  "scheduled-events": {
+    "name": "Планировщик заданий",
+    "category": "events",
+    "config": {
+      "Enabled": false,
+      "Name": "Планировщик заданий",
+      "Description": "Задания сервера по времени или интервалу: cargo drop, world events, admin-команды и наборы предметов в точках карты.",
+      "Instructions": [
+        "Включите модуль, добавьте или выберите задание, затем нажмите Сохранить изменения.",
+        "ScheduleTimes исполняется воркером по локальному времени сервера: 12:00, 18:30. Если ScheduleTimes пустой, работает IntervalMinutes.",
+        "Mode=Airdrop вызывает настоящий SCUM cargo drop командой ScheduleWorldEvent BP_CargoDropEvent X={X} Y={Y} Z={Z}.",
+        "Mode=WorldEvent запускает выбранный класс события через ScheduleWorldEvent {WorldEventClass} X={X} Y={Y} Z={Z}.",
+        "Mode=SpawnItems выдаёт набор в точку карты. Формат ItemsText: ItemId|Количество;ItemId2|Количество.",
+        "Mode=Command выполняет одну проверенную admin-команду без символа #."
+      ],
+      "WorldEventClasses": [
+        "BP_CargoDropEvent",
+        "BP_EncounterCargoDropEvent",
+        "BP_DeathmatchGameEvent",
+        "BP_TeamDeathmatchGameEvent",
+        "BP_CTFGameEvent",
+        "BP_DropZoneGameEvent"
+      ],
+      "MaxRunsPerTick": 1,
+      "PollIntervalMs": 15000,
+      "Jobs": [
+        {
+          "Enabled": false,
+          "Name": "Cargo drop B2 в 12:00 и 18:00",
+          "Mode": "Airdrop",
+          "ScheduleTimes": "12:00, 18:00",
+          "IntervalMinutes": 60,
+          "RunOnStartup": false,
+          "PointGroup": "airdrop",
+          "ItemSet": "",
+          "WorldEventClass": "BP_CargoDropEvent",
+          "CommandTemplate": "ScheduleWorldEvent BP_CargoDropEvent X={X} Y={Y} Z={Z}",
+          "Announcement": "[Ивент] Cargo drop вызван в районе {Point}.",
+          "MaxItemsPerRun": 30,
+          "PointCount": 1
+        },
+        {
+          "Enabled": false,
+          "Name": "World event DropZone C2 в 20:00",
+          "Mode": "WorldEvent",
+          "ScheduleTimes": "20:00",
+          "IntervalMinutes": 180,
+          "RunOnStartup": false,
+          "PointGroup": "world-event",
+          "ItemSet": "",
+          "WorldEventClass": "BP_DropZoneGameEvent",
+          "CommandTemplate": "ScheduleWorldEvent {WorldEventClass} X={X} Y={Y} Z={Z}",
+          "Announcement": "[Ивент] {WorldEventClass} запущен в районе {Point}.",
+          "MaxItemsPerRun": 1,
+          "PointCount": 1
+        },
+        {
+          "Enabled": false,
+          "Name": "Тайник с лутом в 21:00",
+          "Mode": "SpawnItems",
+          "ScheduleTimes": "21:00",
+          "IntervalMinutes": 120,
+          "RunOnStartup": false,
+          "PointGroup": "stash",
+          "ItemSet": "basic",
+          "WorldEventClass": "",
+          "CommandTemplate": "",
+          "Announcement": "[Ивент] Тайник {ItemSet} появился в районе {Point}.",
+          "MaxItemsPerRun": 30,
+          "PointCount": 1
+        },
+        {
+          "Enabled": false,
+          "Name": "Команда по расписанию",
+          "Mode": "Command",
+          "ScheduleTimes": "03:55",
+          "IntervalMinutes": 1440,
+          "RunOnStartup": false,
+          "PointGroup": "",
+          "ItemSet": "",
+          "WorldEventClass": "",
+          "CommandTemplate": "Announce Плановая проверка сервера.",
+          "Announcement": "",
+          "MaxItemsPerRun": 1,
+          "PointCount": 1
+        }
+      ],
+      "Points": [
+        {
+          "Name": "B2 cargo",
+          "Group": "airdrop",
+          "X": -107205,
+          "Y": -250108,
+          "Z": 27875.398,
+          "Radius": 0
+        },
+        {
+          "Name": "C2 world event",
+          "Group": "world-event",
+          "X": -153247,
+          "Y": 289822,
+          "Z": 200,
+          "Radius": 150
+        },
+        {
+          "Name": "C2 лес",
+          "Group": "stash",
+          "X": -153247,
+          "Y": 289822,
+          "Z": 200,
+          "Radius": 150
+        }
+      ],
+      "ItemSets": [
+        {
+          "Name": "basic",
+          "Weight": 1,
+          "ItemsText": "Apple_2|2;CannedGoulash|1;Emergency_bandage_Big|1"
+        },
+        {
+          "Name": "cargo",
+          "Weight": 1,
+          "ItemsText": "MRE_TunaSalad|2;Water_05l|2;Emergency_bandage_Big|2"
+        }
+      ]
+    }
+  },
+  "zone-robot-schedule": {
+    "name": "Роботы по зонам",
+    "category": "events",
+    "config": {
+      "Name": "Роботы по зонам",
+      "Description": "Расписание команд для зон. Используйте только проверенные SCUM admin-команды конкретного сервера.",
+      "Enabled": false,
+      "PollIntervalMs": 15000,
+      "Rules": [
+        {
+          "Enabled": false,
+          "Name": "B2 ночной режим",
+          "Zone": "B2",
+          "ScheduleTimesOn": "21:00",
+          "ScheduleTimesOff": "06:00",
+          "CommandTemplateOn": "Announce Роботы включены в зоне {Zone}.",
+          "CommandTemplateOff": "Announce Роботы отключены в зоне {Zone}.",
+          "AnnouncementOn": "[Зоны] Роботы включены в {Zone}.",
+          "AnnouncementOff": "[Зоны] Роботы отключены в {Zone}."
+        }
+      ]
+    }
+  },
+  "panel-quests": {
+    "name": "Квесты сервера",
+    "category": "events",
+    "config": {
+      "Name": "Квесты сервера",
+      "Description": "Панельная квестовая доска. Безопасный режим выдаёт награду по /quest claim и не удаляет предметы из инвентаря без доказанного парсера.",
+      "Enabled": false,
+      "RequiredPermission": "",
+      "ClaimCooldownHours": 24,
+      "AnnounceOnClaim": true,
+      "ListMessage": "Активные квесты: {quests}",
+      "Quests": [
+        {
+          "Enabled": true,
+          "Alias": "north",
+          "Title": "Северный заказ",
+          "Mode": "Claim",
+          "Description": "Тестовый ежедневный квест панели.",
+          "TargetItemId": "",
+          "TargetCount": 0,
+          "RewardMoney": 5000,
+          "RewardGold": 0,
+          "RewardFame": 0,
+          "RewardItemsText": "Apple_2|2",
+          "SuccessMessage": "Квест выполнен: {title}.",
+          "Announcement": "[Квест] {player} получил награду за {title}."
+        }
+      ]
+    }
+  },
+  "sector-scan": {
+    "name": "Сканер сектора",
+    "category": "intel",
+    "config": {
+      "Enabled": false,
+      "RequiredPermission": "",
+      "ScanCost": 1000,
+      "CooldownSeconds": 120,
+      "IncludeSelf": true,
+      "IncludePlayerNames": true,
+      "MaxListedNames": 5,
+      "SuccessMessage": "[Скан] Квадрат {sector}: найдено {count}. {names}",
+      "EmptyMessage": "[Скан] Квадрат {sector} пуст.",
+      "NotEnoughMoneyMessage": "[Скан] Нужно {cost} денег. Сейчас не хватает.",
+      "CooldownMessage": "[Скан] Подожди ещё {seconds} сек."
+    }
+  },
+  "private-messages": {
+    "name": "Личные сообщения",
+    "category": "chat",
+    "config": {
+      "Enabled": false,
+      "UsePermission": false,
+      "AllowPermission": "pm.use",
+      "UseCooldown": true,
+      "CooldownTimeSeconds": 3,
+      "EnableLogging": true,
+      "EnableHistory": true
+    }
+  },
+  "help-response": {
+    "name": "Ответ команды /help",
+    "category": "chat",
+    "config": {
+      "Name": "Ответ команды /help",
+      "Description": "Если включён свой текст, каждая непустая строка отправляется игроку отдельным сообщением чата. Пустой язык автоматически использует русскую версию; выключенный модуль сохраняет стандартную динамическую справку.",
+      "Enabled": false,
+      "UseCustomText": false,
+      "Text": "",
+      "EnglishText": "",
+      "LineDelayMs": 140,
+      "MaxLines": 24,
+      "MaxLineBytes": 220
+    }
+  },
+  "info-response": {
+    "name": "Ответ команды /info",
+    "category": "chat",
+    "config": {
+      "Name": "Ответ команды /info",
+      "Description": "Если включён свой текст, каждая непустая строка отправляется игроку отдельным сообщением чата. Пустой английский текст использует русскую версию; выключенный модуль сохраняет стандартное динамическое описание команд.",
+      "Enabled": false,
+      "UseCustomText": false,
+      "Text": "",
+      "EnglishText": "",
+      "LineDelayMs": 160,
+      "MaxLines": 24,
+      "MaxLineBytes": 220
+    }
+  },
+  "command-aliases": {
+    "name": "Команды игроков",
+    "category": "chat",
+    "config": {
+      "Name": "Команды игроков",
+      "Description": "Позволяет поменять слова вызова команд. Пишите без /, по одной команде на строку. Изменения применяются после рестарта SCUM-сервера.",
+      "Enabled": false,
+      "IncludeBangAliases": true,
+      "Help": [
+        "help"
+      ],
+      "Info": [
+        "info"
+      ],
+      "Stats": [
+        "stats"
+      ],
+      "Hello": [
+        "hello"
+      ],
+      "Language": [
+        "lang",
+        "language"
+      ],
+      "SetHome": [
+        "sethome"
+      ],
+      "Home": [
+        "home"
+      ],
+      "Homes": [
+        "homes"
+      ],
+      "DeleteHome": [
+        "delhome"
+      ],
+      "PrivateMessage": [
+        "pm"
+      ],
+      "Reply": [
+        "reply",
+        "r"
+      ],
+      "PrivateMessageHistory": [
+        "pmhistory"
+      ],
+      "SectorScan": [
+        "scan"
+      ],
+      "FastTravel": [
+        "travel"
+      ],
+      "BaseLoot": [
+        "loot",
+        "collectloot",
+        "sortloot"
+      ],
+      "Rent": [
+        "rent"
+      ],
+      "WelcomePack": [
+        "starter",
+        "welcomepack"
+      ],
+      "DailyPack": [
+        "daily",
+        "dailypack",
+        "daily-pack"
+      ],
+      "Battlepass": [
+        "battlepass",
+        "bp"
+      ],
+      "Dlc": [
+        "dlc",
+        "dls",
+        "длс"
+      ],
+      "GameStores": [
+        "pay",
+        "gamestores",
+        "gs"
+      ],
+      "MoneyTransfer": [
+        "sendmoney",
+        "send"
+      ],
+      "Allert1": [
+        "allert1"
+      ],
+      "Allert2": [
+        "allert2"
+      ],
+      "Allert3": [
+        "allert3"
+      ],
+      "ItemUpgrade": [
+        "upgrade",
+        "up"
+      ],
+      "Quest": [
+        "quest",
+        "quests"
+      ],
+      "Streak": [
+        "streak"
+      ],
+      "Bounty": [
+        "bounty"
+      ],
+      "HunterTop": [
+        "huntertop"
+      ],
+      "Wargm": [
+        "wargm"
+      ],
+      "InventoryDelete": [
+        "invdel",
+        "deleteitem"
+      ],
+      "Vip": [
+        "vip"
+      ],
+      "DiscordTest": [
+        "discordtest"
+      ],
+      "Armory": [],
+      "ArmoryBack": []
+    }
+  },
+  "ai-chat-responder": {
+    "name": "Управление ИИ-ботами",
+    "category": "events",
+    "config": {
+      "Enabled": false,
+      "ChatRepliesEnabled": false,
+      "ProviderPreset": "nvidia",
+      "BaseUrl": "",
+      "Model": "meta/llama-3.1-8b-instruct",
+      "ApiKeyEnv": "NVIDIA_API_KEY",
+      "ApiKeyDotEnvPath": "",
+      "FallbackEnabled": true,
+      "MinDelaySeconds": 15,
+      "MaxDelaySeconds": 30,
+      "StartupSilenceSeconds": 30,
+      "PollIntervalSeconds": 5,
+      "HttpTimeoutSeconds": 12,
+      "ChatChannel": "global",
+      "QuestionOnly": false,
+      "IgnoreCommands": true,
+      "SuppressIfAnyHumanReply": true,
+      "RequireSameChannelToCancel": true,
+      "AnswerWhenMentioned": true,
+      "GlobalCooldownSeconds": 0,
+      "UsePerPlayerCooldown": false,
+      "PerPlayerCooldownSeconds": 0,
+      "MinRepliesPerQuestion": 1,
+      "MaxRepliesPerQuestion": 2,
+      "ConversationStickinessSeconds": 300,
+      "PersonaMemoryMessages": 6,
+      "MemoryMaxChars": 240,
+      "AmbientChatEnabled": false,
+      "AmbientTopic": "новички обсуждают сервер, команды, базу и выживание",
+      "AmbientParticipantCount": 3,
+      "AmbientMaxMessages": 5,
+      "AmbientMinIntervalSeconds": 900,
+      "AmbientMaxIntervalSeconds": 1800,
+      "AmbientMinReplyDelaySeconds": 8,
+      "AmbientMaxReplyDelaySeconds": 25,
+      "AmbientQuietSecondsAfterHuman": 90,
+      "MaxPending": 50,
+      "ReadLimit": 400,
+      "ContextMessages": 12,
+      "MinMessageChars": 2,
+      "Temperature": 0.9,
+      "TopP": 0.95,
+      "MaxTokens": 180,
+      "MaxResponseChars": 240,
+      "EnableThinking": false,
+      "ReasoningEffort": "medium",
+      "ServerKnowledge": "На сервере есть команды /help, /rent, /loot, /scan. Если команда переименована админом, лучше смотреть /help.",
+      "Channels": [
+        "global"
+      ],
+      "IgnoredPrefixes": [
+        "/",
+        "#",
+        "!"
+      ],
+      "TriggerWords": [
+        "?",
+        "как ",
+        "где ",
+        "куда ",
+        "что ",
+        "кто ",
+        "почему ",
+        "зачем ",
+        "когда ",
+        "можно",
+        "помогите",
+        "помощ",
+        "help",
+        "discord",
+        "дискорд",
+        "команда",
+        "аренда",
+        "rent",
+        "loot",
+        "лут",
+        "флаг",
+        "база",
+        "сервер",
+        "сектор",
+        "скан",
+        "привет",
+        "здаров",
+        "здоров",
+        "бандит",
+        "отряд",
+        "сквад",
+        "squad",
+        "трейд",
+        "trade",
+        "игнор",
+        "бот"
+      ],
+      "GroupAddressWords": [
+        "мужики",
+        "парни",
+        "ребята",
+        "народ",
+        "пацаны",
+        "кто тут",
+        "кто-нибудь",
+        "кто нибудь"
+      ],
+      "BlockedWords": [
+        "идиот",
+        "дебил",
+        "лох",
+        "тупой",
+        "заткни",
+        "ненавиж",
+        "kill yourself",
+        "суицид",
+        "хер",
+        "нах",
+        "бля",
+        "долба",
+        "мудак",
+        "fuck",
+        "shit"
+      ],
+      "PersonaLines": [
+        "stalker91 | начинающий игрок в SCUM; сервер ему нравится; админов уважает, но не лезет в админские дела",
+        "Tarkov | опытный выживальщик; коротко советует по луту, базе и транспорту",
+        "Raven | спокойный игрок, часто строится и фармит ресурсы",
+        "Keks | разговорный и дружелюбный, но без флуда",
+        "Makar | практичный игрок, пишет просто и по делу"
+      ],
+      "Personas": [
+        {
+          "Name": "stalker91",
+          "Style": "начинающий игрок в SCUM; сервер ему нравится; админов уважает, но не лезет в админские дела"
+        },
+        {
+          "Name": "Tarkov",
+          "Style": "опытный выживальщик; коротко советует по луту, базе и транспорту"
+        },
+        {
+          "Name": "Raven",
+          "Style": "спокойный игрок, часто строится и фармит ресурсы"
+        },
+        {
+          "Name": "Keks",
+          "Style": "разговорный и дружелюбный, но без флуда"
+        },
+        {
+          "Name": "Makar",
+          "Style": "практичный игрок, пишет просто и по делу"
+        }
+      ]
+    }
+  },
+  "discord-log": {
+    "name": "Журнал Discord",
+    "category": "integrations",
+    "config": {
+      "Enabled": false,
+      "TransportMode": "Webhook",
+      "ServerLabel": "",
+      "DefaultWebhookUrl": "",
+      "PresenceWebhookUrl": "",
+      "ChatWebhookUrl": "",
+      "CombatWebhookUrl": "",
+      "SystemWebhookUrl": "",
+      "GuildId": "",
+      "DefaultChannelId": "",
+      "PresenceChannelId": "",
+      "ChatChannelId": "",
+      "CombatChannelId": "",
+      "SystemChannelId": "",
+      "Username": "WILD",
+      "AvatarUrl": "",
+      "NotifyOnLoad": true,
+      "NotifyPlayerConnected": true,
+      "NotifyPlayerDisconnected": true,
+      "NotifyPlayerRespawned": false,
+      "NotifyPlayerChat": true,
+      "NotifyPlayerKills": true,
+      "NotifyPlayerDeaths": true,
+      "IncludeSteamId": true,
+      "IgnoreSlashCommands": true,
+      "IgnoredChatPrefixes": [
+        "/"
+      ],
+      "ForwardLocalChat": true,
+      "ForwardGlobalChat": true,
+      "ForwardSquadChat": true,
+      "ForwardAdminChat": false,
+      "MinPostIntervalMs": 800,
+      "MaxQueueLength": 200,
+      "DuplicateWindowSeconds": 15,
+      "HttpTimeoutSeconds": 10
+    }
+  },
+  "discord-relay": {
+    "name": "Discord Relay",
+    "category": "integrations",
+    "config": {
+      "Enabled": false,
+      "GuildId": "",
+      "RetryGeneration": 0,
+      "PollSeconds": 5,
+      "Routes": {
+        "system": "",
+        "presence": "",
+        "chat": "",
+        "chat_local": "",
+        "chat_squad": "",
+        "combat": "",
+        "event_kill": "",
+        "traps": "",
+        "violations": "",
+        "admin": "",
+        "bank": "",
+        "trade": "",
+        "currency": "",
+        "economy": "",
+        "vehicles": "",
+        "chests": "",
+        "basebuilding": "",
+        "squads": "",
+        "quests": "",
+        "fame": "",
+        "crafting": "",
+        "bunker": "",
+        "events": ""
+      }
+    }
+  },
+  "vehicle-tax": {
+    "name": "Налог на транспорт и базы",
+    "category": "economy",
+    "description": "Ставки, льготы и график начисления. Для списаний требуется обработчик налога.",
+    "config": {
+      "Schema": "midway.vehicle-tax.v1",
+      "Enabled": false,
+      "Currency": "Normal",
+      "FreeVehicles": 2,
+      "Rate": 100,
+      "Tiers": [],
+      "ExcludedAssets": [],
+      "PeriodDays": 1,
+      "Hour": 4,
+      "TimezoneMinutes": 240,
+      "Payer": "leader_then_member",
+      "RetryMinutes": 15,
+      "BatchSize": 2,
+      "PeriodMode": "days",
+      "Weekday": 0,
+      "MonthDay": 1,
+      "Minute": 0,
+      "VehiclesEnabled": true,
+      "BaseTax": {
+        "Enabled": false,
+        "FreeElements": 100,
+        "StepSize": 5,
+        "Rate": 100,
+        "Scope": "per_base"
+      }
+    }
+  },
+  "virtual-garage": {
+    "name": "Виртуальный гараж",
+    "category": "players",
+    "description": "Хранение транспорта у флага, интервал и плата за постановку.",
+    "config": {
+      "Enabled": false,
+      "CooldownSeconds": 0,
+      "FeeEnabled": false,
+      "FeeCurrency": "mwcoin",
+      "FeeAmount": 1,
+      "AllowVehicleLookup": true
+    }
+  },
+  "animal-hunt": {
+    "name": "Охота на животных",
+    "category": "events",
+    "description": "Расписание, цели охоты, награды и оповещения игроков.",
+    "config": {
+      "Enabled": false,
+      "Version": 4,
+      "Events": []
+    }
+  },
+  "dlc": {
+    "name": "DLC",
+    "category": "players",
+    "description": "Список команд, задержка между командами и лимит выдачи.",
+    "config": {
+      "Enabled": false,
+      "CommandsAuthoritative": true,
+      "Commands": [],
+      "Versions": [],
+      "MaxCommands": 64,
+      "CommandDelayMs": 1200
+    }
+  },
+  "midway-menu": {
+    "name": "Меню игроков",
+    "category": "integrations",
+    "description": "Разделы, игровые команды, ссылки и описания для клиентского меню.",
+    "config": {
+      "Enabled": false,
+      "SchemaVersion": 1,
+      "Title": "SCUM",
+      "Nodes": []
+    }
+  },
+  "bridge-safety": {
+    "name": "Совместимость игрового моста",
+    "category": "integrations",
+    "description": "Ограничения доставки и длина сообщения в чате.",
+    "config": {
+      "Enabled": false,
+      "MaxChatMessageBytes": 220,
+      "EnableDirectTeleport": false,
+      "FastItemDeliveryEnabled": false,
+      "ConcurrentPlayerDeliveriesEnabled": false,
+      "FastLootMetadataEnabled": false,
+      "FastDlcDeliveryEnabled": false
+    }
+  },
+  "point-item-spawn": {
+    "name": "Спавн предметов по точкам",
+    "category": "events",
+    "description": "Правила появления предметов по координатам и количеству игроков.",
+    "config": {
+      "Enabled": false,
+      "Rules": []
+    }
+  }
+}

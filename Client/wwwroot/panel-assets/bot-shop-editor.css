@@ -1,0 +1,15 @@
+.bot-shop-editor:has(>.shop-savebar),#page-modules .module-fields.bot-shop-editor:has(>.shop-savebar){display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;text-transform:none}
+.bot-shop-editor h3,.bot-shop-editor h4{margin:0}.bot-shop-editor p{margin:0;line-height:1.5}
+.shop-card{display:grid;gap:14px;padding:18px;border:1px solid #3c4a5c;border-radius:12px;background:#141e2b}
+.shop-savebar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border:1px solid #347d77;border-radius:10px;background:#122e31}
+.shop-savebar>.btn{background:#14675e;color:#fff;white-space:normal}.shop-status{flex:1;min-width:200px}
+.bot-shop-fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bot-shop-fields label{display:grid;gap:7px;align-content:start}.bot-shop-fields input,.bot-shop-fields textarea,.bot-shop-editor select{width:100%;box-sizing:border-box;min-width:0;padding:9px;border:1px solid #536176;border-radius:6px;background:#0e1723;color:#eef3fa;font:inherit;text-transform:none}
+.bot-shop-editor select{min-height:42px}.bot-shop-fields textarea{min-height:76px;resize:vertical}
+.bot-shop-fields input[type=checkbox]{width:20px;height:20px;justify-self:start;accent-color:#4ce0bc}
+.bot-shop-fields input[aria-invalid=true]{border-color:#f58e8e}.bot-shop-fields fieldset,.bot-shop-fields h4,.bot-shop-fields>p{grid-column:1/-1}
+.bot-shop-fields fieldset{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #465366;border-radius:8px;padding:12px;min-width:0}
+.bot-shop-editor .button-row{display:flex;gap:10px;flex-wrap:wrap}.bot-shop-editor .btn{white-space:normal;text-transform:none;min-height:38px}
+.bot-shop-editor .shop-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin:0;padding:14px;background:#0a1420;border-radius:8px;font:14px/1.6 Consolas,monospace}
+.bot-shop-editor details{display:grid;gap:12px}.bot-shop-editor summary{cursor:pointer;padding:12px 0}
+@media(max-width:700px){.bot-shop-fields,.bot-shop-fields fieldset{grid-template-columns:1fr}.shop-card{padding:12px}.shop-savebar{align-items:stretch;flex-direction:column}.shop-status{min-width:0}}

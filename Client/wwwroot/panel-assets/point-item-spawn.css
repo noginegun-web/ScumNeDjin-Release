@@ -1,0 +1,22 @@
+.point-spawn-editor { --ps-accent:#51cfb3; color:inherit; grid-column:1 / -1; min-width:0; }
+.point-spawn-editor h3,.point-spawn-editor h4,.point-spawn-editor p { margin:0; }
+.ps-intro { display:flex;justify-content:space-between;gap:24px;padding:22px;background:linear-gradient(120deg,#172b32,#141d2b);border:1px solid #30434f;border-radius:12px;margin-bottom:16px; }
+.ps-eyebrow { color:var(--ps-accent);font-size:10px;letter-spacing:.15em; }
+.ps-intro h3 { font-size:22px;margin:8px 0; }.ps-intro p { max-width:640px;line-height:1.6;color:#b8c7d4; }
+.ps-layout { display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px; }.ps-layout aside { display:flex;flex-direction:column;gap:12px; }
+.ps-point-list { display:flex;flex-direction:column;gap:6px; }.ps-point-list button { text-align:left;white-space:normal;padding:14px; }.ps-point-list small { display:block;margin-top:6px;color:#adbed0; }.ps-point-list .selected { border-color:var(--ps-accent);background:#183830; }
+.ps-detail { border:1px solid #30414e;border-radius:12px;padding:20px;min-width:0; }.point-spawn-editor label { display:flex;flex-direction:column;gap:8px;font-size:12px;color:#b9cad9; }.point-spawn-editor input:not([type=checkbox]) { width:100%;min-width:0;box-sizing:border-box; }.point-spawn-editor .ps-switch { display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap; }.ps-switch input { accent-color:var(--ps-accent); }
+.ps-rule-header { display:grid;grid-template-columns:minmax(160px,1fr) auto;gap:14px;align-items:end; }.ps-remove { grid-column:2;font-size:12px;color:#ffb5ad; }
+.ps-timing { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 10px; }.point-spawn-editor .ps-hint { color:#9daebe;font-size:12px;line-height:1.6;margin:10px 0; }
+.ps-section-title { display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px; }.ps-section-title h4 { font-size:16px; }.ps-section-title span { font-size:11px;color:var(--ps-accent); }
+.ps-rows { display:flex;flex-direction:column;gap:10px;margin-bottom:12px; }.ps-position { display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr)) 34px;gap:10px;align-items:end; }.ps-position>span { align-self:center;color:#90a1b2; }.ps-item { display:grid;grid-template-columns:minmax(0,1fr) 100px 34px;gap:12px;align-items:end; }
+.ps-footer,.ps-status { padding:16px;background:#121d29;border-radius:10px;margin-top:16px;color:#b9cad9;font-size:13px;line-height:1.6; }.ps-status button { margin-bottom:10px; }.ps-footer strong { color:#eef5fb; }.ps-empty { padding:30px 8px;line-height:1.7; }.ps-empty p { color:#a9bbcb;margin-top:12px; }
+@media(max-width:1050px) {.ps-layout { grid-template-columns:1fr; }.ps-point-list { display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }.ps-intro { flex-direction:column; }}
+@media(max-width:600px) {.ps-rule-header,.ps-timing { grid-template-columns:1fr; }.ps-remove { grid-column:auto; }.ps-detail { padding:12px; }.ps-position { grid-template-columns:14px repeat(3,minmax(0,1fr)) 28px;gap:5px; }.ps-item { grid-template-columns:minmax(0,1fr) 75px 28px;gap:6px; }.ps-section-title { align-items:start;flex-direction:column; }}
+
+/* Preserve the installed editor inside the current ScumNeD palette. */
+.point-spawn-editor{--ps-accent:var(--accent,#ff7a30)}
+.point-spawn-editor :is(.ps-intro,.ps-footer,.ps-status){background:var(--panel,#191c21);color:var(--text,#f3f4f6);border-color:var(--border,#30343c)}
+.point-spawn-editor .ps-detail{border-color:var(--border,#30343c)}
+.point-spawn-editor .ps-point-list .selected{background:var(--brand-active,#ff7a3015)}
+.point-spawn-editor :is(label,.ps-intro p,.ps-point-list small,.ps-hint,.ps-empty p){color:var(--muted,#a4aab5)}

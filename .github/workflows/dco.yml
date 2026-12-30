@@ -1,23 +1,26 @@
 name: DCO
-
-on:
-  pull_request:
-
+on: pull_request
 permissions:
   contents: read
-
 jobs:
   signoff:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 0
-      - name: Verify commit sign-off
+          persist-credentials: false
+      - name: Check contributor commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TIP: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          base="$(git merge-base "origin/$GITHUB_BASE_REF" HEAD)"
-          while read -r commit; do
-            git show -s --format=%B "$commit" | grep -qi '^Signed-off-by: '
-          done < <(git rev-list "$base..HEAD")
+          commits=$(git rev-list "$BASE..$TIP")
+          for commit in $commits; do
+            git show -s --format=%B "$commit" | grep -i '^Signed-off-by: .' >/dev/null || {
+              echo "::error::Missing Signed-off-by in $commit"
+              exit 1
+            }
+          done

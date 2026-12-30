@@ -1,0 +1,51 @@
+{
+  "Enabled": false,
+  "RequiredPermission": "",
+  "DefaultAttributes": {
+    "Strength": 8,
+    "Constitution": 8,
+    "Dexterity": 8,
+    "Intelligence": 8
+  },
+  "SkillPresets": [
+    {
+      "Name": "rifles-core",
+      "Skill": "rifles",
+      "Level": 3,
+      "Experience": 0,
+      "Description": "Быстрый preset для стрелкового набора."
+    },
+    {
+      "Name": "medical-core",
+      "Skill": "medical",
+      "Level": 3,
+      "Experience": 0,
+      "Description": "Быстрый preset для медицины."
+    },
+    {
+      "Name": "driving-core",
+      "Skill": "driving",
+      "Level": 3,
+      "Experience": 0,
+      "Description": "Быстрый preset для вождения."
+    }
+  ],
+  "Packs": [
+    {
+      "Name": "fullstats",
+      "Aliases": [],
+      "Description": "Панельный пресет для установки базовых атрибутов живому игроку по SteamID.",
+      "Enabled": true,
+      "Permission": "",
+      "CooldownHours": 0,
+      "SuccessMessage": "Атрибуты персонажа обновлены.",
+      "Actions": [
+        {
+          "Type": "PlayerCommand",
+          "Value": "SetAttributes 8 8 8 8",
+          "StopOnFailure": true
+        }
+      ]
+    }
+  ]
+}

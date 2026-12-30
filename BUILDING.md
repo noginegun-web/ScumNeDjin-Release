@@ -1,36 +1,15 @@
-# Сборка из исходников
+# Building ScumNeDjin
 
-Требования:
+The [Windows build instructions](BUILD.md) describe how to turn this source tree
+into an installable kit. Follow [README.md](README.md) to install that kit.
 
-- .NET SDK 8;
-- CMake 3.24+;
-- MSVC Build Tools с x64 C++ toolchain;
-- Node.js для синтаксической проверки панели.
+For local checks, run `python -I -B scripts/check-source.py` with Python 3.11+
+and Node.js. Then run `dotnet build Sources/src/ScumWarden.Server/ScumWarden.Server.csproj -c Release`
+with the .NET 8 SDK. To run the native tests, open an x64 MSVC developer prompt
+on Windows with PowerShell 7.2+, `pefile==2024.8.26` and `lupa==2.8` installed.
+Run `python -I -B scripts/test-native.py`.
+It downloads the pinned MinHook sources into temporary storage and checks all
+14 files against the lock. These checks do not start SCUM or test gameplay.
 
-Все временные каталоги можно направить на рабочий диск через `TEMP`, `TMP`,
-`DOTNET_CLI_HOME` и `NUGET_PACKAGES`. Не добавляйте в Git рабочие конфиги,
-журналы, базы данных или материалы, права на распространение которых не
-подтверждены.
-
-Нативная часть:
-
-```powershell
-cmake -S src/native -B build/native -G "Visual Studio 17 2022" -A x64 `
-  -DCMAKE_BUILD_TYPE=Release `
-  -DSCUM_NEDJIN_PUBLIC_REQUIRE_CONFIGURED_API_KEY=ON
-cmake --build build/native --config Release
-```
-
-Панель:
-
-```powershell
-dotnet build ScumWarden.sln -c Release
-node --check src/ScumWarden.Server/wwwroot/app.js
-node --check ue4ss/ScumNeDjin/web/app.js
-```
-
-Перед упаковкой проверьте, что `version.dll` собран из этого дерева и что
-конфигурационный шаблон требует уникальный локальный ключ доступа. Каталоги
-предметов, иконок и карты в публичной поставке намеренно пустые: добавляйте
-только собственные или законно полученные локальные данные согласно
-[ASSET_POLICY.md](ASSET_POLICY.md).
+Keep the kit file list in `SOURCE-FILES.json` separate from repository-only
+files. Before submitting changes, read [CONTRIBUTING.md](CONTRIBUTING.md).

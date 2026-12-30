@@ -1,0 +1,27 @@
+{
+  "Schema": "midway.vehicle-tax.v1",
+  "Enabled": false,
+  "Currency": "Normal",
+  "FreeVehicles": 2,
+  "Rate": 100,
+  "Tiers": [],
+  "ExcludedAssets": [],
+  "PeriodDays": 1,
+  "Hour": 4,
+  "TimezoneMinutes": 240,
+  "Payer": "leader_then_member",
+  "RetryMinutes": 15,
+  "BatchSize": 2,
+  "PeriodMode": "days",
+  "Weekday": 0,
+  "MonthDay": 1,
+  "Minute": 0,
+  "VehiclesEnabled": true,
+  "BaseTax": {
+    "Enabled": false,
+    "FreeElements": 100,
+    "StepSize": 5,
+    "Rate": 100,
+    "Scope": "per_base"
+  }
+}

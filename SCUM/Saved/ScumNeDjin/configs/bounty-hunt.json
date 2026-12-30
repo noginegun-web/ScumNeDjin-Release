@@ -1,0 +1,9 @@
+{
+  "Enabled": false,
+  "BroadcastThreshold": 3,
+  "HeroThreshold": 5,
+  "MaxBoardEntries": 5,
+  "LeaderKillRewardMode": "None",
+  "LeaderKillRewardAmount": 0,
+  "BroadcastLeaderKillReward": true
+}

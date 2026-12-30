@@ -1,0 +1,161 @@
+{
+  "welcome-pack": {
+    "name": "Стартовый набор",
+    "category": "players"
+  },
+  "daily-pack": {
+    "name": "Ежедневный набор",
+    "category": "players"
+  },
+  "battlepass": {
+    "name": "Battlepass",
+    "category": "players"
+  },
+  "player-stats": {
+    "name": "Статистика игрока",
+    "category": "players"
+  },
+  "vip-system": {
+    "name": "VIP игроки",
+    "category": "players"
+  },
+  "character-packs": {
+    "name": "Наборы персонажа",
+    "category": "players"
+  },
+  "fast-travel": {
+    "name": "Быстрое перемещение",
+    "category": "players"
+  },
+  "home-system": {
+    "name": "Дом игрока",
+    "category": "players"
+  },
+  "base-loot-collector": {
+    "name": "Сбор лута базы",
+    "category": "players"
+  },
+  "raid-alerts": {
+    "name": "Оповещение о взломе базы",
+    "category": "players"
+  },
+  "mine-protection": {
+    "name": "Контроль установки мин",
+    "category": "players"
+  },
+  "player-translation": {
+    "name": "Личный перевод",
+    "category": "players"
+  },
+  "vehicle-rental": {
+    "name": "Аренда транспорта",
+    "category": "vehicles"
+  },
+  "bot-shop": {
+    "name": "Магазин",
+    "category": "commerce"
+  },
+  "money-transfer": {
+    "name": "Переводы денег",
+    "category": "commerce"
+  },
+  "item-upgrade": {
+    "name": "Апгрейд предметов",
+    "category": "commerce"
+  },
+  "wargm-shop": {
+    "name": "Магазин Wargm",
+    "category": "commerce"
+  },
+  "gamestores-shop": {
+    "name": "Магазин GameStores",
+    "category": "commerce"
+  },
+  "bounty-hunt": {
+    "name": "Охота за наградой",
+    "category": "events"
+  },
+  "server-kill-feed": {
+    "name": "Лента убийств",
+    "category": "events"
+  },
+  "scheduled-events": {
+    "name": "Планировщик заданий",
+    "category": "events"
+  },
+  "zone-robot-schedule": {
+    "name": "Роботы по зонам",
+    "category": "events"
+  },
+  "panel-quests": {
+    "name": "Квесты сервера",
+    "category": "events"
+  },
+  "sector-scan": {
+    "name": "Сканер сектора",
+    "category": "intel"
+  },
+  "private-messages": {
+    "name": "Личные сообщения",
+    "category": "chat"
+  },
+  "help-response": {
+    "name": "Ответ команды /help",
+    "category": "chat"
+  },
+  "info-response": {
+    "name": "Ответ команды /info",
+    "category": "chat"
+  },
+  "command-aliases": {
+    "name": "Команды игроков",
+    "category": "chat"
+  },
+  "ai-chat-responder": {
+    "name": "Управление ИИ-ботами",
+    "category": "events"
+  },
+  "discord-log": {
+    "name": "Журнал Discord",
+    "category": "integrations"
+  },
+  "discord-relay": {
+    "name": "Discord Relay",
+    "category": "integrations"
+  },
+  "vehicle-tax": {
+    "name": "Налог на транспорт и базы",
+    "category": "economy",
+    "description": "Ставки, льготы и график начисления. Для списаний требуется обработчик налога."
+  },
+  "virtual-garage": {
+    "name": "Виртуальный гараж",
+    "category": "players",
+    "description": "Хранение транспорта у флага, интервал и плата за постановку."
+  },
+  "animal-hunt": {
+    "name": "Охота на животных",
+    "category": "events",
+    "description": "Расписание, цели охоты, награды и оповещения игроков."
+  },
+  "dlc": {
+    "name": "DLC",
+    "category": "players",
+    "description": "Список команд, задержка между командами и лимит выдачи."
+  },
+  "midway-menu": {
+    "name": "Меню игроков",
+    "category": "integrations",
+    "description": "Разделы, игровые команды, ссылки и описания для клиентского меню."
+  },
+  "bridge-safety": {
+    "name": "Совместимость игрового моста",
+    "category": "integrations",
+    "description": "Ограничения доставки и длина сообщения в чате."
+  },
+  "point-item-spawn": {
+    "name": "Спавн предметов по точкам",
+    "category": "events",
+    "description": "Правила появления предметов по координатам и количеству игроков."
+  }
+}

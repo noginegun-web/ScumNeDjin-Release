@@ -1,0 +1,150 @@
+/* Scoped to fields explicitly connected to the game catalog. */
+/* MIDWAY's compact controls use layered !important rules, including a fixed
+   mobile height. Keep these overrides inside its top-priority layer. */
+@layer midway-hidden {
+  #mw-game-catalog :is(.mgc-text,.mgc-text > *,h2,.mgc-bottom label,.mgc-status,button,input,select) {
+    letter-spacing:normal!important;text-shadow:none!important;text-transform:none!important;
+    font-family:"Segoe UI",Arial,sans-serif!important;font-weight:400!important;line-height:1.4!important;
+  }
+  #mw-game-catalog .mgc-card .mgc-text > * {
+    min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
+    height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+  }
+  #mw-game-catalog .mgc-card .mgc-text strong {
+    font-size:15px!important;font-weight:600!important;letter-spacing:.01em!important
+  }
+  #mw-game-catalog .mgc-card .mgc-text code {
+    font:400 13px/1.4 Consolas,"Courier New",monospace!important
+  }
+  #mw-game-catalog .mgc-card .mgc-text small {font-size:12px!important}
+  #mw-game-catalog .mgc-top h2 {font-size:21px!important;font-weight:600!important}
+  #mw-game-catalog input[type=search] {padding-left:42px!important}
+  #mw-game-catalog button.mgc-card {
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    height:auto!important;min-height:88px!important;max-height:none!important;
+    background:#1e2936!important;border:1px solid #364352!important;
+    padding:10px!important;white-space:normal!important;text-align:left!important;
+  }
+  #mw-game-catalog button.mgc-card:is([aria-current],:hover,:focus-visible) {
+    border-color:#ff8a43!important;background:#352820!important
+  }
+  .mgc-bind > button.mgc-trigger {color:#ffb27b!important;background:#39291f!important;border-color:#865335!important}
+  .mgc-ready > :is(.module-item-preview,.module-item-choices) {display:none!important}
+  @media (max-width:620px) {
+    #mw-game-catalog button.mgc-card {min-height:72px!important;padding:8px!important}
+  }
+}
+.mgc-bind {
+  display:flex!important; align-items:center!important; gap:6px!important; min-width:0;
+  width:100%; max-width:100%; container-type:inline-size;
+}
+.mgc-bind > :is(input,textarea,select) { flex:1 1 0; min-width:0!important; margin:0!important; }
+.mgc-bind > button.mgc-trigger {
+  display:inline-flex!important; align-items:center; justify-content:center; gap:7px; flex:none;
+  width:auto!important; height:38px; min-height:34px; min-width:36px; margin:0!important;
+  padding:0 12px!important; border:1px solid #865335!important; border-radius:7px;
+  color:#ffb27b!important; background:#39291f!important; font:600 12px/1.2 "Segoe UI",sans-serif; cursor:pointer;
+}
+.mgc-bind > button.mgc-trigger > span {color:inherit!important;font-size:12px!important;margin:0!important}
+.mgc-bind > button.mgc-trigger:hover {background:#58331e!important;border-color:#ff853c!important}
+.mgc-bind:has(> :is(:disabled,[readonly])) > .mgc-trigger {display:none!important}
+.mgc-bind > .mgc-preview {display:flex;flex:none;width:36px;margin:0!important}
+.mgc-bind > .mgc-preview[hidden],.mgc-ready > :is(.module-item-preview,.module-item-choices),
+#mw-game-catalog [hidden] {display:none!important}
+@container (max-width:330px) {
+  .mgc-bind > button.mgc-trigger {padding:0 8px!important}
+  .mgc-bind > button.mgc-trigger > span {display:none!important}
+}
+@container (max-width:225px) { .mgc-bind > .mgc-preview {display:none!important} }
+dialog#mw-game-catalog {
+  --line:#364352; --muted:#a9b8cb; --focus:#ff8a43;
+  width:min(1040px,96vw); max-width:none; max-height:none; height:min(730px,92dvh);
+  position:fixed; inset:0; margin:auto; padding:0; overflow:hidden; color-scheme:dark;
+  border:1px solid #506174; border-radius:14px; color:#f5f8fc; background:#151e29;
+  box-shadow:0 20px 85px #000b; font:14px/1.35 "Segoe UI",Arial,sans-serif; text-align:left;
+}
+dialog#mw-game-catalog:not([open]) {display:none!important}
+#mw-game-catalog::backdrop {background:rgb(4 9 15 / 78%)}
+#mw-game-catalog * {box-sizing:border-box}
+#mw-game-catalog .mgc-shell {display:flex;flex-direction:column;height:100%}
+#mw-game-catalog :is(.mgc-top,.mgc-tools,.mgc-status,.mgc-bottom,.mgc-pager,.mgc-query) {
+  display:flex;align-items:center;gap:12px;min-width:0;
+}
+#mw-game-catalog :is(.mgc-top,.mgc-bottom) {background:#202b39;padding:14px 20px;flex-shrink:0}
+#mw-game-catalog .mgc-top {border-bottom:1px solid var(--line);color:var(--focus)}
+#mw-game-catalog .mgc-top > svg {width:22px;height:22px}
+#mw-game-catalog h2 {margin:0;color:#fff;font-size:21px;font-weight:700;letter-spacing:normal}
+#mw-game-catalog :is(button,input,select) {
+  margin:0; min-width:0; min-height:0; width:auto; height:auto; font:inherit; letter-spacing:normal;
+  text-transform:none; box-shadow:none; border:1px solid var(--line); border-radius:8px;
+  color:inherit; background:#101821; padding:0; cursor:pointer; transition:background .12s,border-color .12s;
+}
+#mw-game-catalog :is(button,select):hover:not(:disabled) {background:#283442;border-color:var(--focus);transform:none}
+#mw-game-catalog :is(button,input,select):focus-visible,.mgc-bind .mgc-trigger:focus-visible {
+  outline:2px solid var(--focus)!important;outline-offset:1px
+}
+#mw-game-catalog :is(.mgc-close,.mgc-pager button) {
+  display:grid;place-items:center;line-height:1;width:36px;height:36px;font-size:23px;background:#1a222e;color:#eef3fb
+}
+#mw-game-catalog .mgc-close {margin-left:auto}
+#mw-game-catalog .mgc-tools {padding:18px 20px 0}
+#mw-game-catalog .mgc-query {flex:1;position:relative}
+#mw-game-catalog .mgc-query svg {position:absolute;left:13px;color:var(--muted);pointer-events:none}
+#mw-game-catalog input[type=search] {width:100%;height:44px;cursor:text;padding:0 12px 0 42px!important}
+#mw-game-catalog input::placeholder {color:var(--muted)}
+#mw-game-catalog select {padding:0 10px;height:44px;width:33%;appearance:auto}
+#mw-game-catalog .mgc-status {justify-content:space-between;margin:0 20px;min-height:44px;color:var(--muted);font-size:13px}
+#mw-game-catalog button.mgc-reset {background:transparent;color:#ffac72;border:0;padding:5px}
+#mw-game-catalog .mgc-list {
+  flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  grid-auto-rows:max-content;align-content:start;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:3px 17px 18px 20px;scrollbar-color:#506174 transparent;
+}
+#mw-game-catalog button.mgc-card {
+  gap:12px;width:100%;
+}
+#mw-game-catalog .mgc-art,.mgc-preview > .mgc-art {
+  display:grid;place-items:center;flex:none;width:64px;height:64px;overflow:hidden;
+  background:#111923;border-radius:6px;color:#93a5b9;line-height:1.15;text-align:center
+}
+.mgc-preview > .mgc-art {width:36px;height:36px}
+:is(#mw-game-catalog,.mgc-preview) .mgc-art :is(img,svg) {
+  width:100%!important;height:100%!important;max-height:100%;max-width:100%;
+  object-fit:contain;display:block;padding:4px;grid-area:1/1;min-width:0;min-height:0
+}
+#mw-game-catalog .mgc-art small {font-size:11px;padding:3px}
+:is(#mw-game-catalog,.mgc-preview) .mgc-art.mgc-variants {
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);
+}
+:is(#mw-game-catalog,.mgc-preview) .mgc-art.mgc-variants img {grid-area:auto;padding:1px}
+#mw-game-catalog .mgc-text {display:grid;gap:4px;flex:1 1 0;min-width:0;grid-template-columns:minmax(0,1fr);align-content:center;overflow-wrap:anywhere}
+#mw-game-catalog strong {color:#fafcff}
+#mw-game-catalog code {
+  background:none;border:0;color:#b9c9dd;
+}
+#mw-game-catalog .mgc-text small {color:#ffaf78}
+#mw-game-catalog .mgc-empty {grid-column:1/-1;margin:38px auto;color:var(--muted)}
+#mw-game-catalog .mgc-bottom {justify-content:space-between;border-top:1px solid var(--line);font-size:13px}
+#mw-game-catalog .mgc-bottom label {display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:#dae4ee}
+#mw-game-catalog input[type=checkbox] {width:16px;height:16px;flex:none;appearance:auto;accent-color:var(--focus)}
+#mw-game-catalog .mgc-pager {flex:none;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#mw-game-catalog .mgc-pager button:disabled {opacity:.4;cursor:default}
+@media (max-width:900px) { #mw-game-catalog .mgc-list {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:620px) {
+  dialog#mw-game-catalog {width:100%;height:100dvh;border:0;border-radius:0}
+  #mw-game-catalog :is(.mgc-top,.mgc-bottom) {padding:9px 12px}
+  #mw-game-catalog .mgc-tools {display:grid;grid-template-columns:1fr;padding:12px 12px 0;gap:8px}
+  #mw-game-catalog .mgc-status {margin:0 12px;min-height:36px}
+  #mw-game-catalog :is(select,input[type=search]) {width:100%;height:40px;font-size:16px}
+  #mw-game-catalog .mgc-list {grid-template-columns:minmax(0,1fr);padding:3px 12px 14px;gap:7px}
+  #mw-game-catalog .mgc-card .mgc-art {width:52px;height:52px}
+  #mw-game-catalog .mgc-bottom {padding-bottom:max(9px,env(safe-area-inset-bottom));font-size:12px}
+  #mw-game-catalog .mgc-pager {gap:6px}
+}
+@media (max-height:470px) {
+  dialog#mw-game-catalog {height:100dvh}
+  #mw-game-catalog :is(.mgc-top,.mgc-bottom,.mgc-tools) {padding:4px 12px}
+  #mw-game-catalog .mgc-tools {display:flex}
+  #mw-game-catalog select {width:40%}
+  #mw-game-catalog .mgc-status {min-height:25px}
+}

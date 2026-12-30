@@ -1,0 +1,8 @@
+{
+  "Enabled": false,
+  "CooldownSeconds": 0,
+  "FeeEnabled": false,
+  "FeeCurrency": "mwcoin",
+  "FeeAmount": 1,
+  "AllowVehicleLookup": true
+}

@@ -1,0 +1,8 @@
+{
+  "SchemaVersion": 1,
+  "Enabled": false,
+  "Name": "Магазин",
+  "CooldownSeconds": 15,
+  "Packages": [],
+  "Sections": []
+}

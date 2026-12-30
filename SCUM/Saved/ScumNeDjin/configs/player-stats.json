@@ -1,0 +1,10 @@
+{
+  "Name": "Статистика игрока",
+  "Description": "Команда /stats показывает убийства игроков, зомби, животных, смерти, время в игре и уровень VIP.",
+  "Enabled": false,
+  "LineDelayMs": 140,
+  "CommandCooldownSeconds": 5,
+  "PlaytimePollIntervalMs": 30000,
+  "MaxPlaytimeGapSeconds": 180,
+  "VipDiscordUrl": ""
+}

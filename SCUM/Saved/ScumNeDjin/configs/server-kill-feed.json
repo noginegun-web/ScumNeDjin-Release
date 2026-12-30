@@ -1,0 +1,11 @@
+{
+  "Enabled": false,
+  "Prefix": "WILD",
+  "Source": "SaveFilesLogs",
+  "UseRuntimeHooks": false,
+  "AnnounceSuicides": true,
+  "IncludeDistance": true,
+  "IncludeWeapon": true,
+  "FanoutToPlayers": false,
+  "DuplicateWindowSeconds": 4
+}
