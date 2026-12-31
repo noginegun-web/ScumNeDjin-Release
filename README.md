@@ -1,6 +1,6 @@
 # ScumNeDjin для сервера SCUM
 
-**Команда Mod+ · проект MIDWAY**. Бесплатная панель для управления сервером SCUM. Код панели, серверного мода и библиотек можно изучать и изменять по GNU AGPL v3 или более поздней версии.
+**Автор — [NeDjin (noginegun-web)](https://github.com/noginegun-web) · команда Mod+ · проект MIDWAY**. Бесплатная панель для управления сервером SCUM. Код панели, серверного мода и библиотек можно изучать и изменять по GNU AGPL v3 или более поздней версии.
 
 **Версия 1.2.0-community**. Скачайте [готовый комплект ScumNeDjin-1.2.0-community.zip](https://github.com/noginegun-web/ScumNeDjin-Release/releases/download/v1.2.0-community/ScumNeDjin-1.2.0-community.zip). Архив с пометкой `source` предназначен для [самостоятельной сборки](BUILD.md).
 
@@ -156,7 +156,9 @@
 ## Исходники и поддержка
 
 
-В [ScumNeDjin-Release](https://github.com/noginegun-web/ScumNeDjin-Release) можно создать форк и предложить изменения через Pull Request. В описании укажите, что поменяли и как это проверили. Не добавляйте базы, ключи, файлы игроков, журналы и материалы игры. Условия распространения кода и сведения об авторах приведены в LICENSE, NOTICE и AUTHORS.md.
+**Перед первой правкой создайте [форк ScumNeDjin](https://github.com/noginegun-web/ScumNeDjin-Release/fork) или используйте свой существующий форк.** Это правило для внешних участников и их [ИИ-агентов](https://github.com/noginegun-web/ScumNeDjin-Release/blob/community/AGENTS.md). Для скачивания и установки панели форк не нужен.
+
+Сохраните историю Git, имя автора **NeDjin (noginegun-web)**, упоминание команды Mod+ и проекта MIDWAY, [ссылку на оригинал](https://github.com/noginegun-web/ScumNeDjin-Release), лицензию и уведомления об авторских правах. Свои изменения опишите отдельно и обозначьте сборку как неофициальную. В [Pull Request](https://github.com/noginegun-web/ScumNeDjin-Release/blob/community/CONTRIBUTING.md) укажите, что поменяли и как это проверили. Не добавляйте базы, ключи, файлы игроков, журналы и материалы игры.
 
 Серверная часть находится в `Sources/host`, мастер и интерфейс в `Client`, а мод в `SCUM/Binaries/Win64/Mods/ScumNeDjinBridge`. Для пересборки возьмите соответствующий архив исходников и откройте `BUILD.md`. Команда `build-kit.py` собирает DLL и комплект с контрольными суммами. Предлагайте изменения в ветку `community`. Подпишите каждый коммит командой `git commit --signoff`.
 
